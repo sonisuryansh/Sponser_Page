@@ -634,21 +634,25 @@ export const siteConfig = {
         id: 'zone-software',
         name: 'Software terminals',
         description: "Python coding, data analysis and machine learning work on the school's computers.",
+        image: '/assets/lab_zone_01_terminals.jpg',
       },
       {
         id: 'zone-hardware',
         name: 'Hardware and prototyping bench',
         description: 'Wiring, assembly, Arduino testing and robot building, with safety equipment at hand.',
+        image: '/assets/lab_zone_02_bench.jpg',
       },
       {
         id: 'zone-maker',
         name: 'Innovation and maker space',
         description: 'Designing, 3D printing and prototyping student projects.',
+        image: '/assets/lab_zone_03_maker.jpg',
       },
       {
         id: 'zone-drone',
         name: 'Drone control zone',
         description: 'Indoor training with hoops and low and high obstacles, behind a marked safety line.',
+        image: '/assets/lab_zone_04_drone.jpg',
       },
     ],
     resourceLists: [

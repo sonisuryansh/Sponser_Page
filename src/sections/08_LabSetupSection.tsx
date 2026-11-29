@@ -5,18 +5,25 @@ import gsap from 'gsap';
 
 const zoneColorMap = [
   {
-    name: 'Build bench',
+    name: 'Software terminals',
+    activeBtn: 'bg-cyan-950/85 border-cyan-400 text-cyan-100 shadow-[0_0_16px_rgba(6,182,212,0.4)] ring-1 ring-cyan-400/50',
+    dot: 'bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.9)]',
+    badge: 'text-cyan-400',
+    tag: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
+  },
+  {
+    name: 'Hardware and prototyping bench',
     activeBtn: 'bg-amber-950/85 border-amber-400 text-amber-100 shadow-[0_0_16px_rgba(245,158,11,0.4)] ring-1 ring-amber-400/50',
     dot: 'bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)]',
     badge: 'text-amber-400',
     tag: 'bg-amber-500/15 border-amber-500/30 text-amber-300',
   },
   {
-    name: 'Computer area',
-    activeBtn: 'bg-cyan-950/85 border-cyan-400 text-cyan-100 shadow-[0_0_16px_rgba(6,182,212,0.4)] ring-1 ring-cyan-400/50',
-    dot: 'bg-cyan-400 shadow-[0_0_8px_rgba(6,182,212,0.9)]',
-    badge: 'text-cyan-400',
-    tag: 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300',
+    name: 'Innovation and maker space',
+    activeBtn: 'bg-emerald-950/85 border-emerald-400 text-emerald-100 shadow-[0_0_16px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400/50',
+    dot: 'bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)]',
+    badge: 'text-emerald-400',
+    tag: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
   },
   {
     name: 'Drone control zone',
@@ -25,13 +32,13 @@ const zoneColorMap = [
     badge: 'text-sky-400',
     tag: 'bg-sky-500/15 border-sky-500/30 text-sky-300',
   },
-  {
-    name: 'Kit storage',
-    activeBtn: 'bg-emerald-950/85 border-emerald-400 text-emerald-100 shadow-[0_0_16px_rgba(16,185,129,0.4)] ring-1 ring-emerald-400/50',
-    dot: 'bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)]',
-    badge: 'text-emerald-400',
-    tag: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300',
-  },
+];
+
+const ZONE_IMAGES: string[] = [
+  '/assets/lab_zone_01_terminals.jpg',
+  '/assets/lab_zone_02_bench.jpg',
+  '/assets/lab_zone_03_maker.jpg',
+  '/assets/lab_zone_04_drone.jpg',
 ];
 
 interface ZoneItemDetail {
@@ -331,11 +338,19 @@ export const LabSetupSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:gap-3.5 items-stretch flex-1 min-h-0 border-t border-white/10 pt-1.5 sm:pt-2 overflow-visible lg:overflow-hidden">
             {/* Lab Visualization Photo with Zone Pins (Span 5 of 12 - Proportional, Sleek, Not Oversized) */}
             <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-full min-h-[220px] lg:min-h-0 rounded-xl overflow-hidden border border-white/20 bg-black/40 shadow-xl flex flex-col justify-between shrink-0">
-              <img
-                src={siteConfig.labSetup.labImage}
-                alt="MedhaArc Labs School STEM Laboratory Plan"
-                className="w-full h-full object-cover filter brightness-95 contrast-105"
-              />
+              {/* Stacked Images for instant zero-flash switching between zones */}
+              <div className="absolute inset-0 w-full h-full">
+                {ZONE_IMAGES.map((imgSrc, idx) => (
+                  <img
+                    key={idx}
+                    src={imgSrc}
+                    alt={zones[idx]?.name || `Zone 0${idx + 1}`}
+                    className={`absolute inset-0 w-full h-full object-cover filter brightness-95 contrast-105 transition-opacity duration-500 ease-in-out ${
+                      activeZoneIndex === idx ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'
+                    }`}
+                  />
+                ))}
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/30 pointer-events-none" />
 
               {/* Zone Markers on Image */}
