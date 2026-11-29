@@ -664,13 +664,13 @@ export const CurriculumSection: React.FC = () => {
             {/* ─── Right Photo Column ─── */}
             <div
               ref={imageAreaRef}
-              className="hidden lg:flex w-[260px] lg:w-[290px] xl:w-[320px] shrink-0 flex-col justify-between h-full pb-0.5 gap-2"
+              className="hidden lg:flex w-[260px] lg:w-[290px] xl:w-[320px] shrink-0 flex-col justify-between h-full pt-6 sm:pt-7 lg:pt-7 xl:pt-8 pb-0.5 gap-2"
             >
-              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-[340px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
+              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-[330px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
                 <img
                   src={meta.image}
                   alt={`${currentStage.gradeLabel} hardware and curriculum session`}
-                  className="absolute inset-0 w-full h-full object-cover object-center filter saturate-[0.92] contrast-[1.04] group-hover:scale-104 transition-transform duration-700 ease-out"
+                  className="absolute inset-0 w-full h-full object-cover object-[center_20%] filter saturate-[0.92] contrast-[1.04] group-hover:scale-104 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
