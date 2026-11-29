@@ -646,9 +646,9 @@ export const CurriculumSection: React.FC = () => {
             {/* ─── Right Photo Column ─── */}
             <div
               ref={imageAreaRef}
-              className="hidden lg:flex w-[260px] lg:w-[290px] xl:w-[320px] shrink-0 items-stretch h-full pb-0.5"
+              className="hidden lg:flex w-[260px] lg:w-[290px] xl:w-[320px] shrink-0 flex-col justify-between h-full pb-0.5 gap-2"
             >
-              <div className="relative w-full h-full min-h-[360px] lg:min-h-[400px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
+              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-[340px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
                 <img
                   src={meta.image}
                   alt={`${currentStage.gradeLabel} hardware and curriculum session`}
@@ -674,6 +674,24 @@ export const CurriculumSection: React.FC = () => {
                   </span>
                 </div>
               </div>
+
+              {/* Action Button Located Under Image (Filling empty space as requested) */}
+              <div className="w-full flex items-center justify-end px-1 pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (activeStageIndex < allStages.length - 1) {
+                      setActiveStageIndex(activeStageIndex + 1);
+                    } else {
+                      window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 7 }));
+                    }
+                  }}
+                  className="group inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors cursor-pointer py-1"
+                >
+                  <span>{activeStageIndex < allStages.length - 1 ? `Next Grade: ${allStages[activeStageIndex + 1].gradeLabel}` : 'Discover Student Showcase'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#EA580C]" />
+                </button>
+              </div>
             </div>
 
           </div>
@@ -696,7 +714,7 @@ export const CurriculumSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Next Action Button */}
+            {/* Mobile/Tablet Fallback Button (when photo column is hidden on < lg) */}
             <button
               type="button"
               onClick={() => {
@@ -706,7 +724,7 @@ export const CurriculumSection: React.FC = () => {
                   window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 7 }));
                 }
               }}
-              className="group inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors ml-auto shrink-0 cursor-pointer pt-1 sm:pt-0"
+              className="lg:hidden group inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors ml-auto shrink-0 cursor-pointer pt-1 sm:pt-0"
             >
               <span>{activeStageIndex < allStages.length - 1 ? `Next Grade: ${allStages[activeStageIndex + 1].gradeLabel}` : 'Discover Student Showcase'}</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#EA580C]" />
