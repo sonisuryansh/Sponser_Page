@@ -663,7 +663,14 @@ const DOMAINS: DomainData[] = [
       {
         title: 'Data Visualisation & Insights',
         desc: 'Create interactive charts and dashboards, interpret patterns, and present data-driven findings.',
-        icon: <Activity className="w-4 h-4 text-white" />,
+        icon: (
+          <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+            <path d="M6 12l3-3 4 5 5-5" />
+          </svg>
+        ),
         iconBg: 'bg-[#9333EA]',
         iconColor: '#FFFFFF',
         visual: <DataDashboardVisual />,
@@ -675,7 +682,19 @@ const DOMAINS: DomainData[] = [
       steps: [
         { num: '01', title: 'Collect', desc: 'Gather datasets, sensor readings and logs.', icon: <Database className="w-3.5 h-3.5" /> },
         { num: '02', title: 'Clean', desc: 'Filter noise and prepare reliable datasets.', icon: <Filter className="w-3.5 h-3.5" /> },
-        { num: '03', title: 'Analyse', desc: 'Apply statistics, identify trends and anomalies.', icon: <TrendingUp className="w-3.5 h-3.5" /> },
+        {
+          num: '03',
+          title: 'Analyse',
+          desc: 'Apply statistics, identify trends and anomalies.',
+          icon: (
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="5" cy="18" r="2" fill="currentColor" />
+              <circle cx="12" cy="10" r="2" fill="currentColor" />
+              <circle cx="19" cy="6" r="2" fill="currentColor" />
+              <path d="M7 16l3.5-4.5 4 2.5 3-6" />
+            </svg>
+          ),
+        },
         { num: '04', title: 'Visualise', desc: 'Build dashboards and communicate insights.', icon: <BarChart2 className="w-3.5 h-3.5" /> },
       ],
     },
@@ -1419,13 +1438,14 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                         key={idx}
                         className="rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:py-2.5 sm:px-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs hover:border-slate-300 transition-all group"
                       >
-                        {/* Left: Solid Color Icon Circle, Title & Full Description */}
-                        <div className="flex items-start gap-3 flex-1 min-w-0 w-full sm:w-auto">
+                        {/* Left: Solid Color Icon Circle, Vertical Divider, Title & Full Description */}
+                        <div className="flex items-center gap-3 flex-1 min-w-0 w-full sm:w-auto">
                           <div
-                            className={`w-9 h-9 rounded-full ${item.iconBg} flex items-center justify-center shrink-0 shadow-xs mt-0.5`}
+                            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${item.iconBg} flex items-center justify-center shrink-0 shadow-xs`}
                           >
                             {item.icon}
                           </div>
+                          <div className="w-px h-8 bg-slate-200 shrink-0 hidden sm:block" />
                           <div className="min-w-0 flex-1">
                             <h5 className="font-sans font-bold text-xs sm:text-[13px] text-[#0F172A] leading-snug">
                               {item.title}
@@ -1467,7 +1487,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                       const isLast = sIdx === activeCard.workflow.steps.length - 1;
                       return (
                         <React.Fragment key={st.num}>
-                          <div className="flex-1 rounded-xl border border-slate-200/90 bg-[#FAF9F6] p-2 sm:p-2.5 flex sm:flex-col justify-between gap-1 shadow-2xs hover:border-slate-300 transition-all">
+                          <div className="flex-1 rounded-xl border border-slate-200/90 bg-[#FFFDF9] p-2 sm:p-2.5 flex sm:flex-col justify-between gap-1 shadow-2xs hover:border-slate-300 transition-all">
                             <div className="flex items-center gap-1.5 sm:gap-2">
                               <span
                                 className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex items-center justify-center font-mono text-[9px] font-bold text-white shadow-2xs shrink-0"
