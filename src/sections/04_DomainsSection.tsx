@@ -299,7 +299,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Aerial Systems',
     name: 'Aerial Systems',
     tag: 'FLIGHT AERODYNAMICS',
-    description: 'Aerial platforms, flight basics, sensing and applications.',
+    description: 'Explore the engineering behind aerial platforms through flight fundamentals, aerodynamics, sensor integration, and practical drone operations.',
     borderColor: 'border-[#4ADE80]',
     accentColor: '#16A34A',
     barColor: '#16A34A',

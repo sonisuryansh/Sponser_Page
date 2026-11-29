@@ -322,7 +322,7 @@ export const siteConfig = {
       {
         id: 'aerial',
         name: 'Aerial Systems',
-        shortLine: 'Aerial platforms, flight basics, sensing and applications.',
+        shortLine: 'Explore the engineering behind aerial platforms through flight fundamentals, aerodynamics, sensor integration, and practical drone operations.',
         iconType: 'aerial',
         movingIcons: ['Plane', 'Target', 'Compass'],
         processFlow: ['PLATFORM', 'SENSORS', 'CONTROL', 'DATA', 'APPLICATIONS'],
