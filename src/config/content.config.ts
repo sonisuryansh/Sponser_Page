@@ -279,7 +279,7 @@ export const siteConfig = {
       {
         id: 'robotics',
         name: 'Robotics & Automation',
-        shortLine: 'Electronics, sensors, control, coding and mechanical systems.',
+        shortLine: 'Students learn how electronics, sensors, motors, and programming work together to create automated systems.',
         iconType: 'robotics',
         movingIcons: ['Gear', 'Sensor', 'RobotArm'],
         processFlow: ['DESIGN', 'BUILD', 'CODE', 'TEST', 'IMPROVE'],

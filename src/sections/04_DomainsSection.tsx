@@ -154,7 +154,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Robotics & Automation',
     name: 'Robotics & Automation',
     tag: 'PHYSICAL COMPUTING',
-    description: 'Electronics, sensors, control, coding and mechanical systems.',
+    description: 'Students learn how electronics, sensors, motors, and programming work together to create automated systems.',
     borderColor: 'border-[#38BDF8]',
     accentColor: '#0284C7',
     barColor: '#0284C7',
