@@ -12,7 +12,7 @@ export const AboutSection: React.FC = () => {
       fullBleed={true}
       className="relative flex min-h-[100svh] w-full flex-col bg-[#FAF6EE] lg:h-[100svh] lg:items-center lg:justify-center select-none"
     >
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-1 flex-col items-center justify-between gap-2 overflow-visible px-4 pb-3 pt-[calc(var(--header-h,64px)+4px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-8 lg:pb-3 xl:px-10">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1340px] flex-1 flex-col items-center justify-between gap-2.5 sm:gap-3 overflow-visible px-4 pb-3.5 pt-[calc(var(--header-h,64px)+8px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-10 lg:pb-4 xl:px-12 xl:pb-5">
         
         {/* Top Header */}
         <header className="flex-none text-center max-w-3xl mx-auto">
@@ -31,13 +31,13 @@ export const AboutSection: React.FC = () => {
           </p>
         </header>
 
-        {/* 2-Column Balanced Grid */}
-        <div className="grid w-full flex-1 gap-2.5 lg:min-h-0 lg:grid-cols-[1.25fr_0.85fr] xl:grid-cols-[1.3fr_0.9fr] lg:gap-3.5 my-0.5">
+        {/* 2-Column Balanced Grid - Elegantly compressed from all sides */}
+        <div className="grid w-full flex-1 max-h-[500px] xl:max-h-[570px] gap-2.5 sm:gap-3 lg:min-h-0 lg:grid-cols-[1.25fr_0.85fr] xl:grid-cols-[1.3fr_0.9fr] lg:gap-3.5 xl:gap-4 my-auto">
           {/* Left Column: 3 Structured Cards */}
           <div className="grid gap-2 sm:gap-2.5 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 h-full min-h-0">
             
             {/* Card 1: Our Aim */}
-            <article className="flex min-w-0 flex-col justify-center gap-1 rounded-xl sm:rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#0284C7] bg-white p-2.5 sm:p-3 lg:p-2.5 xl:p-3 shadow-xs transition-shadow hover:shadow-sm">
+            <article className="flex min-w-0 flex-col justify-center gap-1 rounded-xl sm:rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#0284C7] bg-white p-2.5 sm:p-3 lg:p-2 xl:p-2.5 shadow-xs transition-shadow hover:shadow-sm">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-0.5">
                   <div className="flex items-center gap-1.5">
@@ -77,7 +77,7 @@ export const AboutSection: React.FC = () => {
             </article>
 
             {/* Card 2: Our Vision */}
-            <article className="flex min-w-0 flex-col justify-center gap-1 rounded-xl sm:rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#7C3AED] bg-white p-2.5 sm:p-3 lg:p-2.5 xl:p-3 shadow-xs transition-shadow hover:shadow-sm">
+            <article className="flex min-w-0 flex-col justify-center gap-1 rounded-xl sm:rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#7C3AED] bg-white p-2.5 sm:p-3 lg:p-2 xl:p-2.5 shadow-xs transition-shadow hover:shadow-sm">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-0.5">
                   <div className="flex items-center gap-1.5">
@@ -117,7 +117,7 @@ export const AboutSection: React.FC = () => {
             </article>
 
             {/* Card 3: Our Focus */}
-            <article className="flex min-w-0 flex-col justify-center gap-1 rounded-xl sm:rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#D97706] bg-white p-2.5 sm:p-3 lg:p-2.5 xl:p-3 shadow-xs transition-shadow hover:shadow-sm">
+            <article className="flex min-w-0 flex-col justify-center gap-1 rounded-xl sm:rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#D97706] bg-white p-2.5 sm:p-3 lg:p-2 xl:p-2.5 shadow-xs transition-shadow hover:shadow-sm">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-0.5">
                   <div className="flex items-center gap-1.5">
