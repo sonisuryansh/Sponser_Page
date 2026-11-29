@@ -405,7 +405,7 @@ export const CurriculumSection: React.FC = () => {
                   ref={tabsContainerRef}
                   role="tablist"
                   aria-label="Grade level curriculum tabs"
-                  className="flex sm:flex-col gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-y-auto pb-1 sm:pb-0 touch-pan-x overscroll-x-contain scroll-smooth no-scrollbar w-full"
+                  className="flex sm:flex-col gap-1 sm:gap-1.5 flex-1 sm:justify-between overflow-x-auto sm:overflow-y-auto pb-1 sm:pb-0 touch-pan-x overscroll-x-contain scroll-smooth no-scrollbar w-full min-h-0"
                   style={{ WebkitOverflowScrolling: 'touch' }}
                 >
                   {allStages.map((stage, idx) => {
@@ -421,7 +421,7 @@ export const CurriculumSection: React.FC = () => {
                           tabButtonRefs.current[idx] = el;
                         }}
                         onClick={() => setActiveStageIndex(idx)}
-                        className={`group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 text-left cursor-pointer transition-all rounded-xl text-[11px] sm:text-[11.5px] font-semibold shrink-0 sm:shrink-0 whitespace-nowrap ${
+                        className={`group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 sm:flex-1 text-left cursor-pointer transition-all rounded-xl text-[11px] sm:text-[12px] font-semibold shrink-0 sm:shrink-0 whitespace-nowrap ${
                           isActive
                             ? 'bg-[#FFF7ED] text-[#0F172A] border sm:border-0 border-[#EA580C]/40 sm:border-r-[3.5px] sm:border-[#EA580C] shadow-xs font-bold'
                             : 'text-[#64748B] hover:bg-black/[0.03] hover:text-[#0F172A] border border-transparent'
