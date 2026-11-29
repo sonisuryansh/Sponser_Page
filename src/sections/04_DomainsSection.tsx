@@ -87,6 +87,7 @@ interface DomainData {
   pillars: { num: string; title: string; desc: string }[];
   badgeNote?: string;
   image: string;
+  video?: string;
   imageCaption: string;
   imageSubcaption: string;
   imageTag: string;
@@ -453,6 +454,7 @@ const DOMAINS: DomainData[] = [
     ],
     badgeNote: 'DESIGN → BUILD → CODE → TEST → IMPROVE',
     image: '/assets/students_robotics_assembly.webp',
+    video: '/assets/Robotics_Automation.mp4',
     imageCaption: 'Robotics & Automation',
     imageSubcaption: 'Students at a build bench with a wheeled robot car',
     imageTag: 'School Lab Platform',
@@ -1507,15 +1509,15 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   </div>
                 </div>
 
-                {/* Domain Overview Description */}
-                <p className="font-sans text-xs sm:text-[13px] text-[#475569] leading-relaxed max-w-4xl font-normal -mt-0.5">
-                  {activeCard.description}
-                </p>
-
-                {/* Middle Section: "What Students Do" Text on Left + Real Photo on Right */}
+                {/* Middle Section: "What Students Do" Text on Left + Video/Media on Right */}
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
-                  {/* Left Column (Span 7): What Students Do Ribbon & 3 Action Cards */}
-                  <div className="md:col-span-7 flex flex-col justify-between gap-2">
+                  {/* Left Column (Span 7): Overview Description + What Students Do Ribbon & 3 Action Cards */}
+                  <div className="md:col-span-7 flex flex-col justify-between gap-2 sm:gap-2.5">
+                    {/* Domain Overview Description - strictly constrained to left column width */}
+                    <p className="font-sans text-xs sm:text-[13px] text-[#475569] leading-relaxed font-normal">
+                      {activeCard.description}
+                    </p>
+
                     {/* Badge Ribbon Header */}
                     <div className="flex items-center gap-2 mb-0.5">
                       <span
@@ -1558,14 +1560,26 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                     </div>
                   </div>
 
-                  {/* Right Column (Span 5): Real Photo of the Technology from Old Cards */}
-                  <div className="md:col-span-5 flex flex-col min-h-[200px] sm:min-h-[220px]">
+                  {/* Right Column (Span 5): Real Video / Photo of the Technology stretched to top */}
+                  <div className="md:col-span-5 flex flex-col h-full min-h-[220px] sm:min-h-[250px]">
                     <div className="relative w-full h-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
-                      <img
-                        src={activeCard.image}
-                        alt={activeCard.imageSubcaption || activeCard.name}
-                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out"
-                      />
+                      {activeCard.video ? (
+                        <video
+                          src={activeCard.video}
+                          poster={activeCard.image}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out"
+                        />
+                      ) : (
+                        <img
+                          src={activeCard.image}
+                          alt={activeCard.imageSubcaption || activeCard.name}
+                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out"
+                        />
+                      )}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
 
                       {/* Top Corner Badge */}
