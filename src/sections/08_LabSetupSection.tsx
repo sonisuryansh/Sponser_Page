@@ -455,29 +455,6 @@ export const LabSetupSection: React.FC = () => {
                         </div>
                       </div>
                     </div>
-
-                    {/* Bottom Standards & Safety Badges */}
-                    <div className="border-t border-white/10 pt-1 sm:pt-1.5 flex-none">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[9px] sm:text-[9.5px] uppercase tracking-wider text-white/60 font-mono font-bold">
-                          Operational Safety &amp; Control Standards:
-                        </span>
-                        <span className="text-[8.5px] sm:text-[9px] font-mono text-emerald-400 flex items-center gap-1 font-semibold">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                          Inspected Standard
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap gap-1 sm:gap-1.5">
-                        {spec.safetyStandards.map((std, i) => (
-                          <span
-                            key={i}
-                            className={`px-2 py-0.5 rounded-[4px] border text-[9px] sm:text-[10px] font-sans font-semibold ${activeColor.tag}`}
-                          >
-                            {std}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
                   </div>
                 );
               })()}
