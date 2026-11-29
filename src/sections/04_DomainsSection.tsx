@@ -1490,52 +1490,92 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   {activeCard.description}
                 </p>
 
-                {/* Section: WHAT STUDENTS DO (Matching Reference Image 2) */}
-                <div>
-                  {/* Badge Ribbon Header */}
-                  <div className="flex items-center gap-2 mb-2">
-                    <span
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-white font-sans text-xs font-bold tracking-wide shadow-xs"
-                      style={{
-                        background: `linear-gradient(135deg, ${activeCard.accentColor}, ${activeCard.barColor})`,
-                      }}
-                    >
-                      <GraduationCap className="w-3.5 h-3.5 text-white" />
-                      <span>What Students Do</span>
-                    </span>
-                  </div>
-
-                  {/* 3 Dedicated Action Cards with Text on Left & Visual on Right */}
-                  <div className="flex flex-col gap-2 sm:gap-2.5">
-                    {activeCard.whatStudentsDo.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:py-2.5 sm:px-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs hover:border-slate-300 transition-all group"
+                {/* Middle Section: "What Students Do" Text on Left + Real Photo on Right */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+                  {/* Left Column (Span 7): What Students Do Ribbon & 3 Action Cards */}
+                  <div className="md:col-span-7 flex flex-col justify-between gap-2">
+                    {/* Badge Ribbon Header */}
+                    <div className="flex items-center gap-2 mb-0.5">
+                      <span
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-white font-sans text-xs font-bold tracking-wide shadow-xs"
+                        style={{
+                          background: `linear-gradient(135deg, ${activeCard.accentColor}, ${activeCard.barColor})`,
+                        }}
                       >
-                        {/* Left: Solid Color Icon Circle, Vertical Divider, Title & Full Description */}
-                        <div className="flex items-center gap-3 flex-1 min-w-0 w-full sm:w-auto">
+                        <GraduationCap className="w-3.5 h-3.5 text-white" />
+                        <span>What Students Do</span>
+                      </span>
+                    </div>
+
+                    {/* 3 Dedicated Action Cards */}
+                    <div className="flex flex-col gap-2 flex-1 justify-between">
+                      {activeCard.whatStudentsDo.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded-xl sm:rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:px-3 sm:py-2.5 flex items-center gap-2.5 sm:gap-3 shadow-2xs hover:border-slate-300 transition-all flex-1"
+                        >
+                          {/* Solid Color Icon Circle */}
                           <div
-                            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full ${item.iconBg} flex items-center justify-center shrink-0 shadow-xs`}
+                            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full ${item.iconBg} flex items-center justify-center shrink-0 shadow-xs`}
                           >
                             {item.icon}
                           </div>
-                          <div className="w-px h-8 bg-slate-200 shrink-0 hidden sm:block" />
+                          {/* Vertical Divider */}
+                          <div className="w-px h-7 bg-slate-200 shrink-0" />
+                          {/* Title & Description */}
                           <div className="min-w-0 flex-1">
-                            <h5 className="font-sans font-bold text-xs sm:text-[13px] text-[#0F172A] leading-snug">
+                            <h5 className="font-sans font-bold text-xs sm:text-[12.5px] text-[#0F172A] leading-tight">
                               {item.title}
                             </h5>
-                            <p className="font-sans text-[11px] sm:text-xs text-[#475569] leading-snug mt-0.5 font-normal">
+                            <p className="font-sans text-[10.5px] sm:text-[11px] text-[#475569] leading-tight mt-0.5 font-normal line-clamp-2">
                               {item.desc}
                             </p>
                           </div>
                         </div>
+                      ))}
+                    </div>
+                  </div>
 
-                        {/* Right: Dedicated Graphical Illustration / Thumbnail */}
-                        <div className="shrink-0 w-full sm:w-[135px] lg:w-[155px] h-[54px] sm:h-[58px] rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-1 shadow-2xs">
-                          {item.visual}
-                        </div>
+                  {/* Right Column (Span 5): Real Photo of the Technology from Old Cards */}
+                  <div className="md:col-span-5 flex flex-col min-h-[200px] sm:min-h-[220px]">
+                    <div className="relative w-full h-full rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
+                      <img
+                        src={activeCard.image}
+                        alt={activeCard.imageSubcaption || activeCard.name}
+                        className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
+
+                      {/* Top Corner Badge */}
+                      <div className="relative z-10 m-2.5 self-end bg-white/95 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-black/10 shadow-xs flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: activeCard.accentColor }} />
+                        <span className="font-mono text-[8.5px] font-bold text-[#0F172A] uppercase tracking-wider">
+                          {activeCard.imageTag || activeCard.name}
+                        </span>
                       </div>
-                    ))}
+
+                      {/* Bottom Overlay Caption (Matching Images 1 to 4) */}
+                      <div className="relative z-10 p-3 sm:p-3.5 text-white">
+                        <span
+                          className="font-mono text-[9px] uppercase tracking-wider block font-bold mb-0.5"
+                          style={{
+                            color:
+                              activeCard.id === 'robotics'
+                                ? '#38BDF8'
+                                : activeCard.id === 'ai-ml'
+                                ? '#C084FC'
+                                : activeCard.id === 'data-analytics'
+                                ? '#FB923C'
+                                : '#4ADE80',
+                          }}
+                        >
+                          {activeCard.imageCaption || activeCard.name}
+                        </span>
+                        <span className="font-serif italic text-xs text-white/90 leading-tight block">
+                          {activeCard.imageSubcaption}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
