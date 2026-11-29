@@ -41,108 +41,563 @@ const ZONE_IMAGES: string[] = [
   '/assets/lab_zone_04_drone.jpg',
 ];
 
-interface ZoneItemDetail {
-  label: string;
+interface ZoneItem {
+  iconType: string;
+  title: string;
   desc: string;
 }
 
-interface ZoneExtendedSpec {
-  summary: string;
-  hardwareStandard: string;
-  equipment: ZoneItemDetail[];
-  milestone: string;
-  deliverables: ZoneItemDetail[];
-  safetyStandards: string[];
+interface ZoneCardSpec {
+  headerIcon: string;
+  title: string;
+  subtitle: string;
+  footerText: string;
+  items: ZoneItem[];
 }
 
-const ZONE_EXTENDED_SPECS: ZoneExtendedSpec[] = [
+interface ZoneSpecData {
+  zonePill: string;
+  title: string;
+  tag: string;
+  description: string;
+  leftCard: ZoneCardSpec;
+  rightCard: ZoneCardSpec;
+}
+
+const renderZoneIcon = (icon: string, className = 'w-3.5 h-3.5') => {
+  switch (icon) {
+    case 'laptop':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M2 20h20" />
+        </svg>
+      );
+    case 'tools':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+      );
+    case 'cube':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+          <line x1="12" y1="22.08" x2="12" y2="12" />
+        </svg>
+      );
+    case 'drone':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="9" y="9" width="6" height="6" rx="1" />
+          <path d="M9 9L5 5m10 0l-4 4m4 6l4 4M9 15l-4 4" />
+          <circle cx="4" cy="4" r="2" />
+          <circle cx="20" cy="4" r="2" />
+          <circle cx="4" cy="20" r="2" />
+          <circle cx="20" cy="20" r="2" />
+        </svg>
+      );
+    case 'gear':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      );
+    case 'monitor':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+      );
+    case 'code':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case 'usb':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="5" r="2" />
+          <path d="M12 7v10" />
+          <path d="M9 13l3 4 3-4" />
+        </svg>
+      );
+    case 'chart':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      );
+    case 'nodes':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      );
+    case 'target':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+      );
+    case 'soldering':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 2l4 4-8 8H6v-4l8-8z" />
+          <line x1="4" y1="20" x2="7" y2="17" />
+        </svg>
+      );
+    case 'power':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <line x1="6" y1="12" x2="10" y2="12" />
+          <line x1="8" y1="10" x2="8" y2="14" />
+          <line x1="14" y1="12" x2="18" y2="12" />
+        </svg>
+      );
+    case 'layers':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      );
+    case 'scope':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+        </svg>
+      );
+    case 'wrench':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+      );
+    case 'chip':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <line x1="9" y1="1" x2="9" y2="4" />
+          <line x1="15" y1="1" x2="15" y2="4" />
+          <line x1="9" y1="20" x2="9" y2="23" />
+          <line x1="15" y1="20" x2="15" y2="23" />
+          <line x1="20" y1="9" x2="23" y2="9" />
+          <line x1="20" y1="15" x2="23" y2="15" />
+          <line x1="1" y1="9" x2="4" y2="9" />
+          <line x1="1" y1="15" x2="4" y2="15" />
+        </svg>
+      );
+    case 'motor':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="m14 10 3-3" />
+          <path d="m10 14-3 3" />
+        </svg>
+      );
+    case 'sensor':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4.93 4.93a10 10 0 0 1 14.14 0" />
+          <path d="M7.76 7.76a6 6 0 0 1 8.48 0" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 14v7" />
+        </svg>
+      );
+    case 'search':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      );
+    case 'printer3d':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+          <rect x="6" y="14" width="12" height="8" rx="1" />
+          <circle cx="12" cy="17" r="1" />
+        </svg>
+      );
+    case 'laser':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <line x1="12" y1="2" x2="12" y2="6" />
+          <line x1="12" y1="18" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="6" y2="12" />
+          <line x1="18" y1="12" x2="22" y2="12" />
+        </svg>
+      );
+    case 'arena':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="3" y1="15" x2="21" y2="15" />
+          <line x1="9" y1="3" x2="9" y2="21" />
+          <line x1="15" y1="3" x2="15" y2="21" />
+        </svg>
+      );
+    case 'radio':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="8" width="20" height="14" rx="2" />
+          <path d="M4 8V4l8 4" />
+          <circle cx="12" cy="15" r="3" />
+        </svg>
+      );
+    case 'gyro':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </svg>
+      );
+    case 'pin':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      );
+    case 'shield':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+      );
+    case 'trophy':
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.45 1-1 1H8v2h8v-2h-1c-.55 0-1-.45-1-1v-2.34" />
+          <path d="M18 4H6v7a6 6 0 0 0 12 0V4z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="8" />
+        </svg>
+      );
+  }
+};
+
+const ZONE_SPEC_DATA: ZoneSpecData[] = [
   {
-    // Zone 01: Software terminals
-    summary: 'Networked workstations designed for real-time firmware compilation, CAD 3D modeling, algorithm scripting, and telemetry visualization across robotics & AI pipelines.',
-    hardwareStandard: 'ISO-Standard Workstation',
-    equipment: [
-      { label: 'Engineering PCs', desc: 'Networked workstations (Intel Core i7, 32GB RAM)' },
-      { label: 'Dev Toolchains', desc: 'Pre-configured VS Code, Arduino IDE & PlatformIO' },
-      { label: 'Hardware Flashing', desc: 'High-speed ST-Link / J-Link USB taps & serial monitors' },
-    ],
-    milestone: 'Compiled Firmware & 3D Chassis',
-    deliverables: [
-      { label: 'Firmware Code', desc: 'Bare-metal C++/Python embedded microcontroller flashing' },
-      { label: 'Live Telemetry', desc: 'Real-time IMU, sensor & serial data chart plotting' },
-      { label: 'Chassis CAD', desc: 'Parametric 3D printable chassis & motor mount models' },
-    ],
-    safetyStandards: [
-      'Isolated Subnet',
-      'Anti-Static Seating',
-      'Automated Backups',
-      'Ergonomic Setup',
-    ],
+    // Zone 01: Software Terminals
+    zonePill: 'ZONE 01',
+    title: 'Software Terminals',
+    tag: 'SOFTWARE & DEVELOPMENT',
+    description:
+      'A dedicated computing environment where students learn programming, develop embedded systems, analyze sensor data, and create real-world technology projects.',
+    leftCard: {
+      headerIcon: 'laptop',
+      title: 'Workstation Hardware & Tools',
+      subtitle: 'COMPUTING INFRASTRUCTURE',
+      footerText: 'WORKSTATION STANDARD',
+      items: [
+        {
+          iconType: 'monitor',
+          title: 'High-Performance Computers',
+          desc: 'Intel Core i7 workstations with 32GB RAM for programming, simulations, and engineering applications.',
+        },
+        {
+          iconType: 'code',
+          title: 'Development Software',
+          desc: 'Pre-installed VS Code, Arduino IDE & PlatformIO for coding and development.',
+        },
+        {
+          iconType: 'usb',
+          title: 'Hardware Programming Tools',
+          desc: 'ST-Link, J-Link and USB programmers for microcontroller programming and debugging.',
+        },
+        {
+          iconType: 'cube',
+          title: 'Engineering Software',
+          desc: 'Tools for circuit design, 3D modelling and embedded system development.',
+        },
+      ],
+    },
+    rightCard: {
+      headerIcon: 'gear',
+      title: 'Student Builds & Lab Mastery',
+      subtitle: 'PRACTICAL DEVELOPMENT',
+      footerText: 'STUDENT ENGINEERING MILESTONES',
+      items: [
+        {
+          iconType: 'code',
+          title: 'Embedded Programming',
+          desc: 'Write and upload C++ and Python programs to microcontrollers.',
+        },
+        {
+          iconType: 'chart',
+          title: 'Live Sensor Monitoring',
+          desc: 'Collect and visualize real-time sensor, IMU and serial data.',
+        },
+        {
+          iconType: 'cube',
+          title: '3D Design & CAD',
+          desc: 'Design printable robot chassis, motor mounts and mechanical parts.',
+        },
+        {
+          iconType: 'nodes',
+          title: 'Hardware Integration',
+          desc: 'Connect microcontrollers, sensors, motors and electronic components.',
+        },
+        {
+          iconType: 'target',
+          title: 'Testing & Debugging',
+          desc: 'Identify programming errors, test hardware connections and improve project performance.',
+        },
+      ],
+    },
   },
   {
-    // Zone 02: Hardware and prototyping bench
-    summary: 'Dedicated electrical engineering benches equipped for rapid circuit assembly, through-hole & SMD soldering, motor driver topologies, and diagnostic signal testing.',
-    hardwareStandard: 'Class 100 ESD Safe',
-    equipment: [
-      { label: 'Soldering Stations', desc: '200–480°C rapid-heat irons with brass tip cleaners' },
-      { label: 'DC Power Rails', desc: 'Variable 0–30V / 5A digital supplies with current limits' },
-      { label: 'ESD & Scopes', desc: 'Anti-static grounded mats & dual-channel 100MHz scopes' },
-    ],
-    milestone: 'Working Circuit & PCB Prototype',
-    deliverables: [
-      { label: 'Circuit Assembly', desc: 'Custom sensor breadboards & clean through-hole soldered PCBs' },
-      { label: 'Motor Harnesses', desc: 'High-flex motor driver wiring with strain-relief headers' },
-      { label: 'Signal Diagnostics', desc: 'Power rail ripple testing & logic voltage verification' },
-    ],
-    safetyStandards: [
-      'ESD Dissipative Surface',
-      'Active Fume Extraction',
-      'Emergency Cutoff',
-      'ANSI Eye Protection',
-    ],
+    // Zone 02: Hardware and Prototyping Bench
+    zonePill: 'ZONE 02',
+    title: 'Hardware and Prototyping Bench',
+    tag: 'ELECTRONICS & HARDWARE ENGINEERING',
+    description:
+      'A hands-on engineering workspace where students learn electronics, assemble circuits, connect sensors, work with motors, and build functional hardware prototypes.',
+    leftCard: {
+      headerIcon: 'tools',
+      title: 'Professional Electronics Workstations',
+      subtitle: 'ELECTRONICS LAB INFRASTRUCTURE',
+      footerText: 'ELECTRONICS BENCH STANDARD',
+      items: [
+        {
+          iconType: 'soldering',
+          title: 'Soldering Stations',
+          desc: 'Temperature-controlled soldering irons (200–450°C) for circuit assembly and component connections.',
+        },
+        {
+          iconType: 'power',
+          title: 'DC Power Supplies',
+          desc: 'Adjustable 0–30V / 5A digital supplies for testing circuits and powering electronic projects.',
+        },
+        {
+          iconType: 'layers',
+          title: 'ESD-Safe Workbenches',
+          desc: 'Anti-static mats and grounding equipment to protect sensitive electronic components.',
+        },
+        {
+          iconType: 'scope',
+          title: 'Testing Instruments',
+          desc: 'Digital multimeters and oscilloscopes (e.g., 100MHz) for measuring voltage, current and signals.',
+        },
+        {
+          iconType: 'wrench',
+          title: 'Electronic Hand Tools',
+          desc: 'Wire cutters, strippers, precision screwdrivers and PCB handling tools.',
+        },
+      ],
+    },
+    rightCard: {
+      headerIcon: 'gear',
+      title: 'Circuit Building & Hardware Development',
+      subtitle: 'HANDS-ON ENGINEERING ACTIVITIES',
+      footerText: 'STUDENT HARDWARE MILESTONES',
+      items: [
+        {
+          iconType: 'nodes',
+          title: 'Circuit Assembly',
+          desc: 'Build electronic circuits using breadboards, sensors, resistors and other components.',
+        },
+        {
+          iconType: 'chip',
+          title: 'PCB Prototyping',
+          desc: 'Design, assemble and test basic printed circuit board (PCB) projects.',
+        },
+        {
+          iconType: 'motor',
+          title: 'Motor & Driver Integration',
+          desc: 'Connect and control DC, servo and BLDC motors for robotics applications.',
+        },
+        {
+          iconType: 'sensor',
+          title: 'Sensor Integration',
+          desc: 'Interface and test sensors with microcontrollers such as Arduino and ESP32.',
+        },
+        {
+          iconType: 'search',
+          title: 'Circuit Testing & Debugging',
+          desc: 'Identify connection errors, measure electrical signals and troubleshoot hardware problems.',
+        },
+      ],
+    },
   },
   {
-    // Zone 03: Innovation and maker space
-    summary: 'Additive manufacturing and mechanical fabrication space dedicated to rapid structural iteration, 3D printing, and mechanical chassis design.',
-    hardwareStandard: 'HEPA Active Filtration',
-    equipment: [
-      { label: '3D Printers', desc: 'Dual-extrusion FDM printers running PLA+ & PETG' },
-      { label: 'Rapid Cutters', desc: 'Enclosed desktop cutter for acrylic chassis panels' },
-      { label: 'Assembly Tools', desc: 'Calibrated metric hex keys, threaded inserts & calipers' },
-    ],
-    milestone: 'Custom 3D Chassis & Mechanism',
-    deliverables: [
-      { label: 'Rapid Prototyping', desc: 'Iterative 3D print slicing & structural infill tuning' },
-      { label: 'Mechanism Assembly', desc: 'Rack-and-pinion, planetary gearsets & joint linkages' },
-      { label: 'Chassis Integration', desc: 'Rigid mounting plates securing batteries & motors' },
-    ],
-    safetyStandards: [
-      'HEPA Air Extraction',
-      'Enclosed Chambers',
-      'Bio-Filaments',
-      'Thermal Protection',
-    ],
+    // Zone 03: Innovation & Maker Space
+    zonePill: 'ZONE 03',
+    title: 'Innovation & Maker Space',
+    tag: 'DESIGN, PROTOTYPING & FABRICATION',
+    description:
+      'A creative engineering workspace where students transform ideas into physical models using 3D design, digital fabrication, mechanical assembly, and rapid prototyping.',
+    leftCard: {
+      headerIcon: 'cube',
+      title: 'Digital Fabrication & Design Equipment',
+      subtitle: 'MAKER SPACE INFRASTRUCTURE',
+      footerText: 'MAKER SPACE STANDARD',
+      items: [
+        {
+          iconType: 'printer3d',
+          title: '3D Printers',
+          desc: 'FDM 3D printers for creating prototypes, robot parts, mechanical structures and custom components.',
+        },
+        {
+          iconType: 'laser',
+          title: 'Laser Cutting & Engraving',
+          desc: 'Enclosed cutting equipment for acrylic panels, labels and custom designs.',
+        },
+        {
+          iconType: 'monitor',
+          title: 'Design Workstations',
+          desc: 'Computers with 3D modelling and CAD software for designing printable objects.',
+        },
+        {
+          iconType: 'wrench',
+          title: 'Assembly Tools',
+          desc: 'Precision screwdrivers, hex keys, pliers, measuring tools and fasteners.',
+        },
+        {
+          iconType: 'layers',
+          title: 'Prototyping Materials',
+          desc: 'PLA filament, acrylic sheets, mounting hardware and reusable building materials.',
+        },
+      ],
+    },
+    rightCard: {
+      headerIcon: 'gear',
+      title: 'Product Design & Prototype Development',
+      subtitle: 'CREATIVE ENGINEERING ACTIVITIES',
+      footerText: 'STUDENT INNOVATION MILESTONES',
+      items: [
+        {
+          iconType: 'cube',
+          title: 'Rapid Prototyping',
+          desc: 'Design and 3D-print custom parts for robotics and engineering projects.',
+        },
+        {
+          iconType: 'gear',
+          title: 'Mechanical Design',
+          desc: 'Build gears, linkages, joints and simple mechanical systems.',
+        },
+        {
+          iconType: 'monitor',
+          title: '3D Model Development',
+          desc: 'Create and modify 3D models using CAD and design software.',
+        },
+        {
+          iconType: 'nodes',
+          title: 'Product Assembly',
+          desc: 'Combine printed parts, electronic components and mechanical structures.',
+        },
+        {
+          iconType: 'target',
+          title: 'Testing & Improvement',
+          desc: 'Test prototypes, identify design problems and improve product functionality.',
+        },
+      ],
+    },
   },
   {
-    // Zone 04: Drone control zone
-    summary: 'Enclosed indoor flight testing facility engineered for aerial kinematics, PID flight controller calibration, optical localization, and obstacle navigation.',
-    hardwareStandard: 'Tethered Arena Protocol',
-    equipment: [
-      { label: 'Flight Arena', desc: '360° high-tensile protective safety netting enclosure' },
-      { label: 'Radio Transmitters', desc: '2.4GHz ExpressLRS low-latency controllers with telemetry' },
-      { label: 'Optical Navigation', desc: 'Optical flow sensors, landing pads & obstacle gates' },
-    ],
-    milestone: 'Autonomous Tethered Flight',
-    deliverables: [
-      { label: 'Flight Stabilization', desc: 'Multi-axis PID gyro rate tuning & roll/pitch calibration' },
-      { label: 'Waypoint Execution', desc: 'Autonomous waypoint coordinate navigation & flight paths' },
-      { label: 'Obstacle Evasion', desc: 'Low-altitude obstacle avoidance & soft failsafe landings' },
-    ],
-    safetyStandards: [
-      'Enclosed Netting',
-      'LiPo Charging Bunker',
-      'Kill-Switch Lanyard',
-      'Fire Protocol',
-    ],
+    // Zone 04: Drone Control Zone
+    zonePill: 'ZONE 04',
+    title: 'Drone Control Zone',
+    tag: 'AERIAL SYSTEMS & FLIGHT TECHNOLOGY',
+    description:
+      'A dedicated aerial technology workspace where students explore drone components, flight controls, sensors, programming, and autonomous flight through supervised practical activities.',
+    leftCard: {
+      headerIcon: 'drone',
+      title: 'Drone Development & Flight Equipment',
+      subtitle: 'DRONE LAB INFRASTRUCTURE',
+      footerText: 'DRONE LAB STANDARD',
+      items: [
+        {
+          iconType: 'arena',
+          title: 'Indoor Flight Arena',
+          desc: 'Enclosed safety-netted flying area for controlled drone testing and practice.',
+        },
+        {
+          iconType: 'radio',
+          title: 'Drone Controllers',
+          desc: 'Radio transmitters and receivers for manual flight control and telemetry.',
+        },
+        {
+          iconType: 'chip',
+          title: 'Flight Control Systems',
+          desc: 'Flight controllers, gyroscopes, accelerometers, and electronic speed controllers (ESCs).',
+        },
+        {
+          iconType: 'sensor',
+          title: 'Navigation Sensors',
+          desc: 'Optical flow sensors, distance sensors, and positioning modules for navigation.',
+        },
+        {
+          iconType: 'wrench',
+          title: 'Drone Maintenance Tools',
+          desc: 'Propeller balancing tools, battery testers, spare motors, and precision repair kits.',
+        },
+      ],
+    },
+    rightCard: {
+      headerIcon: 'gear',
+      title: 'Drone Programming & Flight Operations',
+      subtitle: 'AERIAL ENGINEERING & PRACTICAL TRAINING',
+      footerText: 'STUDENT AERIAL ENGINEERING MILESTONES',
+      items: [
+        {
+          iconType: 'drone',
+          title: 'Drone Assembly',
+          desc: 'Understand components, assemble frames, connect motors, and install flight controllers.',
+        },
+        {
+          iconType: 'gyro',
+          title: 'Flight Stabilization',
+          desc: 'Explore gyroscopes, accelerometers, and basic flight stabilization through experiments.',
+        },
+        {
+          iconType: 'radio',
+          title: 'Manual Flight Control',
+          desc: 'Learn take-off, landing, hovering, directional movement, and safe drone operation.',
+        },
+        {
+          iconType: 'pin',
+          title: 'Sensor-Based Navigation',
+          desc: 'Use optical flow and distance sensors for controlled indoor navigation.',
+        },
+        {
+          iconType: 'shield',
+          title: 'Obstacle Detection',
+          desc: 'Experiment with obstacle avoidance, navigation challenges, and controlled landing procedures.',
+        },
+      ],
+    },
   },
 ];
 
@@ -396,77 +851,121 @@ export const LabSetupSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Detailed Side Panel for Active Zone (Span 7 of 12 - Rich Balanced Writing Area) */}
+            {/* Detailed Side Panel for Active Zone (Span 7 of 12 - Reference Matched Layout) */}
             <div
               ref={sidePanelRef}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
-              className="lg:col-span-7 p-2.5 sm:p-3 lg:p-3.5 rounded-xl bg-gradient-to-b from-white/[0.08] via-white/[0.04] to-transparent border border-white/15 backdrop-blur-md flex flex-col justify-between h-auto lg:h-full min-h-0 shadow-lg overflow-visible lg:overflow-hidden"
+              className="lg:col-span-7 p-2 sm:p-2.5 lg:p-3 rounded-2xl bg-[#09111e]/90 border border-cyan-500/30 backdrop-blur-xl flex flex-col justify-between h-auto lg:h-full min-h-0 shadow-[0_12px_40px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.08)] overflow-visible lg:overflow-hidden gap-1.5"
             >
               {(() => {
-                const spec = ZONE_EXTENDED_SPECS[activeZoneIndex] || ZONE_EXTENDED_SPECS[0];
+                const spec = ZONE_SPEC_DATA[activeZoneIndex] || ZONE_SPEC_DATA[0];
                 return (
-                  <div className="flex-1 flex flex-col justify-between min-h-0 gap-1.5 sm:gap-2 overflow-visible lg:overflow-hidden">
-                    {/* Active Zone Heading */}
-                    <div className="flex-none">
-                      <h3 className="font-serif text-lg sm:text-xl lg:text-[22px] text-white font-bold leading-tight tracking-tight text-center">
-                        {currentZone.name}
-                      </h3>
+                  <div className="flex-1 flex flex-col justify-between min-h-0 gap-1 sm:gap-1.5 overflow-visible lg:overflow-hidden">
+                    {/* Active Zone Header with Pill, Title & Tag */}
+                    <div className="flex-none text-center pt-0.5">
+                      <div className="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                        <span className="bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-black font-mono font-extrabold text-[9.5px] sm:text-[10.5px] px-2.5 py-0.5 rounded-full shadow-sm tracking-wide">
+                          {spec.zonePill}
+                        </span>
+                        <h3 className="font-serif text-base sm:text-lg lg:text-[20px] text-white font-bold tracking-tight">
+                          {spec.title}
+                        </h3>
+                        <span className="text-white/30 font-light hidden sm:inline">|</span>
+                        <span className="font-mono text-[8.5px] sm:text-[9.5px] tracking-wider uppercase text-cyan-300 px-2.5 py-0.5 rounded-full border border-cyan-500/40 bg-cyan-950/40 font-semibold shadow-xs">
+                          {spec.tag}
+                        </span>
+                      </div>
+                      <p className="text-[10px] sm:text-[11px] text-white/80 font-sans italic text-center max-w-xl mx-auto leading-tight mt-1 line-clamp-2 font-normal">
+                        {spec.description}
+                      </p>
                     </div>
 
-                    {/* Middle Two-Column Grid: Hardware Specs & Student Deliverables with Zero Void */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 flex-none lg:flex-1 min-h-0 items-stretch my-0.5">
-                      {/* Box 1: Workstation Equipment & Hardware */}
-                      <div className="p-2.5 sm:p-3 lg:p-3.5 rounded-xl bg-white/[0.05] border border-white/15 flex flex-col justify-between min-h-0 shadow-xs overflow-hidden">
-                        <div className="flex min-h-0 flex-1 flex-col justify-between">
-                          <div className="text-[10px] sm:text-[10.5px] uppercase tracking-wider text-white/85 font-mono font-bold mb-2 sm:mb-2.5 flex items-center flex-none">
-                            <div className="flex items-center gap-1.5">
-                              <span className={`w-1.5 h-1.5 rounded-full ${activeColor.dot}`} />
-                              <span>Workstation Hardware &amp; Tools</span>
-                            </div>
+                    {/* Middle Two-Column Grid: Hardware Specs & Student Mastery Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 flex-1 min-h-0 items-stretch my-0.5">
+                      {/* Left Card: Hardware & Infrastructure */}
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#0d1726]/85 border border-cyan-500/25 flex flex-col justify-between min-h-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden">
+                        {/* Card Header */}
+                        <div className="flex items-center gap-2 pb-1.5 border-b border-cyan-500/20 flex-none">
+                          <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+                            {renderZoneIcon(spec.leftCard.headerIcon, 'w-3.5 h-3.5')}
                           </div>
-                          <ul className="flex-1 flex flex-col justify-evenly py-1 sm:py-1.5 gap-2 sm:gap-2.5 font-sans text-[11px] sm:text-[11.5px] lg:text-[12px] text-white/95 leading-snug overflow-hidden">
-                            {spec.equipment.map((item, i) => (
-                              <li key={i} className="flex items-start gap-2 py-0.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-white/40 shrink-0 mt-1" />
-                                <div className="min-w-0 flex-1">
-                                  <strong className="text-white font-semibold">{item.label}: </strong>
-                                  <span className="text-white/85 leading-normal">{item.desc}</span>
-                                </div>
-                              </li>
-                            ))}
-                          </ul>
+                          <div className="min-w-0">
+                            <h4 className="font-serif text-[12px] sm:text-[13px] font-bold text-white leading-tight truncate">
+                              {spec.leftCard.title}
+                            </h4>
+                            <p className="font-mono text-[8px] sm:text-[8.5px] font-bold tracking-wider uppercase text-cyan-400/90 leading-none mt-0.5">
+                              {spec.leftCard.subtitle}
+                            </p>
+                          </div>
                         </div>
-                        <div className="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-between text-[8.5px] sm:text-[9px] font-mono text-white/60 shrink-0">
-                          <span>Bench Standard</span>
-                          <span className={`font-semibold ${activeColor.badge}`}>{spec.hardwareStandard}</span>
+
+                        {/* Items list */}
+                        <div className="flex-1 flex flex-col justify-evenly py-1 gap-1 sm:gap-1.5 overflow-hidden">
+                          {spec.leftCard.items.map((item, i) => (
+                            <div key={i} className="flex items-start gap-2">
+                              <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-md bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5 shadow-[0_0_6px_rgba(6,182,212,0.2)]">
+                                {renderZoneIcon(item.iconType, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[10px] sm:text-[10.5px] font-bold text-white leading-tight font-sans">
+                                  {item.title}
+                                </div>
+                                <div className="text-[8.5px] sm:text-[9px] text-white/75 font-sans leading-tight mt-0.5 line-clamp-2">
+                                  {item.desc}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Footer Standard */}
+                        <div className="rounded-lg bg-gradient-to-r from-amber-950/60 via-amber-900/30 to-amber-950/60 border border-amber-500/30 py-1 px-2.5 flex items-center justify-center gap-1.5 text-amber-300 font-mono text-[8px] sm:text-[8.5px] font-bold tracking-widest uppercase shadow-xs shrink-0">
+                          {renderZoneIcon('layers', 'w-3 h-3 text-amber-400')}
+                          <span>{spec.leftCard.footerText}</span>
                         </div>
                       </div>
 
-                      {/* Box 2: Student Deliverables & Mastery */}
-                      <div className="p-2.5 sm:p-3 lg:p-3.5 rounded-xl bg-white/[0.05] border border-white/15 flex flex-col justify-between min-h-0 shadow-xs overflow-hidden">
-                        <div className="flex min-h-0 flex-1 flex-col justify-between">
-                          <div className="text-[10px] sm:text-[10.5px] uppercase tracking-wider text-white/85 font-mono font-bold mb-2 sm:mb-2.5 flex items-center flex-none">
-                            <div className="flex items-center gap-1.5">
-                              <span className={`w-1.5 h-1.5 rounded-full ${activeColor.dot}`} />
-                              <span>Student Builds &amp; Lab Mastery</span>
-                            </div>
+                      {/* Right Card: Practical Activities & Mastery */}
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#0d1726]/85 border border-cyan-500/25 flex flex-col justify-between min-h-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden">
+                        {/* Card Header */}
+                        <div className="flex items-center gap-2 pb-1.5 border-b border-cyan-500/20 flex-none">
+                          <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+                            {renderZoneIcon(spec.rightCard.headerIcon, 'w-3.5 h-3.5')}
                           </div>
-                          <ul className="flex-1 flex flex-col justify-evenly py-1 sm:py-1.5 gap-2 sm:gap-2.5 font-sans text-[11px] sm:text-[11.5px] lg:text-[12px] text-white/95 leading-snug overflow-hidden">
-                            {spec.deliverables.map((item, i) => (
-                              <li key={i} className="flex items-start gap-2 py-0.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-white/40 shrink-0 mt-1" />
-                                <div className="min-w-0 flex-1">
-                                  <strong className="text-white font-semibold">{item.label}: </strong>
-                                  <span className="text-white/85 leading-normal">{item.desc}</span>
-                                </div>
-                              </li>
-                            ))}
-                          </ul>
+                          <div className="min-w-0">
+                            <h4 className="font-serif text-[12px] sm:text-[13px] font-bold text-white leading-tight truncate">
+                              {spec.rightCard.title}
+                            </h4>
+                            <p className="font-mono text-[8px] sm:text-[8.5px] font-bold tracking-wider uppercase text-cyan-400/90 leading-none mt-0.5">
+                              {spec.rightCard.subtitle}
+                            </p>
+                          </div>
                         </div>
-                        <div className="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-between text-[8.5px] sm:text-[9px] font-mono text-white/60 shrink-0">
-                          <span>Mastery Milestone</span>
-                          <span className={`font-semibold ${activeColor.badge}`}>{spec.milestone}</span>
+
+                        {/* Items list */}
+                        <div className="flex-1 flex flex-col justify-evenly py-1 gap-1 sm:gap-1.5 overflow-hidden">
+                          {spec.rightCard.items.map((item, i) => (
+                            <div key={i} className="flex items-start gap-2">
+                              <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-md bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5 shadow-[0_0_6px_rgba(6,182,212,0.2)]">
+                                {renderZoneIcon(item.iconType, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="text-[10px] sm:text-[10.5px] font-bold text-white leading-tight font-sans">
+                                  {item.title}
+                                </div>
+                                <div className="text-[8.5px] sm:text-[9px] text-white/75 font-sans leading-tight mt-0.5 line-clamp-2">
+                                  {item.desc}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Footer Milestone */}
+                        <div className="rounded-lg bg-gradient-to-r from-amber-950/60 via-amber-900/30 to-amber-950/60 border border-amber-500/30 py-1 px-2.5 flex items-center justify-center gap-1.5 text-amber-300 font-mono text-[8px] sm:text-[8.5px] font-bold tracking-widest uppercase shadow-xs shrink-0">
+                          {renderZoneIcon('trophy', 'w-3 h-3 text-amber-400')}
+                          <span>{spec.rightCard.footerText}</span>
                         </div>
                       </div>
                     </div>
