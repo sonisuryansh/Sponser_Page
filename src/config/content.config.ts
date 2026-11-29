@@ -308,7 +308,7 @@ export const siteConfig = {
       {
         id: 'data',
         name: 'Data Analytics',
-        shortLine: 'Working with data, finding patterns and sharing insights.',
+        shortLine: 'Students learn how to transform raw data into meaningful information through data collection, cleaning, statistical analysis, and interactive visualisation using real-world datasets and sensor-generated data.',
         iconType: 'data',
         movingIcons: ['BarChart3', 'Scatter', 'Search'],
         processFlow: ['DATA', 'ANALYSIS', 'VISUALISATION', 'INSIGHTS'],

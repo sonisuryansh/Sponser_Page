@@ -251,7 +251,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Data Analytics',
     name: 'Data Analytics',
     tag: 'EVIDENCE & INSIGHTS',
-    description: 'Working with data, finding patterns and sharing insights.',
+    description: 'Students learn how to transform raw data into meaningful information through data collection, cleaning, statistical analysis, and interactive visualisation using real-world datasets and sensor-generated data.',
     borderColor: 'border-[#FB923C]',
     accentColor: '#EA580C',
     barColor: '#EA580C',
