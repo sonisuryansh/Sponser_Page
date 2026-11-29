@@ -546,6 +546,7 @@ const DOMAINS: DomainData[] = [
     ],
     badgeNote: 'UNDERSTAND → EXPLORE → APPLY → BUILD',
     image: '/assets/computer_vision_object_recognition.webp',
+    video: '/assets/AI_And_ML_Learning.mp4',
     imageCaption: 'AI & Machine Learning',
     imageSubcaption: 'Students at a computer with a small camera-based project',
     imageTag: 'Neural Inference',
