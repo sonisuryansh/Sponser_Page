@@ -809,12 +809,7 @@ export const LabSetupSection: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/30 pointer-events-none" />
 
               {/* Zone Markers on Image */}
-              <div className="absolute inset-0 p-2 sm:p-2.5 flex flex-col justify-between pointer-events-none">
-                <div className="flex items-center justify-between text-[8.5px] sm:text-[9.5px] font-mono uppercase tracking-wider text-white/80 font-medium">
-                  <span className="px-2 py-0.5 rounded-[3px] bg-black/75 backdrop-blur-xs border border-white/15">Dedicated Space Layout</span>
-                  <span className="px-2 py-0.5 rounded-[3px] bg-black/75 backdrop-blur-xs border border-white/15">Safety & Flow Standard</span>
-                </div>
-
+              <div className="absolute inset-0 p-2 sm:p-2.5 flex flex-col justify-end pointer-events-none">
                 {/* Pin Buttons on Image */}
                 <div
                   className="grid grid-cols-2 gap-1 sm:gap-1.5 pointer-events-auto"
