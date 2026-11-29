@@ -708,20 +708,28 @@ export const siteConfig = {
   // Act 3: 10 Teacher Empowerment
   teacherEmpowerment: {
     eyebrow: 'Educator Support',
-    headline: 'Teacher Empowerment',
-    message: 'Our Instructors run the student programme. Teachers get a few workshops to get ahead with AI.',
-    students: {
-      title: 'Full Turnkey Delivery',
-      heading: 'MedhaArc Mentors Lead 100% of the Lab Sessions',
-      details: [
-        'Dedicated Expert Mentorship: Trained instructors conduct every weekly hands-on practical session in your school.',
-        'Zero Preparation for School Faculty: No lesson planning, lab setup, or hardware grading load on regular teachers.',
-        'Complete Safety & Tool Governance: Instructors manage component inventories, battery safety, and equipment maintenance.',
-        'Milestone Tracking & Showcase Readiness: Formative concept tracking and annual exhibition readiness managed end-to-end.',
-      ],
-      chips: ['100% Turnkey Delivery', 'Zero Teacher Burden', 'Safety Certified'],
-    },
-    workshopTiming: 'Short workshops to upgrade their own skills with AI. Offered after the programme is under way, completed within 4–5 workshops.',
+    headline: 'Teachers Empowering Through Digital Transformation',
+    message: 'Our Instructors run the student programme. Teachers get practical technology workshops to integrate AI into everyday teaching.',
+    capabilities: [
+      {
+        title: 'Smart Notes & Study Materials',
+        description: 'Convert books and PDFs into structured notes and student-friendly resources.',
+      },
+      {
+        title: 'Automated Assessment Preparation',
+        description: 'Create MCQs, question banks, worksheets, quizzes, and evaluation materials.',
+      },
+      {
+        title: 'AI-Assisted Lesson Planning',
+        description: 'Prepare lesson plans, classroom activities, and subject-wise teaching resources.',
+      },
+      {
+        title: 'Personalized Learning Resources',
+        description: 'Develop different explanations, practice exercises, and learning materials for varied learning levels.',
+        badge: 'Recommended',
+      },
+    ],
+    workshopTiming: 'Five practical technology workshops designed to help teachers integrate AI and digital tools into everyday teaching activities.',
     workshops: [
       {
         title: 'Transforming Learning Materials into Smart Notes',
