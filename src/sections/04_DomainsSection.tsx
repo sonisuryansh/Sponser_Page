@@ -15,9 +15,47 @@ import {
   ChevronRight,
   Wrench,
   TrendingUp,
+  GraduationCap,
+  Cpu,
+  Laptop,
+  Camera,
+  Database,
+  BookOpen,
+  Search,
+  Sliders,
+  Wind,
+  GitBranch,
+  ArrowRight,
+  FlaskConical,
+  Pencil,
+  Layers,
+  Activity,
+  Filter,
 } from 'lucide-react';
 import { ChapterShell } from '../components/ChapterShell';
 import { siteConfig } from '../config/content.config';
+
+export interface WhatStudentDoes {
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+  iconBg: string;
+  iconColor: string;
+  visual: React.ReactNode;
+}
+
+export interface WorkflowStep {
+  num: string;
+  title: string;
+  desc?: string;
+  icon: React.ReactNode;
+}
+
+export interface DomainWorkflow {
+  badgeTitle: string;
+  subtitle: string;
+  steps: WorkflowStep[];
+}
 
 interface DomainData {
   id: string;
@@ -52,6 +90,10 @@ interface DomainData {
   imageCaption: string;
   imageSubcaption: string;
   imageTag: string;
+  modalHeadline: React.ReactNode;
+  tagline: string;
+  whatStudentsDo: WhatStudentDoes[];
+  workflow: DomainWorkflow;
 }
 
 // Custom vector line-art icons matching Image 1
@@ -146,6 +188,225 @@ const AerialDroneVector: React.FC = () => (
   </svg>
 );
 
+// 12 Dedicated High-Fidelity SVG Illustrations for Domain Modals (Matching User References)
+const RoboticsBreadboardVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="8" y="10" width="144" height="56" rx="6" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.5" />
+    <rect x="14" y="16" width="132" height="44" rx="4" fill="#FFFFFF" />
+    {Array.from({ length: 12 }).map((_, col) => (
+      <React.Fragment key={col}>
+        <circle cx={24 + col * 10} cy="24" r="1.2" fill="#94A3B8" />
+        <circle cx={24 + col * 10} cy="30" r="1.2" fill="#94A3B8" />
+        <circle cx={24 + col * 10} cy="46" r="1.2" fill="#94A3B8" />
+        <circle cx={24 + col * 10} cy="52" r="1.2" fill="#94A3B8" />
+      </React.Fragment>
+    ))}
+    <rect x="58" y="24" width="44" height="28" rx="3" fill="#0284C7" stroke="#0369A1" strokeWidth="1" />
+    <rect x="66" y="30" width="28" height="16" rx="2" fill="#0F172A" />
+    <circle cx="62" cy="28" r="1.5" fill="#38BDF8" />
+    <path d="M34 24 Q50 6 70 24" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" fill="none" />
+    <path d="M44 30 Q60 58 84 52" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" fill="none" />
+    <path d="M124 24 Q106 6 86 24" stroke="#10B981" strokeWidth="2" strokeLinecap="round" fill="none" />
+    <path d="M114 52 Q95 64 74 52" stroke="#6366F1" strokeWidth="2" strokeLinecap="round" fill="none" />
+  </svg>
+);
+
+const RoboticsCodeVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="24" y="6" width="112" height="54" rx="5" fill="#0F172A" stroke="#334155" strokeWidth="1.5" />
+    <rect x="27" y="9" width="106" height="48" rx="3" fill="#1E293B" />
+    <rect x="27" y="9" width="106" height="8" fill="#0F172A" />
+    <circle cx="33" cy="13" r="1.5" fill="#EF4444" />
+    <circle cx="38" cy="13" r="1.5" fill="#F59E0B" />
+    <circle cx="43" cy="13" r="1.5" fill="#10B981" />
+    <rect x="33" y="21" width="22" height="2.5" rx="1" fill="#38BDF8" />
+    <rect x="58" y="21" width="34" height="2.5" rx="1" fill="#F43F5E" />
+    <rect x="33" y="27" width="46" height="2.5" rx="1" fill="#A855F7" />
+    <rect x="82" y="27" width="24" height="2.5" rx="1" fill="#10B981" />
+    <rect x="40" y="33" width="30" height="2.5" rx="1" fill="#FBBF24" />
+    <rect x="73" y="33" width="40" height="2.5" rx="1" fill="#38BDF8" />
+    <rect x="40" y="39" width="55" height="2.5" rx="1" fill="#94A3B8" />
+    <rect x="33" y="45" width="28" height="2.5" rx="1" fill="#10B981" />
+    <path d="M14 60h132l-8 7H22l-8-7z" fill="#94A3B8" stroke="#64748B" strokeWidth="1" />
+    <rect x="68" y="61" width="24" height="2" rx="1" fill="#CBD5E1" />
+  </svg>
+);
+
+const RoboticsCarVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="46" y="20" width="68" height="36" rx="6" fill="#0284C7" stroke="#0369A1" strokeWidth="1.5" />
+    <rect x="52" y="24" width="56" height="28" rx="4" fill="#0F172A" />
+    <circle cx="68" cy="14" r="8" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1.5" />
+    <circle cx="68" cy="14" r="4.5" fill="#0F172A" />
+    <circle cx="92" cy="14" r="8" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1.5" />
+    <circle cx="92" cy="14" r="4.5" fill="#0F172A" />
+    <rect x="68" y="29" width="24" height="18" rx="3" fill="#1E293B" stroke="#38BDF8" strokeWidth="1" />
+    <circle cx="80" cy="38" r="3" fill="#EA580C" />
+    <rect x="30" y="16" width="12" height="18" rx="3" fill="#FACC15" stroke="#CA8A04" strokeWidth="1.5" />
+    <rect x="30" y="42" width="12" height="18" rx="3" fill="#FACC15" stroke="#CA8A04" strokeWidth="1.5" />
+    <rect x="118" y="16" width="12" height="18" rx="3" fill="#FACC15" stroke="#CA8A04" strokeWidth="1.5" />
+    <rect x="118" y="42" width="12" height="18" rx="3" fill="#FACC15" stroke="#CA8A04" strokeWidth="1.5" />
+  </svg>
+);
+
+const AITrainingVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="12" y="10" width="136" height="56" rx="6" fill="#FAF5FF" stroke="#E9D5FF" strokeWidth="1" />
+    <line x1="38" y1="24" x2="80" y2="20" stroke="#C084FC" strokeWidth="1.2" />
+    <line x1="38" y1="24" x2="80" y2="38" stroke="#C084FC" strokeWidth="1.2" />
+    <line x1="38" y1="38" x2="80" y2="20" stroke="#C084FC" strokeWidth="1.2" />
+    <line x1="38" y1="38" x2="80" y2="38" stroke="#C084FC" strokeWidth="1.2" />
+    <line x1="38" y1="52" x2="80" y2="38" stroke="#C084FC" strokeWidth="1.2" />
+    <line x1="38" y1="52" x2="80" y2="56" stroke="#C084FC" strokeWidth="1.2" />
+    <line x1="80" y1="20" x2="122" y2="38" stroke="#9333EA" strokeWidth="1.5" />
+    <line x1="80" y1="38" x2="122" y2="38" stroke="#9333EA" strokeWidth="1.5" />
+    <line x1="80" y1="56" x2="122" y2="38" stroke="#9333EA" strokeWidth="1.5" />
+    <circle cx="38" cy="24" r="5" fill="#A855F7" />
+    <circle cx="38" cy="38" r="5" fill="#A855F7" />
+    <circle cx="38" cy="52" r="5" fill="#A855F7" />
+    <circle cx="80" cy="20" r="5.5" fill="#9333EA" />
+    <circle cx="80" cy="38" r="5.5" fill="#9333EA" />
+    <circle cx="80" cy="56" r="5.5" fill="#9333EA" />
+    <circle cx="122" cy="38" r="7" fill="#7E22CE" stroke="#F3E8FF" strokeWidth="2" />
+    <rect x="88" y="14" width="54" height="15" rx="4" fill="#0F172A" />
+    <text x="115" y="24.5" textAnchor="middle" fill="#34D399" fontSize="8" fontWeight="bold" fontFamily="monospace">98.4% Acc</text>
+  </svg>
+);
+
+const AICameraVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="18" y="10" width="124" height="56" rx="6" fill="#0F172A" stroke="#334155" strokeWidth="1.2" />
+    <rect x="44" y="20" width="60" height="36" rx="2" stroke="#22C55E" strokeWidth="1.8" strokeDasharray="4 2" fill="#22C55E" fillOpacity="0.1" />
+    <path d="M41 24v-7h7m52 0h7v7m0 28v7h-7m-52 0h-7v-7" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="74" cy="38" r="2.5" fill="#EF4444" />
+    <rect x="44" y="13" width="52" height="9" rx="2" fill="#22C55E" />
+    <text x="70" y="20" textAnchor="middle" fill="#0F172A" fontSize="7" fontWeight="bold" fontFamily="sans-serif">OBJECT [99%]</text>
+  </svg>
+);
+
+const AIEthicsVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="16" y="10" width="128" height="56" rx="6" fill="#F0FDF4" stroke="#BBF7D0" strokeWidth="1" />
+    <path d="M80 18l24 9v14c0 14-10 22-24 25-14-3-24-11-24-25V27l24-9z" fill="#16A34A" stroke="#15803D" strokeWidth="1.5" />
+    <path d="M72 38l6 6 12-12" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M36 28h16M44 28v14M38 42h12" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M108 28h16M116 28v14M110 42h12" stroke="#059669" strokeWidth="1.5" strokeLinecap="round" />
+  </svg>
+);
+
+const DataStreamVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="16" y="10" width="128" height="56" rx="6" fill="#EFF6FF" stroke="#BFDBFE" strokeWidth="1" />
+    <g transform="translate(32, 16)">
+      <ellipse cx="16" cy="7" rx="15" ry="6" fill="#3B82F6" />
+      <path d="M1 7v10c0 3.3 6.7 6 15 6s15-2.7 15-6V7" fill="#2563EB" />
+      <path d="M1 17v10c0 3.3 6.7 6 15 6s15-2.7 15-6V17" fill="#1D4ED8" />
+      <ellipse cx="16" cy="7" rx="15" ry="6" stroke="#93C5FD" strokeWidth="1" fill="none" />
+      <ellipse cx="16" cy="17" rx="15" ry="6" stroke="#93C5FD" strokeWidth="1" fill="none" />
+      <ellipse cx="16" cy="27" rx="15" ry="6" stroke="#93C5FD" strokeWidth="1" fill="none" />
+    </g>
+    <path d="M72 38c10-14 16 14 26 0s16 14 26 0" stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="98" cy="38" r="3" fill="#EF4444" />
+    <circle cx="124" cy="38" r="3" fill="#10B981" />
+    <rect x="74" y="14" width="46" height="11" rx="3" fill="#0284C7" />
+    <text x="97" y="22.5" textAnchor="middle" fill="#FFFFFF" fontSize="7" fontWeight="bold" fontFamily="monospace">100Hz TELEM</text>
+  </svg>
+);
+
+const DataVarianceVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="16" y="10" width="128" height="56" rx="6" fill="#FFF7ED" stroke="#FED7AA" strokeWidth="1" />
+    <rect x="34" y="46" width="8" height="14" rx="1" fill="#FDBA74" />
+    <rect x="46" y="36" width="8" height="24" rx="1" fill="#FB923C" />
+    <rect x="58" y="24" width="8" height="36" rx="1" fill="#EA580C" />
+    <rect x="70" y="28" width="8" height="32" rx="1" fill="#EA580C" />
+    <rect x="82" y="38" width="8" height="22" rx="1" fill="#FB923C" />
+    <rect x="94" y="48" width="8" height="12" rx="1" fill="#FDBA74" />
+    <rect x="106" y="20" width="8" height="40" rx="1" fill="#EF4444" />
+    <path d="M30 54 Q64 12 118 54" stroke="#C2410C" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 2" />
+    <circle cx="110" cy="20" r="3" fill="#EF4444" />
+    <rect x="100" y="8" width="42" height="10" rx="2" fill="#EF4444" />
+    <text x="121" y="15.5" textAnchor="middle" fill="#FFFFFF" fontSize="6.5" fontWeight="bold" fontFamily="sans-serif">ANOMALY 3σ</text>
+  </svg>
+);
+
+const DataDashboardVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="16" y="8" width="128" height="60" rx="6" fill="#0F172A" stroke="#334155" strokeWidth="1.2" />
+    <rect x="22" y="14" width="60" height="28" rx="3" fill="#1E293B" />
+    <path d="M26 36l12-10 14 6 16-14 8 4" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+    <rect x="86" y="14" width="52" height="28" rx="3" fill="#1E293B" />
+    <path d="M96 36 A16 16 0 0 1 128 36" stroke="#475569" strokeWidth="4" strokeLinecap="round" fill="none" />
+    <path d="M96 36 A16 16 0 0 1 120 23" stroke="#F59E0B" strokeWidth="4" strokeLinecap="round" fill="none" />
+    <rect x="22" y="46" width="36" height="16" rx="2" fill="#1E293B" />
+    <text x="40" y="57" textAnchor="middle" fill="#34D399" fontSize="8" fontWeight="bold" fontFamily="monospace">94.8%</text>
+    <rect x="62" y="46" width="76" height="16" rx="2" fill="#1E293B" />
+    <rect x="66" y="52" width="48" height="4" rx="2" fill="#A855F7" />
+  </svg>
+);
+
+const AirfoilLiftVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="12" y="8" width="136" height="60" rx="6" fill="#F0FDF4" stroke="#DCFCE7" strokeWidth="1" />
+    <path d="M16 22 C40 10 90 10 140 22" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="3 2" />
+    <path d="M16 28 C45 14 85 14 140 30" stroke="#0284C7" strokeWidth="1.8" />
+    <path d="M16 54 C50 56 90 56 140 50" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="3 2" />
+    <path d="M30 42 C40 24 100 24 130 42 C100 44 50 46 30 42 Z" fill="#E2E8F0" stroke="#475569" strokeWidth="2" />
+    <path d="M80 34V12m-4 5l4-5 4 5" stroke="#EA580C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <text x="96" y="18" fill="#EA580C" fontSize="10" fontWeight="bold" fontFamily="sans-serif">Lift ↑</text>
+  </svg>
+);
+
+const DroneObstacleVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="12" y="8" width="136" height="60" rx="6" fill="#F0FDF4" stroke="#DCFCE7" strokeWidth="1" />
+    <path d="M30 46 Q65 14 105 38 T138 28" stroke="#0F172A" strokeWidth="1.8" strokeDasharray="4 3" fill="none" />
+    <g transform="translate(68, 14)">
+      <rect x="6" y="6" width="10" height="7" rx="3" fill="#15803D" />
+      <path d="M3 4l16 11m0-11L3 15" stroke="#0F172A" strokeWidth="1.5" />
+      <circle cx="3" cy="4" r="2.5" fill="#22C55E" />
+      <circle cx="19" cy="4" r="2.5" fill="#22C55E" />
+      <circle cx="3" cy="15" r="2.5" fill="#22C55E" />
+      <circle cx="19" cy="15" r="2.5" fill="#22C55E" />
+    </g>
+    <g transform="translate(45, 36)">
+      <polygon points="6,2 12,18 0,18" fill="#F97316" stroke="#C2410C" strokeWidth="1" />
+      <rect x="2" y="8" width="8" height="3" fill="#FFFFFF" />
+    </g>
+    <g transform="translate(100, 42)">
+      <polygon points="6,2 12,18 0,18" fill="#F97316" stroke="#C2410C" strokeWidth="1" />
+      <rect x="2" y="8" width="8" height="3" fill="#FFFFFF" />
+    </g>
+    <path d="M136 20c-3 0-5 2-5 5 0 4 5 9 5 9s5-5 5-9c0-3-2-5-5-5z" fill="#22C55E" stroke="#15803D" strokeWidth="1" />
+    <circle cx="136" cy="24" r="1.5" fill="#FFFFFF" />
+  </svg>
+);
+
+const DroneTelemetryVisual: React.FC = () => (
+  <svg viewBox="0 0 160 76" fill="none" className="w-full h-full drop-shadow-2xs">
+    <rect x="24" y="8" width="112" height="52" rx="5" fill="#0F172A" stroke="#334155" strokeWidth="1.2" />
+    <rect x="27" y="11" width="106" height="46" rx="3" fill="#1E293B" />
+    <path d="M30 36h12l6-14 8 26 8-16 6 8 8-4h20" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <g transform="translate(106, 32)">
+      <circle cx="12" cy="12" r="9" fill="#64748B" stroke="#94A3B8" strokeWidth="1.5" />
+      <circle cx="12" cy="12" r="4" fill="#1E293B" />
+      {Array.from({ length: 6 }).map((_, i) => (
+        <rect
+          key={i}
+          x="10.5"
+          y="1"
+          width="3"
+          height="4"
+          rx="1"
+          fill="#94A3B8"
+          transform={`rotate(${i * 60} 12 12)`}
+        />
+      ))}
+    </g>
+    <path d="M16 60h128l-8 7H24l-8-7z" fill="#94A3B8" stroke="#64748B" strokeWidth="1" />
+  </svg>
+);
+
 const DOMAINS: DomainData[] = [
   {
     id: 'robotics',
@@ -154,7 +415,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Robotics & Automation',
     name: 'Robotics & Automation',
     tag: 'PHYSICAL COMPUTING',
-    description: 'Students learn how electronics, sensors, motors, and programming work together to create automated systems.',
+    description: 'Electronics, sensors, control systems, programming, and mechanical engineering come together to help students understand how intelligent machines work.',
     borderColor: 'border-[#38BDF8]',
     accentColor: '#0284C7',
     barColor: '#0284C7',
@@ -195,6 +456,49 @@ const DOMAINS: DomainData[] = [
     imageCaption: 'Robotics & Automation',
     imageSubcaption: 'Students at a build bench with a wheeled robot car',
     imageTag: 'School Lab Platform',
+    modalHeadline: (
+      <span>
+        Build, Program and Automate <span className="text-[#EA580C]">Real-World Machines</span>
+      </span>
+    ),
+    tagline: 'Intelligent electronics, physical computing and autonomous loops',
+    whatStudentsDo: [
+      {
+        title: 'Assemble Physical Robotics Kits',
+        desc: 'Assemble, connect, and wire robotics components, motors, sensors, and electronic circuits.',
+        icon: <Wrench className="w-4 h-4 text-[#0284C7]" />,
+        iconBg: 'bg-sky-100',
+        iconColor: '#0284C7',
+        visual: <RoboticsBreadboardVisual />,
+      },
+      {
+        title: 'Program Autonomous Systems',
+        desc: 'Write programs that allow robots to respond automatically to sensor inputs and environmental changes.',
+        icon: <Code2 className="w-4 h-4 text-[#9333EA]" />,
+        iconBg: 'bg-purple-100',
+        iconColor: '#9333EA',
+        visual: <RoboticsCodeVisual />,
+      },
+      {
+        title: 'Test, Debug and Optimize',
+        desc: 'Test robotic systems, identify hardware and software errors, troubleshoot circuits, and improve mechanical performance.',
+        icon: <Cpu className="w-4 h-4 text-[#EA580C]" />,
+        iconBg: 'bg-orange-100',
+        iconColor: '#EA580C',
+        visual: <RoboticsCarVisual />,
+      },
+    ],
+    workflow: {
+      badgeTitle: 'THE LEARNING WORKFLOW',
+      subtitle: 'A continuous engineering and problem-solving cycle.',
+      steps: [
+        { num: '01', title: 'DESIGN', icon: <Pencil className="w-3.5 h-3.5" /> },
+        { num: '02', title: 'BUILD', icon: <Layers className="w-3.5 h-3.5" /> },
+        { num: '03', title: 'CODE', icon: <Code2 className="w-3.5 h-3.5" /> },
+        { num: '04', title: 'TEST', icon: <FlaskConical className="w-3.5 h-3.5" /> },
+        { num: '05', title: 'IMPROVE', icon: <TrendingUp className="w-3.5 h-3.5" /> },
+      ],
+    },
   },
   {
     id: 'ai-ml',
@@ -243,6 +547,48 @@ const DOMAINS: DomainData[] = [
     imageCaption: 'AI & Machine Learning',
     imageSubcaption: 'Students at a computer with a small camera-based project',
     imageTag: 'Neural Inference',
+    modalHeadline: (
+      <span>
+        Explore, Train and Deploy <span className="text-[#9333EA]">Intelligent Models</span>
+      </span>
+    ),
+    tagline: 'Intelligent systems, model concepts and responsible AI',
+    whatStudentsDo: [
+      {
+        title: 'Train AI Models',
+        desc: 'Train edge AI models using sample image datasets and understand training, prediction, and accuracy.',
+        icon: <Database className="w-4 h-4 text-[#0284C7]" />,
+        iconBg: 'bg-sky-100',
+        iconColor: '#0284C7',
+        visual: <AITrainingVisual />,
+      },
+      {
+        title: 'Real-Time Recognition',
+        desc: 'Implement real-time object and pattern recognition and explore camera-based computer vision applications.',
+        icon: <Camera className="w-4 h-4 text-[#9333EA]" />,
+        iconBg: 'bg-purple-100',
+        iconColor: '#9333EA',
+        visual: <AICameraVisual />,
+      },
+      {
+        title: 'Responsible AI',
+        desc: 'Examine model bias and prediction limitations and learn responsible AI practices and ethical considerations.',
+        icon: <ShieldCheck className="w-4 h-4 text-[#16A34A]" />,
+        iconBg: 'bg-emerald-100',
+        iconColor: '#16A34A',
+        visual: <AIEthicsVisual />,
+      },
+    ],
+    workflow: {
+      badgeTitle: 'Learning Progression',
+      subtitle: 'A structured journey from cognitive concepts to practical model deployment.',
+      steps: [
+        { num: '01', title: 'Understand', desc: 'AI fundamentals and machine learning concepts.', icon: <BookOpen className="w-3.5 h-3.5" /> },
+        { num: '02', title: 'Explore', desc: 'Datasets, patterns and computer vision.', icon: <Search className="w-3.5 h-3.5" /> },
+        { num: '03', title: 'Apply', desc: 'Train and test AI models.', icon: <Code2 className="w-3.5 h-3.5" /> },
+        { num: '04', title: 'Build', desc: 'Develop practical AI-powered applications.', icon: <Layers className="w-3.5 h-3.5" /> },
+      ],
+    },
   },
   {
     id: 'data-analytics',
@@ -291,6 +637,48 @@ const DOMAINS: DomainData[] = [
     imageCaption: 'Data Analytics',
     imageSubcaption: 'Students reading a chart on a screen together',
     imageTag: 'Live Telemetry',
+    modalHeadline: (
+      <span>
+        Collect, Analyze and Visualize <span className="text-[#EA580C]">Real-World Telemetry</span>
+      </span>
+    ),
+    tagline: 'Working with data, finding patterns and sharing insights',
+    whatStudentsDo: [
+      {
+        title: 'Data Collection',
+        desc: 'Collect live sensor telemetry and data logs, work with real-world datasets, and organise data for analysis.',
+        icon: <Database className="w-4 h-4 text-[#0284C7]" />,
+        iconBg: 'bg-sky-100',
+        iconColor: '#0284C7',
+        visual: <DataStreamVisual />,
+      },
+      {
+        title: 'Data Cleaning & Statistical Analysis',
+        desc: 'Identify missing and noisy data, calculate averages, variance and key measures, and detect trends and anomalies.',
+        icon: <BarChart2 className="w-4 h-4 text-[#EA580C]" />,
+        iconBg: 'bg-orange-100',
+        iconColor: '#EA580C',
+        visual: <DataVarianceVisual />,
+      },
+      {
+        title: 'Data Visualisation & Insights',
+        desc: 'Create interactive charts and dashboards, interpret patterns, and present data-driven findings.',
+        icon: <Activity className="w-4 h-4 text-[#9333EA]" />,
+        iconBg: 'bg-purple-100',
+        iconColor: '#9333EA',
+        visual: <DataDashboardVisual />,
+      },
+    ],
+    workflow: {
+      badgeTitle: 'Learning Progression',
+      subtitle: 'From raw sensor collection to executive insights and visual dashboards.',
+      steps: [
+        { num: '01', title: 'Collect', desc: 'Gather datasets, sensor readings and logs.', icon: <Database className="w-3.5 h-3.5" /> },
+        { num: '02', title: 'Clean', desc: 'Filter noise and prepare reliable datasets.', icon: <Filter className="w-3.5 h-3.5" /> },
+        { num: '03', title: 'Analyse', desc: 'Apply statistics, identify trends and anomalies.', icon: <TrendingUp className="w-3.5 h-3.5" /> },
+        { num: '04', title: 'Visualise', desc: 'Build dashboards and communicate insights.', icon: <BarChart2 className="w-3.5 h-3.5" /> },
+      ],
+    },
   },
   {
     id: 'aerial-systems',
@@ -339,6 +727,48 @@ const DOMAINS: DomainData[] = [
     imageCaption: 'Aerial Systems',
     imageSubcaption: 'Indoor hoop and obstacle course with a small guarded drone',
     imageTag: 'Safe Lab Protocol',
+    modalHeadline: (
+      <span>
+        Master Flight Dynamics and <span className="text-[#16A34A]">Drone Telemetry</span>
+      </span>
+    ),
+    tagline: 'Understanding flight, mastering aerial technology',
+    whatStudentsDo: [
+      {
+        title: 'Understand Flight Dynamics',
+        desc: 'Explore lift, thrust, drag, and weight, and understand airfoil physics and flight stability.',
+        icon: <Wind className="w-4 h-4 text-[#0284C7]" />,
+        iconBg: 'bg-sky-100',
+        iconColor: '#0284C7',
+        visual: <AirfoilLiftVisual />,
+      },
+      {
+        title: 'Practice Drone Piloting',
+        desc: 'Fly precision indoor obstacle courses and develop controlled flight and navigation skills.',
+        icon: <Plane className="w-4 h-4 text-[#EA580C]" />,
+        iconBg: 'bg-orange-100',
+        iconColor: '#EA580C',
+        visual: <DroneObstacleVisual />,
+      },
+      {
+        title: 'Work with Flight Telemetry',
+        desc: 'Calibrate flight sensors and gyroscopes, and understand PID-based flight stabilization and telemetry data.',
+        icon: <Sliders className="w-4 h-4 text-[#9333EA]" />,
+        iconBg: 'bg-purple-100',
+        iconColor: '#9333EA',
+        visual: <DroneTelemetryVisual />,
+      },
+    ],
+    workflow: {
+      badgeTitle: 'Learning Progression',
+      subtitle: 'Aerodynamic mastery from airfoil physics to precision indoor obstacle courses.',
+      steps: [
+        { num: '01', title: 'Understand', desc: 'Flight physics & aerodynamics.', icon: <Wind className="w-3.5 h-3.5" /> },
+        { num: '02', title: 'Explore', desc: 'Drone components & flight systems.', icon: <Cpu className="w-3.5 h-3.5" /> },
+        { num: '03', title: 'Operate', desc: 'Indoor piloting & obstacle navigation.', icon: <Plane className="w-3.5 h-3.5" /> },
+        { num: '04', title: 'Calibrate', desc: 'Flight telemetry & PID stabilization.', icon: <Sliders className="w-3.5 h-3.5" /> },
+      ],
+    },
   },
 ];
 
@@ -861,22 +1291,32 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
               onClick={(e) => e.stopPropagation()}
             >
               {/* Animated Transition Container for Domain Swaps */}
-              <div ref={modalContentRef} key={activeCard.id} className="w-full">
+              <div ref={modalContentRef} key={activeCard.id} className="w-full flex flex-col gap-3.5 sm:gap-4">
                 {/* Modal Header */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs transition-colors duration-500">
+                <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2.5 sm:gap-3">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs shrink-0">
                       {DOMAIN_VECTORS[activeCardIndex]}
                     </div>
                     <div>
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0F172A] leading-tight">
-                        {activeCard.name}
-                      </h3>
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-serif text-lg sm:text-xl xl:text-2xl font-bold text-[#0F172A] leading-tight">
+                          {activeCard.name}
+                        </h3>
+                        <span className={`font-mono text-[8px] sm:text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full border ${activeCard.tagBg}`}>
+                          Domain 0{activeCardIndex + 1}
+                        </span>
+                      </div>
+                      {activeCard.tagline && (
+                        <p className="font-serif italic text-[11px] sm:text-xs text-slate-500 font-light mt-0.5">
+                          {activeCard.tagline}
+                        </p>
+                      )}
                     </div>
                   </div>
 
                   {/* Right controls: 4-Domain Step Indicator + Prev, Next & Close Button */}
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     {/* Domain Step Pills (01, 02, 03, 04) */}
                     <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-slate-50 border border-slate-200/80 rounded-full">
                       {DOMAINS.map((d, dIdx) => {
@@ -890,8 +1330,9 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                               setActiveCardIndex(dIdx);
                               onSlideChange?.(dIdx + 3);
                             }}
-                            className={`h-2 rounded-full transition-all duration-400 cursor-pointer ${isCurrent ? 'w-6' : 'w-2 bg-slate-200 hover:bg-slate-300'
-                              }`}
+                            className={`h-2 rounded-full transition-all duration-400 cursor-pointer ${
+                              isCurrent ? 'w-6' : 'w-2 bg-slate-200 hover:bg-slate-300'
+                            }`}
                             style={{
                               backgroundColor: isCurrent ? activeCard.accentColor : undefined,
                             }}
@@ -949,62 +1390,115 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   </div>
                 </div>
 
-                {/* Modal Body */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                  {/* Left Column: Domain copy and process */}
-                  <div className="lg:col-span-7 space-y-3">
-                    <p className="font-sans text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
-                      {activeCard.description}
-                    </p>
+                {/* Domain Overview Headline & Description */}
+                <div>
+                  <h4 className="font-serif text-base sm:text-lg lg:text-xl font-bold text-[#0F172A] leading-snug mb-1">
+                    {activeCard.modalHeadline}
+                  </h4>
+                  <div
+                    className="w-10 h-0.5 rounded-full mb-1.5"
+                    style={{ backgroundColor: activeCard.barColor }}
+                  />
+                  <p className="font-sans text-xs sm:text-[12.5px] text-[#475569] leading-relaxed max-w-4xl font-normal">
+                    {activeCard.description}
+                  </p>
+                </div>
 
-                    <h4 className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
-                      What students do
-                    </h4>
-                    <ul className="space-y-2">
-                      {activeCard.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-sm leading-relaxed text-slate-700">
-                          <Check className="mt-1 h-4 w-4 shrink-0" style={{ color: activeCard.accentColor }} aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
-                      {(activeCard.badgeNote ?? '').split('→').map((step) => (
-                        <span
-                          key={step}
-                          className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-mono text-[10px] font-semibold text-slate-600"
-                        >
-                          {step.trim()}
-                        </span>
-                      ))}
-                    </div>
+                {/* Section: WHAT STUDENTS DO (Matching Reference Image 2) */}
+                <div>
+                  {/* Badge Ribbon Header */}
+                  <div className="flex items-center gap-2 mb-2">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-white font-mono text-[9.5px] sm:text-[10px] uppercase font-bold tracking-wider shadow-2xs"
+                      style={{ backgroundColor: activeCard.accentColor }}
+                    >
+                      <GraduationCap className="w-3 h-3 text-white" />
+                      WHAT STUDENTS DO
+                    </span>
                   </div>
 
-                  {/* Right Column: Hardware Photo */}
-                  <div className="lg:col-span-5 flex justify-center items-center">
-                    <div className="relative overflow-hidden rounded-2xl bg-black border border-slate-200 shadow-xl w-full h-[220px] sm:h-[240px] group">
-                      <img
-                        key={activeCard.image}
-                        src={activeCard.image}
-                        alt={activeCard.imageCaption}
-                        className="w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-
-                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between text-white">
-                        <div>
-                          <span
-                            className="font-mono text-[9.5px] tracking-wider uppercase font-bold block leading-tight mb-0.5 transition-colors duration-500"
-                            style={{ color: activeCard.accentColor }}
+                  {/* 3 Dedicated Action Cards with Text on Left & Visual on Right */}
+                  <div className="flex flex-col gap-2 sm:gap-2.5">
+                    {activeCard.whatStudentsDo.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl sm:rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3.5 shadow-2xs hover:border-slate-300 transition-all group"
+                      >
+                        {/* Left: Icon, Title & Full Description */}
+                        <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0 w-full sm:w-auto">
+                          <div
+                            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0 shadow-2xs mt-0.5`}
                           >
-                            {activeCard.imageCaption}
-                          </span>
-                          <p className="font-serif text-[11px] italic text-white/95 font-light leading-tight">
-                            {activeCard.imageSubcaption}
-                          </p>
+                            {item.icon}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h5 className="font-serif font-bold text-xs sm:text-sm text-[#0F172A] leading-snug">
+                              {item.title}
+                            </h5>
+                            <p className="font-sans text-[11px] sm:text-[11.5px] text-[#475569] leading-snug mt-0.5 font-normal">
+                              {item.desc}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Right: Dedicated Graphical Illustration / Thumbnail */}
+                        <div className="shrink-0 w-full sm:w-[150px] lg:w-[170px] h-[72px] sm:h-[76px] rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-1 shadow-2xs">
+                          {item.visual}
                         </div>
                       </div>
-                    </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Section: THE LEARNING WORKFLOW / LEARNING PROGRESSION (Matching Reference Image 4) */}
+                <div className="pt-2.5 border-t border-slate-100">
+                  {/* Workflow Banner Header */}
+                  <div className="flex items-center gap-2 mb-2">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-white font-mono text-[9px] sm:text-[9.5px] uppercase font-bold tracking-wider shadow-2xs"
+                      style={{ backgroundColor: activeCard.accentColor }}
+                    >
+                      <GitBranch className="w-3 h-3 text-white" />
+                      {activeCard.workflow.badgeTitle}
+                    </span>
+                    <span className="font-sans text-[11px] sm:text-xs text-slate-500 font-medium hidden sm:inline">
+                      {activeCard.workflow.subtitle}
+                    </span>
+                  </div>
+
+                  {/* Connected Horizontal Step Cards with Arrows */}
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2">
+                    {activeCard.workflow.steps.map((st, sIdx) => {
+                      const isLast = sIdx === activeCard.workflow.steps.length - 1;
+                      return (
+                        <React.Fragment key={st.num}>
+                          <div className="flex-1 rounded-xl border border-slate-200/90 bg-[#FAF9F6] p-2 sm:p-2.5 flex sm:flex-col justify-between gap-1 shadow-2xs">
+                            <div className="flex items-center gap-1.5 sm:gap-2">
+                              <span
+                                className="w-5 h-5 rounded-full flex items-center justify-center font-mono text-[9px] font-bold text-white shadow-2xs shrink-0"
+                                style={{ backgroundColor: activeCard.accentColor }}
+                              >
+                                {st.num}
+                              </span>
+                              <span className="shrink-0" style={{ color: activeCard.accentColor }}>
+                                {st.icon}
+                              </span>
+                              <span className="font-serif font-bold text-xs sm:text-[12.5px] text-[#0F172A] truncate">
+                                {st.title}
+                              </span>
+                            </div>
+                            {st.desc && (
+                              <p className="font-sans text-[10px] sm:text-[10.5px] text-[#64748B] leading-tight line-clamp-2">
+                                {st.desc}
+                              </p>
+                            )}
+                          </div>
+                          {!isLast && (
+                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:block -mx-0.5" />
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
