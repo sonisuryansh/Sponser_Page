@@ -307,6 +307,209 @@ const renderZoneIcon = (icon: string, className = 'w-3.5 h-3.5') => {
   }
 };
 
+interface ItemColorStyle {
+  bg: string;
+  border: string;
+  text: string;
+  shadow: string;
+}
+
+const ICON_COLOR_MAP: Record<string, ItemColorStyle> = {
+  // 3D Printing, Prototyping & CAD: Vibrant Purple & Violet
+  printer3d: {
+    bg: 'bg-purple-950/70',
+    border: 'border-purple-500/40',
+    text: 'text-purple-300',
+    shadow: 'shadow-[0_0_8px_rgba(168,85,247,0.3)]',
+  },
+  cube: {
+    bg: 'bg-indigo-950/70',
+    border: 'border-indigo-500/40',
+    text: 'text-indigo-300',
+    shadow: 'shadow-[0_0_8px_rgba(99,102,241,0.3)]',
+  },
+  layers: {
+    bg: 'bg-violet-950/70',
+    border: 'border-violet-500/40',
+    text: 'text-violet-300',
+    shadow: 'shadow-[0_0_8px_rgba(139,92,246,0.3)]',
+  },
+
+  // Lasers, Targets, Testing & Quality: Rose & Coral
+  laser: {
+    bg: 'bg-rose-950/70',
+    border: 'border-rose-500/40',
+    text: 'text-rose-300',
+    shadow: 'shadow-[0_0_8px_rgba(244,63,94,0.3)]',
+  },
+  target: {
+    bg: 'bg-rose-950/70',
+    border: 'border-rose-500/40',
+    text: 'text-rose-300',
+    shadow: 'shadow-[0_0_8px_rgba(244,63,94,0.3)]',
+  },
+  scope: {
+    bg: 'bg-pink-950/70',
+    border: 'border-pink-500/40',
+    text: 'text-pink-300',
+    shadow: 'shadow-[0_0_8px_rgba(236,72,153,0.3)]',
+  },
+
+  // Computers, Code, Software & Design: Sky & Cyan
+  monitor: {
+    bg: 'bg-sky-950/70',
+    border: 'border-sky-500/40',
+    text: 'text-sky-300',
+    shadow: 'shadow-[0_0_8px_rgba(56,189,248,0.3)]',
+  },
+  code: {
+    bg: 'bg-cyan-950/70',
+    border: 'border-cyan-500/40',
+    text: 'text-cyan-300',
+    shadow: 'shadow-[0_0_8px_rgba(6,182,212,0.3)]',
+  },
+  laptop: {
+    bg: 'bg-cyan-950/70',
+    border: 'border-cyan-500/40',
+    text: 'text-cyan-300',
+    shadow: 'shadow-[0_0_8px_rgba(6,182,212,0.3)]',
+  },
+
+  // Mechanical, Tools & Hardware Bench: Warm Amber & Orange
+  wrench: {
+    bg: 'bg-amber-950/70',
+    border: 'border-amber-500/40',
+    text: 'text-amber-300',
+    shadow: 'shadow-[0_0_8px_rgba(245,158,11,0.3)]',
+  },
+  gear: {
+    bg: 'bg-orange-950/70',
+    border: 'border-orange-500/40',
+    text: 'text-orange-300',
+    shadow: 'shadow-[0_0_8px_rgba(249,115,22,0.3)]',
+  },
+  tools: {
+    bg: 'bg-amber-950/70',
+    border: 'border-amber-500/40',
+    text: 'text-amber-300',
+    shadow: 'shadow-[0_0_8px_rgba(245,158,11,0.3)]',
+  },
+  motor: {
+    bg: 'bg-amber-950/70',
+    border: 'border-amber-500/40',
+    text: 'text-amber-300',
+    shadow: 'shadow-[0_0_8px_rgba(245,158,11,0.3)]',
+  },
+  soldering: {
+    bg: 'bg-orange-950/70',
+    border: 'border-orange-500/40',
+    text: 'text-orange-300',
+    shadow: 'shadow-[0_0_8px_rgba(249,115,22,0.3)]',
+  },
+
+  // Electronics, Sensors, Circuits & Data Nodes: Emerald & Teal
+  chip: {
+    bg: 'bg-emerald-950/70',
+    border: 'border-emerald-500/40',
+    text: 'text-emerald-300',
+    shadow: 'shadow-[0_0_8px_rgba(16,185,129,0.3)]',
+  },
+  sensor: {
+    bg: 'bg-emerald-950/70',
+    border: 'border-emerald-500/40',
+    text: 'text-emerald-300',
+    shadow: 'shadow-[0_0_8px_rgba(16,185,129,0.3)]',
+  },
+  nodes: {
+    bg: 'bg-teal-950/70',
+    border: 'border-teal-500/40',
+    text: 'text-teal-300',
+    shadow: 'shadow-[0_0_8px_rgba(20,184,166,0.3)]',
+  },
+  usb: {
+    bg: 'bg-teal-950/70',
+    border: 'border-teal-500/40',
+    text: 'text-teal-300',
+    shadow: 'shadow-[0_0_8px_rgba(20,184,166,0.3)]',
+  },
+
+  // Flight, Radio, Telemetry & Arena: Fuchsia, Sky & Lime
+  drone: {
+    bg: 'bg-sky-950/70',
+    border: 'border-sky-500/40',
+    text: 'text-sky-300',
+    shadow: 'shadow-[0_0_8px_rgba(56,189,248,0.3)]',
+  },
+  gyro: {
+    bg: 'bg-violet-950/70',
+    border: 'border-violet-500/40',
+    text: 'text-violet-300',
+    shadow: 'shadow-[0_0_8px_rgba(139,92,246,0.3)]',
+  },
+  radio: {
+    bg: 'bg-fuchsia-950/70',
+    border: 'border-fuchsia-500/40',
+    text: 'text-fuchsia-300',
+    shadow: 'shadow-[0_0_8px_rgba(217,70,239,0.3)]',
+  },
+  arena: {
+    bg: 'bg-lime-950/70',
+    border: 'border-lime-500/40',
+    text: 'text-lime-300',
+    shadow: 'shadow-[0_0_8px_rgba(132,204,22,0.3)]',
+  },
+  chart: {
+    bg: 'bg-emerald-950/70',
+    border: 'border-emerald-500/40',
+    text: 'text-emerald-300',
+    shadow: 'shadow-[0_0_8px_rgba(16,185,129,0.3)]',
+  },
+  power: {
+    bg: 'bg-amber-950/70',
+    border: 'border-amber-500/40',
+    text: 'text-amber-300',
+    shadow: 'shadow-[0_0_8px_rgba(245,158,11,0.3)]',
+  },
+  search: {
+    bg: 'bg-cyan-950/70',
+    border: 'border-cyan-500/40',
+    text: 'text-cyan-300',
+    shadow: 'shadow-[0_0_8px_rgba(6,182,212,0.3)]',
+  },
+  pin: {
+    bg: 'bg-rose-950/70',
+    border: 'border-rose-500/40',
+    text: 'text-rose-300',
+    shadow: 'shadow-[0_0_8px_rgba(244,63,94,0.3)]',
+  },
+  shield: {
+    bg: 'bg-emerald-950/70',
+    border: 'border-emerald-500/40',
+    text: 'text-emerald-300',
+    shadow: 'shadow-[0_0_8px_rgba(16,185,129,0.3)]',
+  },
+};
+
+const COLOR_CYCLE_LEFT: ItemColorStyle[] = [
+  { bg: 'bg-purple-950/70', border: 'border-purple-500/40', text: 'text-purple-300', shadow: 'shadow-[0_0_8px_rgba(168,85,247,0.3)]' },
+  { bg: 'bg-rose-950/70', border: 'border-rose-500/40', text: 'text-rose-300', shadow: 'shadow-[0_0_8px_rgba(244,63,94,0.3)]' },
+  { bg: 'bg-sky-950/70', border: 'border-sky-500/40', text: 'text-sky-300', shadow: 'shadow-[0_0_8px_rgba(56,189,248,0.3)]' },
+  { bg: 'bg-amber-950/70', border: 'border-amber-500/40', text: 'text-amber-300', shadow: 'shadow-[0_0_8px_rgba(245,158,11,0.3)]' },
+  { bg: 'bg-emerald-950/70', border: 'border-emerald-500/40', text: 'text-emerald-300', shadow: 'shadow-[0_0_8px_rgba(16,185,129,0.3)]' },
+];
+
+const COLOR_CYCLE_RIGHT: ItemColorStyle[] = [
+  { bg: 'bg-indigo-950/70', border: 'border-indigo-500/40', text: 'text-indigo-300', shadow: 'shadow-[0_0_8px_rgba(99,102,241,0.3)]' },
+  { bg: 'bg-orange-950/70', border: 'border-orange-500/40', text: 'text-orange-300', shadow: 'shadow-[0_0_8px_rgba(249,115,22,0.3)]' },
+  { bg: 'bg-teal-950/70', border: 'border-teal-500/40', text: 'text-teal-300', shadow: 'shadow-[0_0_8px_rgba(20,184,166,0.3)]' },
+  { bg: 'bg-fuchsia-950/70', border: 'border-fuchsia-500/40', text: 'text-fuchsia-300', shadow: 'shadow-[0_0_8px_rgba(217,70,239,0.3)]' },
+  { bg: 'bg-rose-950/70', border: 'border-rose-500/40', text: 'text-rose-300', shadow: 'shadow-[0_0_8px_rgba(244,63,94,0.3)]' },
+];
+
+const getZoneItemStyle = (iconType: string, index: number, isRightCard: boolean): ItemColorStyle => {
+  return ICON_COLOR_MAP[iconType] || (isRightCard ? COLOR_CYCLE_RIGHT[index % COLOR_CYCLE_RIGHT.length] : COLOR_CYCLE_LEFT[index % COLOR_CYCLE_LEFT.length]);
+};
+
 const ZONE_SPEC_DATA: ZoneSpecData[] = [
   {
     // Zone 01: Software Terminals
@@ -879,17 +1082,17 @@ export const LabSetupSection: React.FC = () => {
                     {/* Middle Two-Column Grid: Hardware Specs & Student Mastery Cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 flex-1 min-h-0 items-stretch my-0.5">
                       {/* Left Card: Hardware & Infrastructure */}
-                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#0d1726]/85 border border-cyan-500/25 flex flex-col justify-between min-h-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#0d1726]/85 border border-sky-500/30 flex flex-col justify-between min-h-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden">
                         {/* Card Header */}
-                        <div className="flex items-center gap-2 pb-1.5 border-b border-cyan-500/20 flex-none">
-                          <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+                        <div className="flex items-center gap-2 pb-1.5 border-b border-sky-500/20 flex-none">
+                          <div className="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400 shrink-0 shadow-[0_0_8px_rgba(56,189,248,0.35)]">
                             {renderZoneIcon(spec.leftCard.headerIcon, 'w-3.5 h-3.5')}
                           </div>
                           <div className="min-w-0">
                             <h4 className="font-serif text-[12px] sm:text-[13px] font-bold text-white leading-tight truncate">
                               {spec.leftCard.title}
                             </h4>
-                            <p className="font-mono text-[8px] sm:text-[8.5px] font-bold tracking-wider uppercase text-cyan-400/90 leading-none mt-0.5">
+                            <p className="font-mono text-[8px] sm:text-[8.5px] font-bold tracking-wider uppercase text-sky-400/90 leading-none mt-0.5">
                               {spec.leftCard.subtitle}
                             </p>
                           </div>
@@ -897,42 +1100,47 @@ export const LabSetupSection: React.FC = () => {
 
                         {/* Items list */}
                         <div className="flex-1 flex flex-col justify-evenly py-1 gap-1 sm:gap-1.5 overflow-hidden">
-                          {spec.leftCard.items.map((item, i) => (
-                            <div key={i} className="flex items-start gap-2">
-                              <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-md bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5 shadow-[0_0_6px_rgba(6,182,212,0.2)]">
-                                {renderZoneIcon(item.iconType, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
-                              </div>
-                              <div className="min-w-0 flex-1">
-                                <div className="text-[10px] sm:text-[10.5px] font-bold text-white leading-tight font-sans">
-                                  {item.title}
+                          {spec.leftCard.items.map((item, i) => {
+                            const itemStyle = getZoneItemStyle(item.iconType, i, false);
+                            return (
+                              <div key={i} className="flex items-start gap-2 group">
+                                <div
+                                  className={`w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-md ${itemStyle.bg} border ${itemStyle.border} flex items-center justify-center ${itemStyle.text} shrink-0 mt-0.5 ${itemStyle.shadow} transition-transform group-hover:scale-110`}
+                                >
+                                  {renderZoneIcon(item.iconType, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
                                 </div>
-                                <div className="text-[8.5px] sm:text-[9px] text-white/75 font-sans leading-tight mt-0.5 line-clamp-2">
-                                  {item.desc}
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-[10px] sm:text-[10.5px] font-bold text-white leading-tight font-sans group-hover:text-white transition-colors">
+                                    {item.title}
+                                  </div>
+                                  <div className="text-[8.5px] sm:text-[9px] text-white/75 font-sans leading-tight mt-0.5 line-clamp-2">
+                                    {item.desc}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
 
                         {/* Footer Standard */}
-                        <div className="rounded-lg bg-gradient-to-r from-amber-950/60 via-amber-900/30 to-amber-950/60 border border-amber-500/30 py-1 px-2.5 flex items-center justify-center gap-1.5 text-amber-300 font-mono text-[8px] sm:text-[8.5px] font-bold tracking-widest uppercase shadow-xs shrink-0">
-                          {renderZoneIcon('layers', 'w-3 h-3 text-amber-400')}
+                        <div className="rounded-lg bg-gradient-to-r from-sky-950/60 via-sky-900/30 to-sky-950/60 border border-sky-500/30 py-1 px-2.5 flex items-center justify-center gap-1.5 text-sky-300 font-mono text-[8px] sm:text-[8.5px] font-bold tracking-widest uppercase shadow-xs shrink-0">
+                          {renderZoneIcon('layers', 'w-3 h-3 text-sky-400')}
                           <span>{spec.leftCard.footerText}</span>
                         </div>
                       </div>
 
                       {/* Right Card: Practical Activities & Mastery */}
-                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#0d1726]/85 border border-cyan-500/25 flex flex-col justify-between min-h-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#0d1726]/85 border border-amber-500/30 flex flex-col justify-between min-h-0 shadow-[0_4px_16px_rgba(0,0,0,0.4)] overflow-hidden">
                         {/* Card Header */}
-                        <div className="flex items-center gap-2 pb-1.5 border-b border-cyan-500/20 flex-none">
-                          <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+                        <div className="flex items-center gap-2 pb-1.5 border-b border-amber-500/20 flex-none">
+                          <div className="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_8px_rgba(245,158,11,0.35)]">
                             {renderZoneIcon(spec.rightCard.headerIcon, 'w-3.5 h-3.5')}
                           </div>
                           <div className="min-w-0">
                             <h4 className="font-serif text-[12px] sm:text-[13px] font-bold text-white leading-tight truncate">
                               {spec.rightCard.title}
                             </h4>
-                            <p className="font-mono text-[8px] sm:text-[8.5px] font-bold tracking-wider uppercase text-cyan-400/90 leading-none mt-0.5">
+                            <p className="font-mono text-[8px] sm:text-[8.5px] font-bold tracking-wider uppercase text-amber-400/90 leading-none mt-0.5">
                               {spec.rightCard.subtitle}
                             </p>
                           </div>
@@ -940,21 +1148,26 @@ export const LabSetupSection: React.FC = () => {
 
                         {/* Items list */}
                         <div className="flex-1 flex flex-col justify-evenly py-1 gap-1 sm:gap-1.5 overflow-hidden">
-                          {spec.rightCard.items.map((item, i) => (
-                            <div key={i} className="flex items-start gap-2">
-                              <div className="w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-md bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5 shadow-[0_0_6px_rgba(6,182,212,0.2)]">
-                                {renderZoneIcon(item.iconType, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
-                              </div>
-                              <div className="min-w-0 flex-1">
-                                <div className="text-[10px] sm:text-[10.5px] font-bold text-white leading-tight font-sans">
-                                  {item.title}
+                          {spec.rightCard.items.map((item, i) => {
+                            const itemStyle = getZoneItemStyle(item.iconType, i, true);
+                            return (
+                              <div key={i} className="flex items-start gap-2 group">
+                                <div
+                                  className={`w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-md ${itemStyle.bg} border ${itemStyle.border} flex items-center justify-center ${itemStyle.text} shrink-0 mt-0.5 ${itemStyle.shadow} transition-transform group-hover:scale-110`}
+                                >
+                                  {renderZoneIcon(item.iconType, 'w-2.5 h-2.5 sm:w-3 sm:h-3')}
                                 </div>
-                                <div className="text-[8.5px] sm:text-[9px] text-white/75 font-sans leading-tight mt-0.5 line-clamp-2">
-                                  {item.desc}
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-[10px] sm:text-[10.5px] font-bold text-white leading-tight font-sans group-hover:text-white transition-colors">
+                                    {item.title}
+                                  </div>
+                                  <div className="text-[8.5px] sm:text-[9px] text-white/75 font-sans leading-tight mt-0.5 line-clamp-2">
+                                    {item.desc}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
 
                         {/* Footer Milestone */}
