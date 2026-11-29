@@ -105,22 +105,22 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({ onOpenContact })
       fullBleed={true}
       className="relative w-full h-[100svh] overflow-hidden bg-[#080A0D] select-none"
     >
-      {/* Dark Aerospace-Inspired Background with Clearly Visible Drone Silhouette */}
+      {/* Cinematic Robotics Laboratory Background */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
         <img
-          src="/assets/medhaarc_hero_drone.webp"
-          alt="MedhaArc Labs Autonomous Drone Prototype"
-          className="w-full h-full object-cover object-center filter blur-[2px] saturate-[0.8] contrast-[1.1] brightness-[0.72] scale-100"
+          src="/assets/closing_bg_robotics.avif"
+          alt="Students conducting experiments in robotics laboratory"
+          className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-[1.08] saturate-[0.9]"
           loading="eager"
         />
-        {/* Refined Vignette: Clear Center Visibility with Cinematic Dark Edges */}
-        <div className="absolute inset-0 bg-radial-[at_50%_50%] from-[#080A0D]/20 via-[#080A0D]/55 to-[#080A0D]/90" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-transparent to-[#080A0D]/70" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D]/65 via-transparent to-[#080A0D]/75" />
+        {/* Cinematic Vignette: Center Legibility with Deep Dark Atmosphere */}
+        <div className="absolute inset-0 bg-radial-[at_50%_50%] from-[#080A0D]/40 via-[#080A0D]/75 to-[#080A0D]/95" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-transparent to-[#080A0D]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D]/70 via-transparent to-[#080A0D]/80" />
 
-        {/* Aerospace Precision Micro-Grid (Subtle 32px Matrix) */}
+        {/* Precision Micro-Grid Matrix */}
         <div
-          className="absolute inset-0 opacity-[0.035]"
+          className="absolute inset-0 opacity-[0.03]"
           style={{
             backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)',
             backgroundSize: '32px 32px',
