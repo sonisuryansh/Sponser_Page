@@ -466,25 +466,25 @@ const DOMAINS: DomainData[] = [
       {
         title: 'Assemble Physical Robotics Kits',
         desc: 'Assemble, connect, and wire robotics components, motors, sensors, and electronic circuits.',
-        icon: <Wrench className="w-4 h-4 text-[#0284C7]" />,
-        iconBg: 'bg-sky-100',
-        iconColor: '#0284C7',
+        icon: <Wrench className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#0284C7]',
+        iconColor: '#FFFFFF',
         visual: <RoboticsBreadboardVisual />,
       },
       {
         title: 'Program Autonomous Systems',
         desc: 'Write programs that allow robots to respond automatically to sensor inputs and environmental changes.',
-        icon: <Code2 className="w-4 h-4 text-[#9333EA]" />,
-        iconBg: 'bg-purple-100',
-        iconColor: '#9333EA',
+        icon: <Code2 className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#9333EA]',
+        iconColor: '#FFFFFF',
         visual: <RoboticsCodeVisual />,
       },
       {
         title: 'Test, Debug and Optimize',
         desc: 'Test robotic systems, identify hardware and software errors, troubleshoot circuits, and improve mechanical performance.',
-        icon: <Cpu className="w-4 h-4 text-[#EA580C]" />,
-        iconBg: 'bg-orange-100',
-        iconColor: '#EA580C',
+        icon: <Cpu className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#EA580C]',
+        iconColor: '#FFFFFF',
         visual: <RoboticsCarVisual />,
       },
     ],
@@ -557,25 +557,25 @@ const DOMAINS: DomainData[] = [
       {
         title: 'Train AI Models',
         desc: 'Train edge AI models using sample image datasets and understand training, prediction, and accuracy.',
-        icon: <Database className="w-4 h-4 text-[#0284C7]" />,
-        iconBg: 'bg-sky-100',
-        iconColor: '#0284C7',
+        icon: <Database className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#0284C7]',
+        iconColor: '#FFFFFF',
         visual: <AITrainingVisual />,
       },
       {
         title: 'Real-Time Recognition',
         desc: 'Implement real-time object and pattern recognition and explore camera-based computer vision applications.',
-        icon: <Camera className="w-4 h-4 text-[#9333EA]" />,
-        iconBg: 'bg-purple-100',
-        iconColor: '#9333EA',
+        icon: <Camera className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#9333EA]',
+        iconColor: '#FFFFFF',
         visual: <AICameraVisual />,
       },
       {
         title: 'Responsible AI',
         desc: 'Examine model bias and prediction limitations and learn responsible AI practices and ethical considerations.',
-        icon: <ShieldCheck className="w-4 h-4 text-[#16A34A]" />,
-        iconBg: 'bg-emerald-100',
-        iconColor: '#16A34A',
+        icon: <ShieldCheck className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#16A34A]',
+        iconColor: '#FFFFFF',
         visual: <AIEthicsVisual />,
       },
     ],
@@ -647,25 +647,25 @@ const DOMAINS: DomainData[] = [
       {
         title: 'Data Collection',
         desc: 'Collect live sensor telemetry and data logs, work with real-world datasets, and organise data for analysis.',
-        icon: <Database className="w-4 h-4 text-[#0284C7]" />,
-        iconBg: 'bg-sky-100',
-        iconColor: '#0284C7',
+        icon: <Database className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#0284C7]',
+        iconColor: '#FFFFFF',
         visual: <DataStreamVisual />,
       },
       {
         title: 'Data Cleaning & Statistical Analysis',
         desc: 'Identify missing and noisy data, calculate averages, variance and key measures, and detect trends and anomalies.',
-        icon: <BarChart2 className="w-4 h-4 text-[#EA580C]" />,
-        iconBg: 'bg-orange-100',
-        iconColor: '#EA580C',
+        icon: <BarChart2 className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#EA580C]',
+        iconColor: '#FFFFFF',
         visual: <DataVarianceVisual />,
       },
       {
         title: 'Data Visualisation & Insights',
         desc: 'Create interactive charts and dashboards, interpret patterns, and present data-driven findings.',
-        icon: <Activity className="w-4 h-4 text-[#9333EA]" />,
-        iconBg: 'bg-purple-100',
-        iconColor: '#9333EA',
+        icon: <Activity className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#9333EA]',
+        iconColor: '#FFFFFF',
         visual: <DataDashboardVisual />,
       },
     ],
@@ -737,25 +737,25 @@ const DOMAINS: DomainData[] = [
       {
         title: 'Understand Flight Dynamics',
         desc: 'Explore lift, thrust, drag, and weight, and understand airfoil physics and flight stability.',
-        icon: <Wind className="w-4 h-4 text-[#0284C7]" />,
-        iconBg: 'bg-sky-100',
-        iconColor: '#0284C7',
+        icon: <Wind className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#0284C7]',
+        iconColor: '#FFFFFF',
         visual: <AirfoilLiftVisual />,
       },
       {
         title: 'Practice Drone Piloting',
         desc: 'Fly precision indoor obstacle courses and develop controlled flight and navigation skills.',
-        icon: <Plane className="w-4 h-4 text-[#EA580C]" />,
-        iconBg: 'bg-orange-100',
-        iconColor: '#EA580C',
+        icon: <Plane className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#16A34A]',
+        iconColor: '#FFFFFF',
         visual: <DroneObstacleVisual />,
       },
       {
         title: 'Work with Flight Telemetry',
         desc: 'Calibrate flight sensors and gyroscopes, and understand PID-based flight stabilization and telemetry data.',
-        icon: <Sliders className="w-4 h-4 text-[#9333EA]" />,
-        iconBg: 'bg-purple-100',
-        iconColor: '#9333EA',
+        icon: <Sliders className="w-4 h-4 text-white" />,
+        iconBg: 'bg-[#9333EA]',
+        iconColor: '#FFFFFF',
         visual: <DroneTelemetryVisual />,
       },
     ],
@@ -1287,15 +1287,15 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
             <div
               ref={modalBoxRef}
               onWheel={handleModalWheel}
-              className={`relative w-full max-w-5xl xl:max-w-6xl max-h-[calc(100svh-var(--header-h,64px)-20px)] sm:max-h-[90vh] overflow-y-auto rounded-3xl border-2 ${activeCard.borderColor} bg-white p-4 sm:p-7 text-[#0F172A] shadow-2xl transition-all duration-500 ease-out my-auto`}
+              className={`relative w-full max-w-5xl xl:max-w-6xl max-h-[calc(100svh-var(--header-h,64px)-16px)] sm:max-h-[92vh] overflow-y-auto rounded-3xl border-2 ${activeCard.borderColor} bg-white p-4 sm:p-5 lg:p-6 text-[#0F172A] shadow-2xl transition-all duration-500 ease-out my-auto`}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Animated Transition Container for Domain Swaps */}
-              <div ref={modalContentRef} key={activeCard.id} className="w-full flex flex-col gap-3.5 sm:gap-4">
+              <div ref={modalContentRef} key={activeCard.id} className="w-full flex flex-col gap-2.5 sm:gap-3">
                 {/* Modal Header */}
-                <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5 sm:gap-3">
-                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs shrink-0">
+                <div className="flex items-start justify-between pb-2 sm:pb-2.5 border-b border-slate-100">
+                  <div className="flex items-start gap-2.5 sm:gap-3">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center shadow-xs shrink-0 mt-0.5">
                       {DOMAIN_VECTORS[activeCardIndex]}
                     </div>
                     <div>
@@ -1308,10 +1308,12 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                         </span>
                       </div>
                       {activeCard.tagline && (
-                        <p className="font-serif italic text-[11px] sm:text-xs text-slate-500 font-light mt-0.5">
+                        <p className="font-serif italic text-xs sm:text-[13px] text-slate-500 font-light mt-0.5">
                           {activeCard.tagline}
                         </p>
                       )}
+                      {/* Orange underline bar directly under tagline matching Image 2 */}
+                      <div className="w-12 h-1 rounded-full bg-[#EA580C] mt-1.5" />
                     </div>
                   </div>
 
@@ -1390,30 +1392,23 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   </div>
                 </div>
 
-                {/* Domain Overview Headline & Description */}
-                <div>
-                  <h4 className="font-serif text-base sm:text-lg lg:text-xl font-bold text-[#0F172A] leading-snug mb-1">
-                    {activeCard.modalHeadline}
-                  </h4>
-                  <div
-                    className="w-10 h-0.5 rounded-full mb-1.5"
-                    style={{ backgroundColor: activeCard.barColor }}
-                  />
-                  <p className="font-sans text-xs sm:text-[12.5px] text-[#475569] leading-relaxed max-w-4xl font-normal">
-                    {activeCard.description}
-                  </p>
-                </div>
+                {/* Domain Overview Description */}
+                <p className="font-sans text-xs sm:text-[13px] text-[#475569] leading-relaxed max-w-4xl font-normal -mt-0.5">
+                  {activeCard.description}
+                </p>
 
                 {/* Section: WHAT STUDENTS DO (Matching Reference Image 2) */}
                 <div>
                   {/* Badge Ribbon Header */}
                   <div className="flex items-center gap-2 mb-2">
                     <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-white font-mono text-[9.5px] sm:text-[10px] uppercase font-bold tracking-wider shadow-2xs"
-                      style={{ backgroundColor: activeCard.accentColor }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-white font-sans text-xs font-bold tracking-wide shadow-xs"
+                      style={{
+                        background: `linear-gradient(135deg, ${activeCard.accentColor}, ${activeCard.barColor})`,
+                      }}
                     >
-                      <GraduationCap className="w-3 h-3 text-white" />
-                      WHAT STUDENTS DO
+                      <GraduationCap className="w-3.5 h-3.5 text-white" />
+                      <span>What Students Do</span>
                     </span>
                   </div>
 
@@ -1422,27 +1417,27 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                     {activeCard.whatStudentsDo.map((item, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl sm:rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3.5 shadow-2xs hover:border-slate-300 transition-all group"
+                        className="rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:py-2.5 sm:px-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-2xs hover:border-slate-300 transition-all group"
                       >
-                        {/* Left: Icon, Title & Full Description */}
-                        <div className="flex items-start gap-2.5 sm:gap-3 flex-1 min-w-0 w-full sm:w-auto">
+                        {/* Left: Solid Color Icon Circle, Title & Full Description */}
+                        <div className="flex items-start gap-3 flex-1 min-w-0 w-full sm:w-auto">
                           <div
-                            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl ${item.iconBg} flex items-center justify-center shrink-0 shadow-2xs mt-0.5`}
+                            className={`w-9 h-9 rounded-full ${item.iconBg} flex items-center justify-center shrink-0 shadow-xs mt-0.5`}
                           >
                             {item.icon}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <h5 className="font-serif font-bold text-xs sm:text-sm text-[#0F172A] leading-snug">
+                            <h5 className="font-sans font-bold text-xs sm:text-[13px] text-[#0F172A] leading-snug">
                               {item.title}
                             </h5>
-                            <p className="font-sans text-[11px] sm:text-[11.5px] text-[#475569] leading-snug mt-0.5 font-normal">
+                            <p className="font-sans text-[11px] sm:text-xs text-[#475569] leading-snug mt-0.5 font-normal">
                               {item.desc}
                             </p>
                           </div>
                         </div>
 
                         {/* Right: Dedicated Graphical Illustration / Thumbnail */}
-                        <div className="shrink-0 w-full sm:w-[150px] lg:w-[170px] h-[72px] sm:h-[76px] rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-1 shadow-2xs">
+                        <div className="shrink-0 w-full sm:w-[135px] lg:w-[155px] h-[54px] sm:h-[58px] rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex items-center justify-center p-1 shadow-2xs">
                           {item.visual}
                         </div>
                       </div>
@@ -1450,20 +1445,20 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   </div>
                 </div>
 
-                {/* Section: THE LEARNING WORKFLOW / LEARNING PROGRESSION (Matching Reference Image 4) */}
-                <div className="pt-2.5 border-t border-slate-100">
-                  {/* Workflow Banner Header */}
+                {/* Section: THE LEARNING WORKFLOW / LEARNING PROGRESSION (Matching Reference Image 3 / 4) */}
+                <div className="pt-2 sm:pt-2.5 border-t border-slate-100">
+                  {/* Header with Title and extending line */}
                   <div className="flex items-center gap-2 mb-2">
-                    <span
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-white font-mono text-[9px] sm:text-[9.5px] uppercase font-bold tracking-wider shadow-2xs"
-                      style={{ backgroundColor: activeCard.accentColor }}
-                    >
-                      <GitBranch className="w-3 h-3 text-white" />
+                    <span style={{ color: activeCard.accentColor }}>
+                      <GitBranch className="w-3.5 h-3.5" />
+                    </span>
+                    <h5 className="font-sans font-bold text-xs sm:text-[13px] text-[#0F172A] tracking-tight whitespace-nowrap">
                       {activeCard.workflow.badgeTitle}
-                    </span>
-                    <span className="font-sans text-[11px] sm:text-xs text-slate-500 font-medium hidden sm:inline">
-                      {activeCard.workflow.subtitle}
-                    </span>
+                    </h5>
+                    <div
+                      className="h-0.5 flex-1 rounded-full opacity-35"
+                      style={{ backgroundColor: activeCard.accentColor }}
+                    />
                   </div>
 
                   {/* Connected Horizontal Step Cards with Arrows */}
@@ -1472,10 +1467,10 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                       const isLast = sIdx === activeCard.workflow.steps.length - 1;
                       return (
                         <React.Fragment key={st.num}>
-                          <div className="flex-1 rounded-xl border border-slate-200/90 bg-[#FAF9F6] p-2 sm:p-2.5 flex sm:flex-col justify-between gap-1 shadow-2xs">
+                          <div className="flex-1 rounded-xl border border-slate-200/90 bg-[#FAF9F6] p-2 sm:p-2.5 flex sm:flex-col justify-between gap-1 shadow-2xs hover:border-slate-300 transition-all">
                             <div className="flex items-center gap-1.5 sm:gap-2">
                               <span
-                                className="w-5 h-5 rounded-full flex items-center justify-center font-mono text-[9px] font-bold text-white shadow-2xs shrink-0"
+                                className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded-full flex items-center justify-center font-mono text-[9px] font-bold text-white shadow-2xs shrink-0"
                                 style={{ backgroundColor: activeCard.accentColor }}
                               >
                                 {st.num}
@@ -1483,18 +1478,21 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                               <span className="shrink-0" style={{ color: activeCard.accentColor }}>
                                 {st.icon}
                               </span>
-                              <span className="font-serif font-bold text-xs sm:text-[12.5px] text-[#0F172A] truncate">
+                              <span className="font-sans font-bold text-[11px] sm:text-xs text-[#0F172A] truncate">
                                 {st.title}
                               </span>
                             </div>
                             {st.desc && (
-                              <p className="font-sans text-[10px] sm:text-[10.5px] text-[#64748B] leading-tight line-clamp-2">
+                              <p className="font-sans text-[10px] sm:text-[10.5px] text-[#64748B] leading-tight line-clamp-2 mt-0.5">
                                 {st.desc}
                               </p>
                             )}
                           </div>
                           {!isLast && (
-                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:block -mx-0.5" />
+                            <ArrowRight
+                              className="w-3.5 h-3.5 shrink-0 hidden sm:block -mx-0.5"
+                              style={{ color: activeCard.accentColor }}
+                            />
                           )}
                         </React.Fragment>
                       );
