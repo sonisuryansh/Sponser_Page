@@ -954,9 +954,6 @@ export const LabSetupSection: React.FC = () => {
     }
   }, [activeZoneIndex]);
 
-  const currentZone = zones[activeZoneIndex];
-  const activeColor = zoneColorMap[activeZoneIndex] || zoneColorMap[0];
-
   return (
     <ChapterShell
       id="lab-setup"
