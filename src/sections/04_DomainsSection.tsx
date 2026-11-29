@@ -203,7 +203,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'AI & Machine Learning',
     name: 'AI & Machine Learning',
     tag: 'COGNITIVE MODELS',
-    description: 'Intelligent systems, model concepts and responsible AI use.',
+    description: 'Students explore how machines learn from data, recognize patterns, and make intelligent decisions through practical AI experiments and real-world applications.',
     borderColor: 'border-[#C084FC]',
     accentColor: '#9333EA',
     barColor: '#9333EA',

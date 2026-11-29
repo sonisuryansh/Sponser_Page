@@ -293,7 +293,7 @@ export const siteConfig = {
       {
         id: 'aiml',
         name: 'AI & Machine Learning',
-        shortLine: 'Intelligent systems, model concepts and responsible AI use.',
+        shortLine: 'Students explore how machines learn from data, recognize patterns, and make intelligent decisions through practical AI experiments and real-world applications.',
         iconType: 'ai',
         movingIcons: ['Network', 'Cpu', 'Shield'],
         processFlow: ['UNDERSTAND', 'EXPLORE', 'APPLY', 'BUILD'],
