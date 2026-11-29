@@ -637,6 +637,7 @@ const DOMAINS: DomainData[] = [
     ],
     badgeNote: 'DATA → ANALYSIS → VISUALISATION → INSIGHTS',
     image: '/assets/laptop_analytics.webp',
+    video: '/assets/Data_Analytics.mp4',
     imageCaption: 'Data Analytics',
     imageSubcaption: 'Students reading a chart on a screen together',
     imageTag: 'Live Telemetry',
