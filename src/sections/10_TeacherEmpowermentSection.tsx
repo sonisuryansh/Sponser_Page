@@ -121,12 +121,16 @@ export const TeacherEmpowermentSection: React.FC = () => {
           {/* LEFT COLUMN: Everyday AI Capabilities (Image 1) - Span 5 of 12 */}
           <div className="lg:col-span-5 rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-3.5 shadow-xs flex flex-col justify-between overflow-hidden">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-1 flex-none">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#0284C7]" />
-                <h3 className="font-serif text-sm sm:text-base font-bold text-[#0F172A] tracking-tight">
+              {/* Ribbon Banner matching Image 1 */}
+              <div className="relative -ml-3 sm:-ml-3.5 -mt-0.5 inline-flex items-center gap-2 pl-3 sm:pl-3.5 pr-6 sm:pr-7 py-1.5 bg-gradient-to-r from-[#0353c7] via-[#0260e8] to-[#0165f6] text-white shadow-xs [clip-path:polygon(0_0,100%_0,calc(100%-14px)_100%,0_100%)] rounded-tl-md">
+                <Sparkles className="w-4 h-4 text-white shrink-0 drop-shadow-xs" />
+                <h3 className="font-serif font-bold text-xs sm:text-[13px] tracking-wide text-white drop-shadow-xs whitespace-nowrap">
                   Everyday Teaching Capabilities
                 </h3>
+                {/* 3D ribbon fold shadow triangle */}
+                <span className="absolute -bottom-1.5 left-0 w-0 h-0 border-t-[6px] border-t-[#002b66] border-l-[6px] border-l-transparent pointer-events-none" />
               </div>
+
               <span className="font-mono text-[9px] font-semibold text-slate-500 uppercase tracking-wider bg-slate-50 px-2 py-0.5 rounded border border-slate-200/80">
                 Core AI Tools
               </span>
@@ -178,15 +182,18 @@ export const TeacherEmpowermentSection: React.FC = () => {
           {/* RIGHT COLUMN: 5 Teacher Training Modules (Image 2 & 3) - Span 7 of 12 */}
           <div className="lg:col-span-7 rounded-2xl border border-slate-200/90 bg-white p-3 sm:p-3.5 shadow-xs flex flex-col justify-between overflow-hidden">
             
-            {/* Header Banner matching Image 3 */}
+            {/* Header Banner matching Image 1 */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 border-b border-slate-100 pb-2 mb-1 flex-none">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 text-white shadow-2xs">
-                <GraduationCap className="w-4 h-4 text-white shrink-0" />
-                <span className="font-serif font-bold text-xs sm:text-sm tracking-wide">
+              <div className="relative -ml-3 sm:-ml-3.5 -mt-0.5 inline-flex items-center gap-2 pl-3 sm:pl-3.5 pr-6 sm:pr-7 py-1.5 bg-gradient-to-r from-[#0353c7] via-[#0260e8] to-[#0165f6] text-white shadow-xs [clip-path:polygon(0_0,100%_0,calc(100%-14px)_100%,0_100%)] rounded-tl-md shrink-0">
+                <GraduationCap className="w-4 h-4 text-white shrink-0 drop-shadow-xs" />
+                <h3 className="font-serif font-bold text-xs sm:text-[13px] tracking-wide text-white drop-shadow-xs whitespace-nowrap">
                   Teacher Training Modules
-                </span>
+                </h3>
+                {/* 3D ribbon fold shadow triangle */}
+                <span className="absolute -bottom-1.5 left-0 w-0 h-0 border-t-[6px] border-t-[#002b66] border-l-[6px] border-l-transparent pointer-events-none" />
               </div>
-              <p className="font-sans text-[10.5px] sm:text-[11.5px] text-slate-600 leading-tight max-w-md sm:text-right">
+
+              <p className="font-sans text-[10.5px] sm:text-[11px] text-slate-600 leading-tight max-w-md sm:text-right">
                 Five practical technology workshops designed to help teachers integrate AI and digital tools into everyday teaching.
               </p>
             </div>
