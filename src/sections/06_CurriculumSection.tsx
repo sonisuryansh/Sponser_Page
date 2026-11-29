@@ -640,6 +640,24 @@ export const CurriculumSection: React.FC = () => {
                     </div>
                   </div>
                 )}
+
+                {/* Mobile/Tablet Fallback Button (when photo column is hidden on < lg) */}
+                <div className="lg:hidden flex items-center justify-end pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activeStageIndex < allStages.length - 1) {
+                        setActiveStageIndex(activeStageIndex + 1);
+                      } else {
+                        window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 7 }));
+                      }
+                    }}
+                    className="group inline-flex items-center gap-1.5 text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors cursor-pointer py-1"
+                  >
+                    <span>{activeStageIndex < allStages.length - 1 ? `Next Grade: ${allStages[activeStageIndex + 1].gradeLabel}` : 'Discover Student Showcase'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#EA580C]" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -694,41 +712,6 @@ export const CurriculumSection: React.FC = () => {
               </div>
             </div>
 
-          </div>
-
-          {/* ─── Bottom Trailing Bar (Matching Section 02) ─── */}
-          <div className="editorial-reveal flex-none pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            {/* 3 Structured Metric Tags */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
-                <span className="font-bold text-[#0F172A]">Grade 3–12</span> Spiral Engineering Pathway
-              </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
-                <span className="font-bold text-[#0F172A]">7 Milestone</span> Hardware Capstones
-              </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
-                <span className="font-bold text-[#0F172A]">100% Tangible</span> Portfolio Defense
-              </div>
-            </div>
-
-            {/* Mobile/Tablet Fallback Button (when photo column is hidden on < lg) */}
-            <button
-              type="button"
-              onClick={() => {
-                if (activeStageIndex < allStages.length - 1) {
-                  setActiveStageIndex(activeStageIndex + 1);
-                } else {
-                  window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 7 }));
-                }
-              }}
-              className="lg:hidden group inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors ml-auto shrink-0 cursor-pointer pt-1 sm:pt-0"
-            >
-              <span>{activeStageIndex < allStages.length - 1 ? `Next Grade: ${allStages[activeStageIndex + 1].gradeLabel}` : 'Discover Student Showcase'}</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#EA580C]" />
-            </button>
           </div>
 
         </div>
