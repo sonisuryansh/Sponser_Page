@@ -967,10 +967,9 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
           onSlideChange?.(next + 3);
         } else {
           // Last domain reached (Domain 04: Aerial Systems):
-          // DISMISS MODAL and let SlideTransitions advance to Slide 05 (Learning Approach)!
+          // Advance directly to Slide 05 (Pedagogy) without flashing deck overview!
           lastStepTimeRef.current = now;
-          setActiveCardIndex(-1);
-          activeCardIndexRef.current = -1;
+          // Do NOT call setActiveCardIndex(-1) here to avoid exposing overview deck during transition!
           // Do NOT call e.preventDefault(), so SlideTransitions proceeds to next slide!
         }
       } else {
@@ -987,16 +986,33 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
       }
     };
 
-    const handleSlideEnter = () => {
+    const handleSlideEnter = (e: Event) => {
+      const customEvent = e as CustomEvent<{ direction?: number }>;
+      const dir = customEvent.detail?.direction ?? 1;
+      if (dir === -1) {
+        // Entering from Pedagogy in reverse: open Domain 04 (Aerial Systems) directly
+        setActiveCardIndex(DOMAINS.length - 1);
+        activeCardIndexRef.current = DOMAINS.length - 1;
+      } else {
+        // Entering from Mission forward: show overview deck
+        setActiveCardIndex(-1);
+        activeCardIndexRef.current = -1;
+      }
+    };
+
+    const handleSlideLeave = () => {
+      // Behind the closed shutters when slide is hidden, reset modal state
       setActiveCardIndex(-1);
       activeCardIndexRef.current = -1;
     };
 
     el.addEventListener('slide:step', handleStep);
     el.addEventListener('slide:enter', handleSlideEnter);
+    el.addEventListener('slide:leave', handleSlideLeave);
     return () => {
       el.removeEventListener('slide:step', handleStep);
       el.removeEventListener('slide:enter', handleSlideEnter);
+      el.removeEventListener('slide:leave', handleSlideLeave);
     };
   }, [onSlideChange]);
 
@@ -1027,10 +1043,8 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
         activeCardIndexRef.current = next;
         onSlideChange?.(next + 3);
       } else {
-        // Last card: dismiss modal and navigate to next slide
+        // Last card: navigate to next slide directly
         lastStepTimeRef.current = now;
-        setActiveCardIndex(-1);
-        activeCardIndexRef.current = -1;
         window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
       }
     } else {
@@ -1075,10 +1089,8 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
         activeCardIndexRef.current = next;
         onSlideChange?.(next + 3);
       } else {
-        // Last card (Domain 04: Aerial Systems): DISMISS MODAL and advance to next slide!
+        // Last card (Domain 04: Aerial Systems): advance directly to Slide 05 (Pedagogy)
         lastStepTimeRef.current = now;
-        setActiveCardIndex(-1);
-        activeCardIndexRef.current = -1;
         window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
       }
     } else {
@@ -1097,37 +1109,49 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
     }
   };
 
-  // Close modal on Escape key or when navigating to another slide
+  // Close modal on Escape key or step through with arrow keys
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && activeCardIndexRef.current !== -1) {
-        setActiveCardIndex(-1);
-        activeCardIndexRef.current = -1;
-      }
-    };
+      if (activeCardIndexRef.current === -1) return;
 
-    const handleGoTo = (e: Event) => {
-      const customEvent = e as CustomEvent<any>;
-      const targetIdx =
-        typeof customEvent.detail === 'number'
-          ? customEvent.detail
-          : typeof customEvent.detail?.index === 'number'
-            ? customEvent.detail.index
-            : null;
-      // If navigating to another slide, always close the modal.
-      if (typeof targetIdx === 'number' && targetIdx !== 3) {
+      if (e.key === 'Escape') {
         setActiveCardIndex(-1);
         activeCardIndexRef.current = -1;
+        return;
+      }
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const cur = activeCardIndexRef.current;
+        if (cur < DOMAINS.length - 1) {
+          const next = cur + 1;
+          stepDirectionRef.current = 1;
+          setActiveCardIndex(next);
+          activeCardIndexRef.current = next;
+          onSlideChange?.(next + 3);
+        } else {
+          window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const cur = activeCardIndexRef.current;
+        if (cur > 0) {
+          const prev = cur - 1;
+          stepDirectionRef.current = -1;
+          setActiveCardIndex(prev);
+          activeCardIndexRef.current = prev;
+        } else {
+          setActiveCardIndex(-1);
+          activeCardIndexRef.current = -1;
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('go-to-slide', handleGoTo);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('go-to-slide', handleGoTo);
     };
-  }, []);
+  }, [onSlideChange]);
 
   const activeCard = activeCardIndex >= 0 ? DOMAINS[activeCardIndex] : null;
 
@@ -1454,9 +1478,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                       type="button"
                       onClick={() => {
                         if (activeCardIndex === DOMAINS.length - 1) {
-                          setActiveCardIndex(-1);
-                          activeCardIndexRef.current = -1;
-                          window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 5 }));
+                          window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
                           return;
                         }
 

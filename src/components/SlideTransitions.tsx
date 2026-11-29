@@ -25,6 +25,17 @@ const animatedTargetsSelector =
 const bodyTargetsSelector =
   'p,.about-panel,.value-card,.domain-fan-card,.approach-block,.curriculum-card,.project-card,.resource-card,article';
 
+const isModalOpen = () => {
+  const modal = document.querySelector<HTMLElement>('[aria-modal="true"]');
+  if (!modal) return false;
+  // If modal is inside a hidden slide wrapper, it is not actually open/visible to the user
+  const slideItem = modal.closest<HTMLElement>('.slide-item');
+  if (slideItem && (slideItem.style.visibility === 'hidden' || slideItem.style.opacity === '0')) {
+    return false;
+  }
+  return true;
+};
+
 export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
   slides,
   currentIndex,
@@ -207,6 +218,16 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
 
       // 5. SWAP SLIDES while screen is fully covered by shutters at t = 0.44s
       timeline.add(() => {
+        const fromSteppable = fromWrapper?.querySelector<HTMLElement>('[data-steppable="true"]');
+        if (fromSteppable) {
+          fromSteppable.dispatchEvent(
+            new CustomEvent('slide:leave', {
+              bubbles: true,
+              detail: { toIndex: targetIndex, fromIndex },
+            })
+          );
+        }
+
         gsap.set(fromWrapper, { opacity: 0, visibility: 'hidden' });
         gsap.set(toWrapper, { opacity: 1, visibility: 'visible' });
 
@@ -316,7 +337,7 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
       if (
         transitioningRef.current ||
         now - lastGestureTimeRef.current < 450 ||
-        document.querySelector('[aria-modal="true"]')
+        isModalOpen()
       ) {
         return;
       }
@@ -363,7 +384,7 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
 
     const shouldCaptureGesture = (direction: number) => {
       if (transitioningRef.current) return true;
-      if (document.querySelector('[aria-modal="true"]')) return false;
+      if (isModalOpen()) return false;
 
       const isMobile = window.innerWidth < 1024;
       const activeWrapper = wrappersRef.current[activeIndexRef.current];
@@ -501,7 +522,7 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         event.altKey ||
         event.ctrlKey ||
         event.metaKey ||
-        document.querySelector('[aria-modal="true"]')
+        isModalOpen()
       ) {
         return;
       }
