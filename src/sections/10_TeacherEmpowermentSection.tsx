@@ -105,7 +105,7 @@ export const TeacherEmpowermentSection: React.FC = () => {
             <span className="h-[1px] w-6 sm:w-8 bg-[#b45309]/50" />
           </div>
 
-          <h2 className="font-serif text-xl sm:text-2xl lg:text-[29px] font-bold leading-tight tracking-tight text-[#0F172A]">
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold leading-tight tracking-tight text-[#0F172A]">
             Teachers Empowering Through Digital Transformation
           </h2>
 

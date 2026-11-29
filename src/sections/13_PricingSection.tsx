@@ -162,7 +162,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenContact })
             <span className="h-[1px] w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#b45309]" />
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[36px] xl:text-[40px] font-bold leading-tight tracking-tight text-[#0F172A] mb-1 text-center">
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold leading-tight tracking-tight text-[#0F172A] mb-1 text-center">
             Pricing Packages
           </h2>
 

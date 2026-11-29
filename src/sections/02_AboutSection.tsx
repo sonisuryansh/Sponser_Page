@@ -23,7 +23,7 @@ export const AboutSection: React.FC = () => {
             </span>
             <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#b45309]" />
           </div>
-          <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] font-bold leading-tight tracking-tight text-[#0F172A]">
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold leading-tight tracking-tight text-[#0F172A]">
             {siteConfig.about.headline}
           </h2>
           <p className="mt-0.5 font-sans text-xs sm:text-[12.5px] text-slate-600 leading-snug">

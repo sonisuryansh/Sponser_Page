@@ -984,7 +984,7 @@ export const LabSetupSection: React.FC = () => {
               </span>
               <span className="h-[1px] w-6 sm:w-8 bg-[#b45309]/50" />
             </div>
-            <h2 className="font-serif text-xl sm:text-3xl lg:text-[28px] xl:text-[30px] font-bold leading-tight tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-400 bg-clip-text text-transparent mb-0.5 text-center">
+            <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold leading-tight tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-400 bg-clip-text text-transparent mb-0.5 text-center">
               {siteConfig.labSetup.headline}
             </h2>
             <p className="text-[11.5px] sm:text-[12.5px] text-white/85 font-sans max-w-2xl mx-auto leading-snug line-clamp-2 font-normal">

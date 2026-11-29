@@ -123,7 +123,7 @@ export const VisionSection: React.FC = () => {
               <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#b45309]" />
             </div>
 
-            <h2 className="editorial-reveal font-serif text-lg sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight mb-1 text-center">
+            <h2 className="editorial-reveal font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight mb-1 text-center">
               Confident Builders, Thinkers &amp; Real-World Solvers
             </h2>
 

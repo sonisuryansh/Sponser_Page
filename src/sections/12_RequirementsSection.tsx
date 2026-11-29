@@ -151,7 +151,7 @@ export const RequirementsSection: React.FC = () => {
             <span className="h-[1.5px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#b45309]" />
           </div>
 
-          <h2 className="editorial-reveal font-serif text-2xl sm:text-3xl lg:text-[29px] xl:text-[31px] font-bold leading-tight tracking-tight text-[#0F172A] text-center mb-0.5">
+          <h2 className="editorial-reveal font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold leading-tight tracking-tight text-[#0F172A] text-center mb-0.5">
             {siteConfig.requirements.headline}
           </h2>
 

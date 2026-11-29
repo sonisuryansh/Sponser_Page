@@ -450,7 +450,7 @@ export const CurriculumSection: React.FC = () => {
               <div className="flex flex-col gap-1.5 sm:gap-2 min-h-0">
                 {/* 1. Large Grade Headline with Orange Accent */}
                 <div className="stage-anim">
-                  <h2 className="font-serif text-xl sm:text-2xl lg:text-[27px] font-bold text-[#0F172A] tracking-tight leading-none mb-1 text-center">
+                  <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight mb-1 text-center">
                     {renderGradeHeadline(currentStage.gradeLabel)}
                   </h2>
 

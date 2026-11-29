@@ -162,7 +162,7 @@ export const LearningApproachSection: React.FC = () => {
               {/* Main Headline */}
               <h2
                 ref={headlineRef}
-                className="editorial-reveal font-serif text-xl sm:text-2xl lg:text-[28px] font-bold text-[#0F172A] tracking-tight leading-tight mb-1 text-center"
+                className="editorial-reveal font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight mb-1 text-center"
               >
                 {siteConfig.approach.headline}
               </h2>

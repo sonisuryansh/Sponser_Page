@@ -1184,7 +1184,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
             <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#b45309]" />
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-bold text-[#0F172A] tracking-tight leading-tight text-center">
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold text-[#0F172A] tracking-tight leading-tight text-center">
             {siteConfig.domainsSection.headline}
           </h2>
 
