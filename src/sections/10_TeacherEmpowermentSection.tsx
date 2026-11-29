@@ -1,189 +1,218 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ChapterShell } from '../components/ChapterShell';
-import { siteConfig } from '../config/content.config';
+import {
+  GraduationCap,
+  CheckCircle2,
+  Users,
+  Calendar,
+  Layers,
+  ShieldCheck,
+  Laptop,
+  Network,
+  Settings,
+} from 'lucide-react';
+
+interface WorkshopJourneyStep {
+  number: number;
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}
+
+const WORKSHOP_STEPS: WorkshopJourneyStep[] = [
+  {
+    number: 1,
+    icon: <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />,
+    title: 'AI Foundations & Responsible Use',
+    description: 'Using AI and LLM tools ethically and responsibly: accuracy, privacy and student data.',
+  },
+  {
+    number: 2,
+    icon: <Laptop className="w-4 h-4 text-purple-600 shrink-0" />,
+    title: 'Choosing the Right AI Tools',
+    description: 'Which tool is best for which job, and how to use them in the daily work routine.',
+  },
+  {
+    number: 3,
+    icon: <Network className="w-4 h-4 text-teal-600 shrink-0" />,
+    title: 'AI Tool Integration',
+    description: 'Making several tools work together toward one finished output.',
+  },
+  {
+    number: 4,
+    icon: <Settings className="w-4 h-4 text-orange-600 shrink-0" />,
+    title: 'Smart Automation',
+    description: 'Simple automations that support routine daily tasks.',
+  },
+  {
+    number: 5,
+    icon: <Layers className="w-4 h-4 text-indigo-600 shrink-0" />,
+    title: 'AI Assistants & Emerging Trends',
+    description:
+      'Building your own AI assistants (custom GPTs, projects, artifacts) with a set task and expertise for better output, plus AI advancements and how to put them to use.',
+  },
+];
 
 export const TeacherEmpowermentSection: React.FC = () => {
-  const [activeTopicIndex, setActiveTopicIndex] = useState(0);
-  const content = siteConfig.teacherEmpowerment;
-  const activeTopic = content.workshops[activeTopicIndex] ?? content.workshops[0];
-
   return (
     <ChapterShell
       id="teacher-empowerment"
       chapterNumber="10"
       theme="light"
       fullBleed={true}
-      className="relative min-h-[100svh] w-full overflow-y-auto bg-[#FAF6EE] lg:h-[100svh] lg:overflow-hidden"
+      className="relative min-h-[100svh] w-full overflow-y-auto bg-[#FAF6EE] lg:h-[100svh] lg:overflow-hidden flex flex-col justify-center"
     >
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-col gap-2.5 sm:gap-3 px-4 pb-3 sm:pb-4 pt-[calc(var(--header-h,64px)+4px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-8 lg:pb-3.5 xl:px-10">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1360px] flex-col justify-between px-3 sm:px-6 lg:px-8 py-2.5 pt-[calc(var(--header-h,64px)+6px)] pb-3.5 lg:h-full lg:min-h-0 lg:overflow-hidden">
+        
+        {/* Header Block */}
         <header className="flex-none text-center">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#b45309] sm:text-xs">
-            {content.eyebrow}
-          </p>
-          <h2 className="mt-0.5 font-serif text-xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-2xl lg:text-[28px]">
-            {content.headline}
-          </h2>
-          <p className="mx-auto mt-0.5 max-w-2xl font-sans text-xs sm:text-[13px] leading-snug text-slate-600">
-            {content.message}
-          </p>
-          {/* Shifted "For Students" Turnkey Delivery Banner */}
-          <div className="mt-1.5 mx-auto inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 py-0.5 rounded-full bg-sky-50 border border-sky-200/80 text-slate-700 text-[10.5px] sm:text-[11.5px] shadow-2xs">
-            <span className="inline-flex items-center gap-1 font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-100 text-[#0284C7] border border-sky-200">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
-              For Students
+          <div className="flex items-center justify-center gap-2 mb-0.5">
+            <span className="h-[1px] w-6 sm:w-8 bg-[#b45309]/50" />
+            <span className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.24em] text-[#b45309]">
+              EDUCATOR SUPPORT
             </span>
-            <span className="font-medium text-slate-700">
-              Curriculum delivered entirely by MedhaArc Labs Instructors/Mentors &mdash; zero extra preparation or load for school teachers.
-            </span>
+            <span className="h-[1px] w-6 sm:w-8 bg-[#b45309]/50" />
           </div>
+
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-[32px] font-bold leading-tight tracking-tight text-[#0F172A]">
+            Teacher Empowerment
+          </h2>
+
+          <p className="mx-auto mt-0.5 max-w-2xl font-sans text-xs sm:text-[13px] leading-snug text-slate-700">
+            <strong className="text-[#0F172A] font-bold">Our Instructors</strong> run the student programme.{' '}
+            <strong className="text-[#EA580C] font-bold">Teachers</strong> get a few workshops to get ahead with AI.
+          </p>
         </header>
 
-        <div className="grid flex-1 gap-2.5 lg:min-h-0 lg:grid-cols-[0.85fr_1.55fr] lg:gap-3.5 my-0.5 items-stretch">
-          {/* Left Card: AI Educator Image & Workshop Core Value */}
-          <article className="rounded-2xl border border-slate-200/90 bg-white p-2.5 sm:p-3 shadow-xs flex flex-col justify-between overflow-hidden">
-            {/* AI Generated Image with Overlay Badge */}
-            <div className="relative w-full h-40 sm:h-48 lg:h-[200px] xl:h-[220px] rounded-xl overflow-hidden border border-slate-200/80 bg-slate-100 shrink-0 shadow-2xs">
-              <img
-                src="/assets/teacher_ai_empowerment.jpg"
-                alt="AI Educator Empowerment Workshop"
-                className="w-full h-full object-cover object-[center_45%] filter brightness-100 contrast-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
+        {/* Top 2 Cards: For Students & For Teachers */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3.5 my-1 lg:my-1.5 flex-none items-stretch">
+          
+          {/* Left Card: For Students */}
+          <div className="relative rounded-2xl border border-sky-200/80 bg-[#F0F7FF] p-3 sm:p-3.5 shadow-xs flex items-center gap-3 sm:gap-4 overflow-hidden">
+            {/* Blue Mortarboard / Graduation Icon */}
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-100/90 border border-sky-200/90 flex items-center justify-center text-[#0284C7] shrink-0 shadow-2xs">
+              <GraduationCap className="w-7 h-7 sm:w-8 sm:h-8" />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-sky-100 text-[#0284C7] font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider mb-0.5">
+                FOR STUDENTS
+              </span>
+              <h3 className="font-serif text-base sm:text-lg lg:text-[19px] font-bold text-[#0F172A] leading-tight">
+                Handled by our Instructors
+              </h3>
+              <p className="font-sans text-[11px] sm:text-[12px] text-slate-600 mt-0.5 leading-snug">
+                Curriculum delivered entirely by MedhaArc Labs Instructors/Mentors.
+              </p>
               
-              <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                <span className="font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 rounded-full bg-white/95 text-orange-700 shadow-sm border border-orange-200/60 backdrop-blur-xs flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
-                  AI Educator Workshop
+              <div className="mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 border border-sky-200/80 text-[10.5px] sm:text-[11px] text-slate-700 font-medium shadow-2xs">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                <span>No extra preparation or load for school teachers</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Card: For Teachers */}
+          <div className="relative rounded-2xl border border-amber-200/80 bg-[#FFF9F2] p-3 sm:p-3.5 shadow-xs flex items-center gap-3 sm:gap-4 overflow-hidden">
+            {/* Orange Users / Mentors Icon */}
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100/90 border border-amber-200/90 flex items-center justify-center text-[#EA580C] shrink-0 shadow-2xs">
+              <Users className="w-6 h-6 sm:w-7 sm:h-7" />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-[#C2410C] font-mono text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider mb-0.5">
+                FOR TEACHERS
+              </span>
+              <h3 className="font-serif text-base sm:text-lg lg:text-[19px] font-bold text-[#0F172A] leading-tight">
+                AI Skills Workshops
+              </h3>
+              <p className="font-sans text-[11px] sm:text-[12px] text-slate-600 mt-0.5 leading-snug">
+                Short workshops to upgrade their own skills with AI.
+              </p>
+              
+              <div className="mt-1.5 flex flex-wrap gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FEF3C7]/90 border border-amber-200/80 text-[10px] sm:text-[10.5px] text-[#92400E] font-medium shadow-2xs">
+                  <Calendar className="w-3 h-3 text-[#EA580C] shrink-0" />
+                  <span>After the programme is under way</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FEF3C7]/90 border border-amber-200/80 text-[10px] sm:text-[10.5px] text-[#92400E] font-medium shadow-2xs">
+                  <Layers className="w-3 h-3 text-[#EA580C] shrink-0" />
+                  <span>Completed within 4–5 workshops</span>
                 </span>
               </div>
-              
-              <div className="absolute bottom-2 left-2.5 right-2.5 text-white text-left pointer-events-none">
-                <p className="font-serif text-xs sm:text-[13.5px] font-bold leading-tight drop-shadow-md">
-                  Practical AI Upskilling for Faculty
-                </p>
-                <p className="font-sans text-[10px] sm:text-[10.5px] text-white/90 leading-tight drop-shadow-sm mt-0.5">
-                  4–5 focused hands-on sessions to master modern teaching AI tools
-                </p>
-              </div>
             </div>
+          </div>
 
-            {/* Workshop Features / Value Points */}
-            <div className="flex-1 flex flex-col justify-between pt-2 min-h-0">
-              <div className="space-y-1 font-sans">
-                <div className="flex items-center justify-between text-[9px] font-mono uppercase tracking-wider text-slate-500 font-bold mb-0.5">
-                  <span>Core Workshop Capabilities</span>
-                  <span className="text-orange-600 font-semibold">Hands-on</span>
-                </div>
-                <ul className="space-y-1 sm:space-y-1.5 text-[11px] sm:text-[11.5px] text-slate-700 leading-snug">
-                  <li className="flex items-start gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5" />
-                    <span>
-                      <strong className="text-slate-900 font-semibold">Smart Notes &amp; Summaries: </strong>
-                      <span className="text-slate-600">Convert textbook chapters into structured classroom revision aids.</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5" />
-                    <span>
-                      <strong className="text-slate-900 font-semibold">Automated Assessments: </strong>
-                      <span className="text-slate-600">Generate instant MCQs, quizzes, and evaluation forms without manual typing.</span>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-1.5" />
-                    <span>
-                      <strong className="text-slate-900 font-semibold">Generative Lesson Prep: </strong>
-                      <span className="text-slate-600">Create creative teaching activities and differentiated explanations in minutes.</span>
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Bottom Pills */}
-              <div className="pt-1.5 mt-1 border-t border-slate-100 flex flex-wrap items-center gap-1.5 shrink-0">
-                {['Zero Extra Load', 'Lifetime Faculty Asset', 'Classroom-Ready'].map((chip) => (
-                  <span
-                    key={chip}
-                    className="font-mono text-[8px] sm:text-[8.5px] px-2 py-0.5 rounded-full bg-orange-50 text-orange-800 font-semibold border border-orange-200/80 shadow-2xs"
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
-
-          <section className="flex min-h-[440px] flex-col rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 lg:p-3.5 shadow-xs lg:min-h-0">
-            <p className="flex-none font-sans text-xs sm:text-[13px] leading-snug text-slate-600">
-              {content.workshopTiming}
-            </p>
-
-            <div className="mt-2.5 grid flex-1 gap-2.5 lg:min-h-0 lg:grid-cols-[minmax(180px,0.8fr)_1.5fr]">
-              <div
-                role="tablist"
-                aria-label="Teacher workshop topics"
-                className="flex gap-2 overflow-x-auto pb-1.5 lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0"
-              >
-                {content.workshops.map((topic, index) => (
-                  <button
-                    key={topic.title}
-                    type="button"
-                    role="tab"
-                    id={`teacher-topic-tab-${index}`}
-                    aria-selected={activeTopicIndex === index}
-                    aria-controls="teacher-topic-panel"
-                    onClick={() => setActiveTopicIndex(index)}
-                    className={`min-w-[180px] rounded-xl border px-3 py-1.5 text-left text-xs font-semibold leading-snug transition-colors lg:min-w-0 lg:text-sm ${
-                      activeTopicIndex === index
-                        ? 'border-[#EA580C] bg-orange-50 text-[#9A3412]'
-                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                    }`}
-                  >
-                    {topic.title}
-                  </button>
-                ))}
-              </div>
-
-              {activeTopic && (
-                <article
-                  id="teacher-topic-panel"
-                  role="tabpanel"
-                  aria-labelledby={`teacher-topic-tab-${activeTopicIndex}`}
-                  className="min-h-0 overflow-y-auto rounded-xl bg-[#FAF9F6] p-3 sm:p-3.5 flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold leading-tight text-[#0F172A]">
-                      {activeTopic.title}
-                    </h3>
-                    <ul className="mt-2 space-y-1.5">
-                      {activeTopic.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-xs sm:text-[12.5px] leading-snug text-slate-700">
-                          <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#EA580C]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <p className="mt-2 border-t border-slate-200 pt-1.5 text-xs italic leading-snug text-slate-600">
-                    {activeTopic.subtitle}
-                  </p>
-                </article>
-              )}
-            </div>
-          </section>
         </div>
 
-        <footer className="flex-none border-t border-slate-200 pt-1 pr-10 sm:pr-14 flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left text-xs text-slate-600">
-          <div className="flex items-center gap-1.5 font-sans">
-            <span className="font-mono text-[8.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 text-[#0284C7] border border-sky-200">
-              Student Delivery
-            </span>
-            <span>100% conducted by MedhaArc Mentors &bull; Zero preparation or grading load on school faculty</span>
+        {/* Lower Section: Teacher Workshop Journey & Photo */}
+        <div className="flex-1 min-h-0 flex flex-col justify-between my-0.5">
+          {/* Subheader */}
+          <div className="flex items-center gap-2 mb-1 flex-none">
+            <span className="w-1.5 h-4 sm:h-5 rounded-full bg-[#EA580C]" />
+            <h3 className="font-serif text-base sm:text-lg lg:text-[19px] font-bold text-[#0F172A] tracking-tight">
+              Teacher Workshop Journey
+            </h3>
           </div>
-          <p className="font-serif text-xs sm:text-sm font-semibold text-[#0F172A]">
-            {content.closingLine}
-          </p>
+
+          {/* Grid Split: 5 Steps Timeline & Collaboration Photo */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-2.5 sm:gap-3.5 items-stretch flex-1 min-h-0">
+            
+            {/* Left 5 Steps */}
+            <div className="flex flex-col justify-between gap-1 sm:gap-1.5 relative">
+              {/* Connecting vertical dashed line behind step numbers */}
+              <div className="absolute left-[11px] sm:left-[13px] top-3 bottom-3 w-[1.5px] border-l-[1.5px] border-dashed border-amber-300/80 pointer-events-none" />
+
+              {WORKSHOP_STEPS.map((step) => (
+                <div key={step.number} className="relative flex items-center gap-2 sm:gap-2.5 z-10 flex-1">
+                  {/* Numbered Circular Badge */}
+                  <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-[10px] sm:text-[11px] font-mono flex items-center justify-center shrink-0 shadow-2xs">
+                    {step.number}
+                  </div>
+
+                  {/* Step Card */}
+                  <div className="flex-1 h-full rounded-xl border border-slate-200/90 bg-white px-2.5 sm:px-3 py-1.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2.5 hover:border-amber-300/80 transition-colors">
+                    <div className="flex items-center gap-2 shrink-0 min-w-[210px] sm:min-w-[230px]">
+                      {step.icon}
+                      <span className="font-serif sm:font-sans font-bold text-[11px] sm:text-[12px] text-[#0F172A] whitespace-nowrap">
+                        {step.title}
+                      </span>
+                    </div>
+
+                    <span className="h-3.5 w-px bg-slate-200 shrink-0 hidden sm:block" />
+
+                    <p className="font-sans text-[10px] sm:text-[11px] text-slate-600 leading-snug flex-1">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Right Photo */}
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-xs bg-slate-100 flex items-center justify-center min-h-[160px] lg:min-h-0 h-full">
+              <img
+                src="/assets/teacher_workshop_group.jpg"
+                alt="School teachers upskilling with AI tools in collaboration"
+                className="w-full h-full object-cover object-center filter brightness-[1.02] contrast-[1.02]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none" />
+            </div>
+
+          </div>
+        </div>
+
+        {/* Bottom Tagline */}
+        <footer className="flex-none pt-1.5 sm:pt-2 border-t border-slate-200/70 text-center">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-4">
+            <span className="h-[1px] w-8 sm:w-16 bg-[#b45309]/30" />
+            <p className="font-serif text-xs sm:text-sm lg:text-[15px] font-bold text-[#0F172A] tracking-tight">
+              Skills that stay with your teachers.
+            </p>
+            <span className="h-[1px] w-8 sm:w-16 bg-[#b45309]/30" />
+          </div>
         </footer>
+
       </div>
     </ChapterShell>
   );
