@@ -19,7 +19,7 @@ export const MissionSection: React.FC = () => (
     fullBleed={true}
     className="relative flex min-h-[100svh] w-full flex-col bg-[#FAF8F5] lg:h-[100svh] lg:items-center lg:justify-center select-none"
   >
-    <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-1 flex-col items-center justify-between gap-3 sm:gap-4 overflow-visible px-4 pb-6 pt-[calc(var(--header-h,64px)+8px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-8 lg:pb-4 xl:px-10">
+    <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-1 flex-col items-center justify-between gap-2 sm:gap-2.5 lg:gap-3 overflow-visible px-4 pb-3 sm:pb-3.5 lg:pb-3 pt-[calc(var(--header-h,64px)+6px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-8 xl:px-10">
       
       {/* Header */}
       <header className="max-w-4xl text-center flex-none">
@@ -35,15 +35,15 @@ export const MissionSection: React.FC = () => (
         </h2>
       </header>
 
-      {/* 5 Value Cards */}
-      <div className="grid w-full flex-1 gap-2.5 sm:gap-3 sm:grid-cols-2 lg:min-h-0 lg:grid-cols-5 lg:items-stretch my-0.5">
+      {/* 5 Value Cards - Vertically compressed with harmonious proportions */}
+      <div className="grid w-full flex-1 max-h-[490px] xl:max-h-[560px] gap-2 sm:gap-2.5 lg:gap-3 xl:gap-3.5 sm:grid-cols-2 lg:min-h-0 lg:grid-cols-5 lg:items-stretch my-auto">
         {siteConfig.mission.values.map((value, index) => (
           <article
             key={value.name}
-            className={`group relative flex min-w-0 flex-col justify-between rounded-xl sm:rounded-2xl border ${value.borderColor} ${value.bottomBorder} bg-white p-3 sm:p-3.5 lg:p-3 xl:p-3.5 text-center shadow-xs transition-all duration-300 hover:shadow-md hover:-translate-y-0.5`}
+            className={`group relative flex min-w-0 flex-col justify-between rounded-xl sm:rounded-2xl border ${value.borderColor} ${value.bottomBorder} bg-white p-2.5 sm:p-3 lg:p-2.5 xl:p-3 text-center shadow-xs transition-all duration-300 hover:shadow-md hover:-translate-y-0.5`}
           >
             {/* Top Header Row: Number Pill & Pillar Badge */}
-            <div className="flex items-center justify-between gap-1 mb-1">
+            <div className="flex items-center justify-between gap-1 mb-0.5 sm:mb-1">
               <span className={`font-mono text-[9px] sm:text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${value.numBg} ${value.numColor}`}>
                 {value.num}
               </span>
@@ -53,31 +53,31 @@ export const MissionSection: React.FC = () => (
             </div>
 
             {/* Center 3D Illustration in soft glowing container */}
-            <div className="my-auto py-1 sm:py-2 flex items-center justify-center">
-              <div className={`w-16 h-16 sm:w-18 sm:h-18 lg:w-18 lg:h-18 xl:w-24 xl:h-24 rounded-2xl ${value.glowBg} border flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform duration-300`}>
+            <div className="my-auto py-1 sm:py-1.5 flex items-center justify-center">
+              <div className={`w-14 h-14 sm:w-16 sm:h-16 lg:w-16 lg:h-16 xl:w-20 xl:h-20 rounded-2xl ${value.glowBg} border flex items-center justify-center shadow-2xs group-hover:scale-105 transition-transform duration-300`}>
                 <img
                   src={VALUE_ILLUSTRATIONS[index]}
                   alt=""
                   aria-hidden="true"
-                  className="h-12 w-12 sm:h-14 sm:w-14 lg:h-14 lg:w-14 xl:h-18 xl:w-18 object-contain drop-shadow-xs"
+                  className="h-10 w-10 sm:h-12 sm:w-12 lg:h-12 lg:w-12 xl:h-15 xl:w-15 object-contain drop-shadow-xs"
                   loading="lazy"
                 />
               </div>
             </div>
 
             {/* Bottom Content: Title, Description, Bullets & Action Tags */}
-            <div className="mt-auto flex flex-col gap-1 text-center">
-              <h3 className="font-serif text-[13px] sm:text-[14px] lg:text-[14px] xl:text-[15px] font-bold leading-tight text-[#0F172A] tracking-tight group-hover:text-[#EA580C] transition-colors">
+            <div className="mt-auto flex flex-col gap-0.5 sm:gap-1 text-center">
+              <h3 className="font-serif text-[12.5px] sm:text-[13.5px] lg:text-[13.5px] xl:text-[14.5px] font-bold leading-tight text-[#0F172A] tracking-tight group-hover:text-[#EA580C] transition-colors">
                 {value.name}
               </h3>
-              <p className="font-sans text-[10px] sm:text-[10.5px] lg:text-[11px] leading-snug text-slate-600">
+              <p className="font-sans text-[9.5px] sm:text-[10px] lg:text-[10.5px] leading-snug text-slate-600 line-clamp-2">
                 {value.description}
               </p>
 
               {/* 2 Clean Bullet Points with Checkmark */}
-              <div className="flex flex-col gap-0.5 pt-1 text-left">
+              <div className="flex flex-col gap-0.5 pt-0.5 text-left">
                 {value.bullets.map((b) => (
-                  <div key={b} className="flex items-start gap-1 text-[9.5px] sm:text-[10px] lg:text-[10.5px] text-slate-700 leading-tight">
+                  <div key={b} className="flex items-start gap-1 text-[9px] sm:text-[9.5px] lg:text-[10px] text-slate-700 leading-tight">
                     <span className="w-3 h-3 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-2 h-2 stroke-[2.5]" />
                     </span>
@@ -101,6 +101,17 @@ export const MissionSection: React.FC = () => (
           </article>
         ))}
       </div>
+
+      {/* Bottom Mission Tagline with Sleek Gold Accent Dividers */}
+      <footer className="flex-none text-center pt-1 pb-0.5">
+        <div className="inline-flex items-center justify-center gap-2.5 sm:gap-3.5">
+          <span className="h-[1px] w-6 sm:w-12 bg-gradient-to-r from-transparent to-[#b45309]/50" />
+          <p className="font-serif italic text-xs sm:text-[13px] lg:text-[13.5px] text-[#0F172A] font-semibold tracking-wide">
+            &ldquo;From Curiosity to Engineering and Innovation &mdash; learning by building real solutions.&rdquo;
+          </p>
+          <span className="h-[1px] w-6 sm:w-12 bg-gradient-to-l from-transparent to-[#b45309]/50" />
+        </div>
+      </footer>
     </div>
   </ChapterShell>
 );
