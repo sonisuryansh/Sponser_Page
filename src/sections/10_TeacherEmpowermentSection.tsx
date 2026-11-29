@@ -52,8 +52,6 @@ const TEACHER_CAPABILITIES: TeacherCapability[] = [
 
 interface TrainingModule {
   num: string;
-  toolName: string;
-  toolBadge: React.ReactNode;
   title: string;
   description: string;
 }
@@ -61,61 +59,26 @@ interface TrainingModule {
 const TRAINING_MODULES: TrainingModule[] = [
   {
     num: '01',
-    toolName: 'NotebookLM',
-    toolBadge: (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 font-bold text-[10px]">
-        <span className="w-2 h-2 rounded-full bg-teal-600" />
-        NotebookLM
-      </span>
-    ),
     title: 'Transforming Learning Materials into Smart Notes',
     description: 'Create notes, summaries, question banks, lesson resources, and revision material.',
   },
   {
     num: '02',
-    toolName: 'OneNote',
-    toolBadge: (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 border border-purple-200 text-purple-900 font-bold text-[10px]">
-        <span className="w-3.5 h-3.5 rounded bg-[#7719AA] text-white flex items-center justify-center text-[9px] font-sans">N</span>
-        OneNote
-      </span>
-    ),
     title: 'Interactive Classroom Learning with OneNote',
     description: 'Create digital subject notebooks, interactive class notes, and organized learning resources.',
   },
   {
     num: '03',
-    toolName: 'Forms & Teams',
-    toolBadge: (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-[10px]">
-        <span className="w-3.5 h-3.5 rounded bg-[#464EB8] text-white flex items-center justify-center text-[9px] font-sans">T</span>
-        Forms &amp; Teams
-      </span>
-    ),
     title: 'Smart Classroom Management with Microsoft Forms & Teams',
     description: 'Create class groups, online quizzes, manage assignments, and track student progress.',
   },
   {
     num: '04',
-    toolName: 'ChatGPT',
-    toolBadge: (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-[10px]">
-        <span className="w-3.5 h-3.5 rounded-full bg-[#10A37F] text-white flex items-center justify-center text-[8.5px]">✦</span>
-        ChatGPT
-      </span>
-    ),
     title: 'Unlocking Creativity with Generative AI',
     description: 'Generate lesson plans, worksheets, presentations, creative activities, and learning materials.',
   },
   {
     num: '05',
-    toolName: 'Excel & Power BI',
-    toolBadge: (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 font-bold text-[10px]">
-        <span className="w-3.5 h-3.5 rounded bg-[#107C41] text-white flex items-center justify-center text-[9px] font-sans">X</span>
-        Excel &amp; Power BI
-      </span>
-    ),
     title: 'Turning Data into Smarter Decisions',
     description: 'Analyze marks and attendance, identify learning gaps, and create performance reports and dashboards.',
   },
@@ -228,32 +191,27 @@ export const TeacherEmpowermentSection: React.FC = () => {
               </p>
             </div>
 
-            {/* 5 Module Rows matching Image 3 & Image 2 */}
+            {/* 5 Module Rows matching Image 2 */}
             <div className="flex-1 flex flex-col justify-evenly gap-1.5 sm:gap-2 min-h-0 py-0.5">
               {TRAINING_MODULES.map((mod) => (
                 <div
                   key={mod.num}
-                  className="rounded-xl border border-slate-100 bg-[#FAF9F6] p-2 sm:p-2.5 flex items-center gap-2 sm:gap-2.5 shadow-2xs hover:border-amber-300 transition-colors"
+                  className="rounded-xl border border-slate-100 bg-[#FAF9F6] p-2 sm:p-2.5 flex items-center gap-2 sm:gap-3 shadow-2xs hover:border-amber-300 transition-colors"
                 >
-                  {/* Number Badge (Image 3 orange circle) */}
+                  {/* Number Badge (orange circle) */}
                   <div className="w-6 h-6 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-bold text-[10px] font-mono flex items-center justify-center shrink-0 shadow-2xs">
                     {mod.num}
                   </div>
 
-                  {/* Tool Badge */}
-                  <div className="shrink-0 min-w-[95px] sm:min-w-[110px]">
-                    {mod.toolBadge}
-                  </div>
-
-                  {/* Vertical Divider */}
-                  <span className="h-4 w-px bg-slate-200 shrink-0 hidden sm:block" />
-
-                  {/* Content: Title & Description */}
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-sans font-bold text-[11px] sm:text-[12px] text-[#0F172A] leading-tight truncate">
+                  {/* Content: Title & Description side-by-side matching Image 2 */}
+                  <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-3">
+                    <h4 className="font-sans font-bold text-[11px] sm:text-[12px] text-[#0F172A] sm:w-[46%] shrink-0 leading-tight">
                       {mod.title}
                     </h4>
-                    <p className="font-sans text-[10px] sm:text-[10.5px] text-slate-600 leading-snug mt-0.5 line-clamp-1">
+
+                    <span className="h-4 w-px bg-slate-200 shrink-0 hidden sm:block" />
+
+                    <p className="font-sans text-[10px] sm:text-[11px] text-slate-600 leading-snug flex-1">
                       {mod.description}
                     </p>
                   </div>
