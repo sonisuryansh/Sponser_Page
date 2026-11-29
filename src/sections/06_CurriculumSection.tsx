@@ -375,23 +375,23 @@ export const CurriculumSection: React.FC = () => {
       fullBleed={true}
       className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden bg-[#FAF6EE] select-none"
     >
-      {/* Main Viewport Container - Exact same outer dimensions as Section 02 */}
+      {/* Main Viewport Container - Centered card without empty vertical void */}
       <div
         ref={steppableRef}
         data-steppable="true"
-        className="relative w-full h-auto lg:h-full max-h-none lg:max-h-full min-h-0 flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+2px)] pb-2 sm:pb-3 lg:pb-2.5 px-3 sm:px-5 lg:px-6 xl:px-8 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible lg:overflow-hidden"
+        className="relative w-full h-auto lg:h-full max-h-none lg:max-h-full min-h-0 flex-1 flex flex-col justify-center items-center pt-[calc(var(--header-h,64px)+2px)] pb-2 sm:pb-3 lg:pb-2.5 px-3 sm:px-5 lg:px-6 xl:px-8 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible lg:overflow-hidden"
       >
-        {/* Main Unified Inset Card - Matches Section 02 Executive Size & Border */}
-        <div className="relative w-full h-auto lg:h-full max-h-none lg:max-h-[820px] xl:lg:max-h-[860px] min-h-0 flex-1 lg:my-auto bg-white rounded-2xl sm:rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.04)] border border-slate-200/80 p-2.5 sm:p-3.5 lg:p-3 flex flex-col justify-between box-border gap-1.5 sm:gap-2 overflow-visible lg:overflow-hidden">
+        {/* Main Unified Inset Card - Snugly wraps content text cards without excess bottom void */}
+        <div className="relative w-full h-auto my-auto bg-white rounded-2xl sm:rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.04)] border border-slate-200/80 p-2.5 sm:p-3.5 lg:p-3 flex flex-col box-border gap-1.5 sm:gap-2 overflow-hidden">
 
           {/* Middle Layout (Sidebar + Main Content + Photo) */}
-          <div className="flex-1 flex flex-col sm:flex-row items-stretch min-h-0 gap-2.5 sm:gap-3.5 lg:gap-4 overflow-hidden">
+          <div className="w-full flex flex-col sm:flex-row items-stretch min-h-0 gap-2.5 sm:gap-3.5 lg:gap-4 overflow-hidden">
 
             {/* ─── Left Sidebar: "LEARNING JOURNEY" & Vertical Grade Tabs with Icons ─── */}
-            <div className="w-full sm:w-44 lg:w-48 xl:w-52 border-b sm:border-b-0 sm:border-r border-slate-200/80 bg-[#FAF9F6] rounded-xl sm:rounded-2xl flex flex-col justify-between py-2 sm:py-3.5 px-2 sm:px-2.5 select-none shrink-0">
-              <div className="h-full flex flex-col justify-between">
+            <div className="w-full sm:w-44 lg:w-48 xl:w-52 border-b sm:border-b-0 sm:border-r border-slate-200/80 bg-[#FAF9F6] rounded-xl sm:rounded-2xl flex flex-col py-2 sm:py-3 px-2 sm:px-2.5 select-none shrink-0">
+              <div className="flex flex-col h-full">
                 {/* Header Label with mobile swipe hint */}
-                <div className="flex items-center justify-between px-2 pt-1 mb-1.5 sm:mb-2.5">
+                <div className="flex items-center justify-between px-2 pt-1 mb-1.5 sm:mb-2">
                   <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#94A3B8] font-bold block">
                     Learning Journey
                   </span>
@@ -405,7 +405,7 @@ export const CurriculumSection: React.FC = () => {
                   ref={tabsContainerRef}
                   role="tablist"
                   aria-label="Grade level curriculum tabs"
-                  className="flex sm:flex-col gap-1 sm:gap-1.5 xl:gap-2 overflow-x-auto sm:overflow-y-auto sm:max-h-[calc(100svh-var(--header-h,64px)-110px)] pb-1 sm:pb-0 touch-pan-x overscroll-x-contain scroll-smooth no-scrollbar w-full flex-1 justify-between"
+                  className="flex sm:flex-col gap-1 sm:gap-1.5 overflow-x-auto sm:overflow-y-auto pb-1 sm:pb-0 touch-pan-x overscroll-x-contain scroll-smooth no-scrollbar w-full"
                   style={{ WebkitOverflowScrolling: 'touch' }}
                 >
                   {allStages.map((stage, idx) => {
@@ -421,7 +421,7 @@ export const CurriculumSection: React.FC = () => {
                           tabButtonRefs.current[idx] = el;
                         }}
                         onClick={() => setActiveStageIndex(idx)}
-                        className={`group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 xl:py-2.5 text-left cursor-pointer transition-all rounded-xl text-[11px] sm:text-[11.5px] xl:text-[12px] font-semibold shrink-0 sm:shrink-0 whitespace-nowrap ${
+                        className={`group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 text-left cursor-pointer transition-all rounded-xl text-[11px] sm:text-[11.5px] font-semibold shrink-0 sm:shrink-0 whitespace-nowrap ${
                           isActive
                             ? 'bg-[#FFF7ED] text-[#0F172A] border sm:border-0 border-[#EA580C]/40 sm:border-r-[3.5px] sm:border-[#EA580C] shadow-xs font-bold'
                             : 'text-[#64748B] hover:bg-black/[0.03] hover:text-[#0F172A] border border-transparent'
@@ -445,9 +445,9 @@ export const CurriculumSection: React.FC = () => {
             {/* ─── Main Content Column ─── */}
             <div
               ref={contentAreaRef}
-              className="flex-1 min-w-0 flex flex-col justify-between overflow-hidden h-full min-h-0 py-0.5 px-0.5 sm:px-1"
+              className="flex-1 min-w-0 flex flex-col overflow-hidden py-0.5 px-0.5 sm:px-1"
             >
-              <div className="flex-1 flex flex-col gap-2 sm:gap-2.5 min-h-0">
+              <div className="flex flex-col gap-1.5 sm:gap-2 min-h-0">
                 {/* 1. Large Grade Headline with Orange Accent */}
                 <div className="stage-anim">
                   <h2 className="font-serif text-xl sm:text-2xl lg:text-[27px] font-bold text-[#0F172A] tracking-tight leading-none mb-1 text-center">
