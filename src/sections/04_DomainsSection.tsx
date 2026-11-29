@@ -747,6 +747,7 @@ const DOMAINS: DomainData[] = [
     ],
     badgeNote: 'PLATFORM → SENSORS → CONTROL → DATA → APPLICATIONS',
     image: '/assets/indoor_drone_flight_hoops.webp',
+    video: '/assets/Aerial_Systems.mp4',
     imageCaption: 'Aerial Systems',
     imageSubcaption: 'Indoor hoop and obstacle course with a small guarded drone',
     imageTag: 'Safe Lab Protocol',
