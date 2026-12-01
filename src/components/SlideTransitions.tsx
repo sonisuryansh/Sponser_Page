@@ -627,8 +627,8 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         <div className="shutter-strip shutter-strip-dark" />
       </div>
 
-      {/* Side Scrolling Note (Like Image 2: SCROLL TO EXPLORE + Downward Arrow, Hidden ONLY on Last Section) */}
-      {!isLastSlide && (
+      {/* Side Scrolling Note (Hidden on Home which has its own bottom Scroll cue, and on Last Section) */}
+      {!isLastSlide && activeIndex > 0 && (
         <aside className="slide-scroll-cta" aria-label="Scroll navigation note">
           <button
             type="button"
