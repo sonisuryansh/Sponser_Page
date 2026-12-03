@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { siteConfig } from '../config/content.config';
 import { ChapterShell } from '../components/ChapterShell';
 
@@ -6,13 +6,24 @@ interface HeroSectionProps {
   onNavigateNext: () => void;
   onOpenContact?: () => void;
   onExploreCurriculum?: () => void;
+  isReady?: boolean;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onNavigateNext,
+  isReady = false,
 }) => {
+  const [fallbackReady, setFallbackReady] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setFallbackReady(true), 2600);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const shouldLightDomains = isReady || fallbackReady;
+
   const handleDomainClick = () => {
-    window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
+    window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 3 }));
   };
 
   return (
@@ -21,36 +32,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       chapterNumber="01"
       theme="dark"
       media={siteConfig.hero.backgroundImage}
-      overlayOpacity={0.62}
+      overlayOpacity={0.38}
       fullBleed={true}
       className="select-none relative flex items-center justify-center min-h-[100svh] w-full"
     >
       <div className="w-full flex-1 flex flex-col justify-center items-center text-center py-4 sm:py-6 relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 my-auto box-border">
-        {/* Eyebrow: WE ARE */}
-        <p className="font-mono text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.35em] text-white/85 mb-1 sm:mb-1.5 drop-shadow">
-          WE ARE
-        </p>
-
-        {/* Big Animated Title: MEDHAARC LABS on a single line */}
+        {/* Big Animated Title: MEDHAARC LABS on a single line (Original Design Preserved) */}
         <h1 className="animated-hero-text font-serif font-black whitespace-nowrap text-[8.5vw] sm:text-[7vw] md:text-[68px] lg:text-[84px] xl:text-[98px] leading-[0.95] tracking-tight uppercase select-none drop-shadow-2xl text-center">
           MEDHAARC LABS
         </h1>
 
-        {/* Sub-headline: NEXT-GENERATION K-12 HANDS-ON INNOVATION ECOSYSTEM */}
-        <h2 className="font-mono text-[10px] sm:text-xs md:text-[13px] lg:text-sm font-bold text-white tracking-[0.16em] sm:tracking-[0.24em] uppercase mt-2.5 sm:mt-3 drop-shadow-md whitespace-nowrap max-[380px]:whitespace-normal">
-          NEXT-GENERATION K-12 HANDS-ON INNOVATION ECOSYSTEM
-        </h2>
-
-        {/* Tagline / Description */}
-        <p className="font-sans text-xs sm:text-sm md:text-[15px] text-white/80 font-normal tracking-wide mt-2 sm:mt-2.5 max-w-lg mx-auto drop-shadow leading-relaxed">
-          Explore Our Technology Curriculum &amp; Innovative School Lab Experiences<br className="hidden sm:inline" /> Here.
+        {/* Meaning Line */}
+        <p className="font-sans text-sm sm:text-[15.5px] md:text-[17px] text-white/92 font-medium tracking-wide mt-3 sm:mt-3.5 max-w-xl mx-auto drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] leading-relaxed">
+          {siteConfig.hero.subline}
         </p>
 
-        {/* 4 Technology Domains Horizontal Strip (Matching Image 1) */}
+        {/* 4 Technology Domains Horizontal Strip (Original Icons & Layout, Sequential Light-Up on Load) */}
         <div className="w-full max-w-4xl mx-auto mt-5 sm:mt-6 pt-1">
           {/* Tagline above glowing line */}
           <p className="font-serif italic text-xs sm:text-[13.5px] md:text-sm text-[#F5C572] font-normal tracking-wider drop-shadow-md mb-2 sm:mb-2.5">
-            &ldquo;From Curiosity to Engineering and Innovation.&rdquo;
+            &ldquo;{siteConfig.hero.tagline}&rdquo;
           </p>
 
           {/* Dual-Tone Glowing Divider Line (Cyan/Blue on Left to Amber/Orange on Right) */}
@@ -58,14 +59,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#00C2FF] via-50% to-[#FF8A00] to-transparent shadow-[0_0_14px_rgba(0,194,255,0.6)]" />
           </div>
 
-          {/* 4 Domains Row */}
+          {/* 4 Domains Row — Light up one by one as page loads, then stay still */}
           <div
             onClick={handleDomainClick}
             className="grid grid-cols-2 sm:flex sm:flex-row items-center justify-center gap-3.5 sm:gap-5 md:gap-7 lg:gap-9 max-w-3xl mx-auto px-2 cursor-pointer group/strip"
             title="Explore our 4 Technology Domains"
           >
             {/* 1. Robotics & Automation */}
-            <div className="flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity">
+            <div
+              className={`flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity ${
+                shouldLightDomains ? 'hero-domain-card-lit' : 'hero-domain-card-idle'
+              }`}
+              style={
+                shouldLightDomains
+                  ? { animationDelay: '0.15s', animationFillMode: 'both' }
+                  : undefined
+              }
+            >
               <svg
                 className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-[#00C2FF] drop-shadow-[0_0_10px_rgba(0,194,255,0.7)]"
                 viewBox="0 0 24 24"
@@ -100,7 +110,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="hidden sm:block w-px h-7 bg-white/20 shrink-0" />
 
             {/* 2. AI & Machine Learning */}
-            <div className="flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity">
+            <div
+              className={`flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity ${
+                shouldLightDomains ? 'hero-domain-card-lit' : 'hero-domain-card-idle'
+              }`}
+              style={
+                shouldLightDomains
+                  ? { animationDelay: '0.55s', animationFillMode: 'both' }
+                  : undefined
+              }
+            >
               <svg
                 className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-[#C084FC] drop-shadow-[0_0_10px_rgba(192,132,252,0.7)]"
                 viewBox="0 0 24 24"
@@ -143,7 +162,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="hidden sm:block w-px h-7 bg-white/20 shrink-0" />
 
             {/* 3. Data Analytics */}
-            <div className="flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity">
+            <div
+              className={`flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity ${
+                shouldLightDomains ? 'hero-domain-card-lit' : 'hero-domain-card-idle'
+              }`}
+              style={
+                shouldLightDomains
+                  ? { animationDelay: '0.95s', animationFillMode: 'both' }
+                  : undefined
+              }
+            >
               <svg
                 className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-[#22D3EE] drop-shadow-[0_0_10px_rgba(34,211,238,0.7)]"
                 viewBox="0 0 24 24"
@@ -173,7 +201,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="hidden sm:block w-px h-7 bg-white/20 shrink-0" />
 
             {/* 4. Aerial Systems */}
-            <div className="flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity">
+            <div
+              className={`flex items-center gap-2.5 text-left group-hover/strip:opacity-95 transition-opacity ${
+                shouldLightDomains ? 'hero-domain-card-lit' : 'hero-domain-card-idle'
+              }`}
+              style={
+                shouldLightDomains
+                  ? { animationDelay: '1.35s', animationFillMode: 'both' }
+                  : undefined
+              }
+            >
               <svg
                 className="w-7 h-6 sm:w-8 sm:h-7 shrink-0 text-[#FB923C] drop-shadow-[0_0_10px_rgba(251,146,60,0.7)]"
                 viewBox="0 0 32 26"

@@ -896,3 +896,44 @@
   transform: rotateY(180deg) translateZ(1px);
   color: #111111;
 }
+
+/* Home Hero: subtle drone lift + sequential one-time light-up on 4 domain cards */
+#home .chapter-media-img {
+  filter: brightness(1.12) contrast(1.05) saturate(0.95) !important;
+}
+
+@keyframes heroDomainCardLightUp {
+  0% {
+    opacity: 0.28;
+    filter: brightness(0.65);
+    transform: translateY(2px);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.35) drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+    transform: translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: translateY(0);
+  }
+}
+
+.hero-domain-card-idle {
+  opacity: 0.28;
+}
+
+.hero-domain-card-lit {
+  animation: heroDomainCardLightUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-domain-card-idle,
+  .hero-domain-card-lit {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
+}
