@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import emailjs from '@emailjs/browser';
 import { siteConfig } from '../config/content.config';
 import { X, Check } from 'lucide-react';
 
@@ -7,21 +8,29 @@ interface ContactModalProps {
   onClose: () => void;
 }
 
+const INITIAL_FORM_DATA = {
+  schoolName: '',
+  contactName: '',
+  role: 'Principal',
+  email: '',
+  phone: '',
+  message: '',
+};
+
+const isConfiguredEnvValue = (value?: string): value is string =>
+  Boolean(value && value.trim() && !value.includes('your_'));
+
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    schoolName: '',
-    contactName: '',
-    role: 'Principal',
-    email: '',
-    phone: '',
-    message: '',
-  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const handleClose = useCallback(() => {
     setSubmitted(false);
+    setErrorMsg(null);
     onClose();
   }, [onClose]);
 
@@ -43,9 +52,53 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMsg(null);
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (
+      !isConfiguredEnvValue(serviceId) ||
+      !isConfiguredEnvValue(templateId) ||
+      !isConfiguredEnvValue(publicKey)
+    ) {
+      setErrorMsg(
+        `Email service is not configured yet. Please add VITE_EMAILJS_* keys in .env or email us at ${siteConfig.confirm.contactEmail}.`
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          school_name: formData.schoolName,
+          contact_name: formData.contactName,
+          from_name: formData.contactName,
+          role: formData.role,
+          from_email: formData.email,
+          reply_to: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          to_email: siteConfig.confirm.contactEmail,
+        },
+        { publicKey }
+      );
+      setFormData(INITIAL_FORM_DATA);
+      setSubmitted(true);
+    } catch (err) {
+      console.error('EmailJS submission failed:', err);
+      setErrorMsg(
+        `Could not send request right now. Please try again or reach out directly at ${siteConfig.confirm.contactEmail}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -190,6 +243,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 />
               </div>
 
+              {errorMsg && (
+                <p
+                  role="alert"
+                  className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-[2px] px-3 py-2 leading-relaxed"
+                >
+                  {errorMsg}
+                </p>
+              )}
+
               <div className="pt-2 flex items-center justify-between">
                 <span className="text-[11px] text-[#5b5b5b]">
                   {siteConfig.confirm.contactEmail}
@@ -197,9 +259,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                 <button
                   type="submit"
-                  className="relative px-5 py-2.5 border border-black text-[#111111] hover:bg-black hover:text-white text-xs uppercase tracking-[0.18em] transition-colors rounded-[2px] cursor-pointer"
+                  disabled={isSubmitting}
+                  className="relative px-5 py-2.5 border border-black text-[#111111] hover:bg-black hover:text-white disabled:opacity-50 disabled:cursor-not-allowed text-xs uppercase tracking-[0.18em] transition-colors rounded-[2px] cursor-pointer"
                 >
-                  Submit Request
+                  {isSubmitting ? 'Sending...' : 'Submit Request'}
                 </button>
               </div>
             </form>
