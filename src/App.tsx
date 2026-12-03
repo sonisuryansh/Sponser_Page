@@ -23,7 +23,7 @@ import { PricingSection } from './sections/13_PricingSection';
 import { ClosingSection } from './sections/14_ClosingSection';
 
 export function App() {
-  const [isPreloaderDone, setIsPreloaderDone] = useState(false);
+  const [, setIsPreloaderDone] = useState(false);
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
@@ -100,7 +100,6 @@ export function App() {
                 onNavigateNext={() => navigateToIndex(index + 1)}
                 onOpenContact={() => setIsContactOpen(true)}
                 onExploreCurriculum={() => navigateToSection('curriculum')}
-                isReady={isPreloaderDone}
               />
             );
             break;
@@ -149,7 +148,7 @@ export function App() {
 
         return { ...section, element };
       }),
-    [orderedSections, navigateToIndex, navigateToSection, isPreloaderDone]
+    [orderedSections, navigateToIndex, navigateToSection]
   );
 
   return (

@@ -468,8 +468,8 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         typeof customEvent.detail === 'number'
           ? customEvent.detail
           : typeof customEvent.detail?.index === 'number'
-          ? customEvent.detail.index
-          : null;
+            ? customEvent.detail.index
+            : null;
       if (typeof targetIdx === 'number') {
         goToSlide(targetIdx);
       }
@@ -627,8 +627,8 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         <div className="shutter-strip shutter-strip-dark" />
       </div>
 
-      {/* Side Scrolling Note (Hidden on Home which has its own bottom Scroll cue, and on Last Section) */}
-      {!isLastSlide && activeIndex > 0 && (
+      {/* Side Scrolling Note (Like Image 2: SCROLL TO EXPLORE + Downward Arrow, Hidden ONLY on Last Section) */}
+      {!isLastSlide && (
         <aside className="slide-scroll-cta" aria-label="Scroll navigation note">
           <button
             type="button"
