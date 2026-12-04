@@ -52,14 +52,14 @@ export const ChapterShell: React.FC<ChapterShellProps> = ({
       data-chapter={chapterNumber}
       data-theme={theme}
       className={`chapter-wrapper w-full relative overflow-x-clip ${
-        fullBleed ? 'min-h-[100svh] lg:h-[100svh] lg:max-h-[100svh] overflow-y-auto lg:overflow-hidden' : 'min-h-[100svh]'
+        fullBleed ? 'min-h-[100svh] h-auto overflow-visible lg:h-[100svh] lg:max-h-[100svh] lg:overflow-hidden' : 'min-h-[100svh]'
       }`}
       style={{ zIndex }}
     >
       {/* 100svh Chapter Shell with tactile top shadow */}
       <div
         className={`chapter-shell w-full overflow-x-clip flex flex-col justify-between ${
-          fullBleed ? 'min-h-[100svh] lg:h-[100svh] lg:max-h-[100svh] overflow-y-auto lg:overflow-hidden !p-0' : 'min-h-[100svh] pt-[calc(var(--header-h)+24px)] pb-6'
+          fullBleed ? 'min-h-[100svh] h-auto overflow-visible lg:h-[100svh] lg:max-h-[100svh] lg:overflow-hidden !p-0' : 'min-h-[100svh] pt-[calc(var(--header-h)+24px)] pb-6'
         } box-border ${
           isDark
             ? 'bg-[#0a0e14] text-white shadow-[0_-25px_60px_rgba(0,0,0,0.7)]'

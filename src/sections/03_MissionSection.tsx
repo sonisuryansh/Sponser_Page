@@ -19,7 +19,7 @@ export const MissionSection: React.FC = () => (
     fullBleed={true}
     className="relative flex min-h-[100svh] w-full flex-col bg-[#FAF8F5] lg:h-[100svh] lg:items-center lg:justify-center select-none"
   >
-    <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-1 flex-col items-center justify-between gap-2 sm:gap-2.5 lg:gap-3 overflow-visible px-4 pb-3 sm:pb-3.5 lg:pb-3 pt-[calc(var(--header-h,64px)+6px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-8 xl:px-10">
+    <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1440px] flex-1 flex-col items-center justify-between gap-2 sm:gap-2.5 lg:gap-3 overflow-visible px-4 pb-8 sm:pb-8 lg:pb-3 pt-[calc(var(--header-h,64px)+6px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-8 xl:px-10">
       
       {/* Header */}
       <header className="max-w-4xl text-center flex-none">
@@ -35,8 +35,8 @@ export const MissionSection: React.FC = () => (
         </h2>
       </header>
 
-      {/* 5 Value Cards - Vertically compressed with harmonious proportions */}
-      <div className="grid w-full flex-1 max-h-[490px] xl:max-h-[560px] gap-2 sm:gap-2.5 lg:gap-3 xl:gap-3.5 sm:grid-cols-2 lg:min-h-0 lg:grid-cols-5 lg:items-stretch my-auto">
+      {/* 5 Value Cards - Vertically compressed on desktop, natural scrollable stack on mobile */}
+      <div className="grid w-full flex-1 lg:max-h-[490px] xl:max-h-[560px] gap-2 sm:gap-2.5 lg:gap-3 xl:gap-3.5 sm:grid-cols-2 lg:min-h-0 lg:grid-cols-5 lg:items-stretch my-auto">
         {siteConfig.mission.values.map((value, index) => (
           <article
             key={value.name}

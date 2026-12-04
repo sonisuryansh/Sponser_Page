@@ -381,23 +381,40 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
 
   useEffect(() => {
     let touchStartY: number | null = null;
+    let touchStartedAtTop = false;
+    let touchStartedAtBottom = false;
+    let touchStartedInsideZone = false;
 
-    const shouldCaptureGesture = (direction: number) => {
+    const getPaneEdgeState = () => {
+      const pane = wrappersRef.current[activeIndexRef.current]?.querySelector<HTMLElement>(
+        '.slide-scroll-pane'
+      );
+      if (!pane || pane.scrollHeight <= pane.clientHeight + 8) {
+        return { isScrollable: false, atTop: true, atBottom: true };
+      }
+      const atTop = pane.scrollTop <= 6;
+      const atBottom = Math.ceil(pane.scrollTop + pane.clientHeight) >= pane.scrollHeight - 8;
+      return { isScrollable: true, atTop, atBottom };
+    };
+
+    const shouldCaptureGesture = (direction: number, isTouch = false) => {
       if (transitioningRef.current) return true;
       if (isModalOpen()) return false;
+      if (isTouch && touchStartedInsideZone) return false;
 
       const isMobile = window.innerWidth < 1024;
       const activeWrapper = wrappersRef.current[activeIndexRef.current];
       const customSteppable = !isMobile ? activeWrapper?.querySelector<HTMLElement>('[data-steppable="true"]') : null;
       if (customSteppable) return true;
 
-      const pane = wrappersRef.current[activeIndexRef.current]?.querySelector<HTMLElement>(
-        '.slide-scroll-pane'
-      );
-      if (!pane || pane.scrollHeight <= pane.clientHeight + 8) return true;
+      const { isScrollable, atTop, atBottom } = getPaneEdgeState();
+      if (!isScrollable) return true;
 
-      const atTop = pane.scrollTop <= 6;
-      const atBottom = Math.ceil(pane.scrollTop + pane.clientHeight) >= pane.scrollHeight - 8;
+      if (isTouch) {
+        // Require the touch gesture to have started at the boundary so scrolling to bottom/top never skips slides
+        return direction > 0 ? atBottom && touchStartedAtBottom : atTop && touchStartedAtTop;
+      }
+
       return direction > 0 ? atBottom : atTop;
     };
 
@@ -418,10 +435,17 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         }
       }
       scrollableWheelRef.current = false;
-      if (direction && shouldCaptureGesture(direction)) event.preventDefault();
+      if (direction && shouldCaptureGesture(direction, false)) event.preventDefault();
     };
     const handleTouchStart = (event: TouchEvent) => {
       touchStartY = event.touches[0]?.clientY ?? null;
+      const target = event.target;
+      touchStartedInsideZone = Boolean(
+        target instanceof HTMLElement && target.closest('[data-zone-scroll="true"]')
+      );
+      const { atTop, atBottom } = getPaneEdgeState();
+      touchStartedAtTop = atTop;
+      touchStartedAtBottom = atBottom;
     };
     const handleTouchMove = (event: TouchEvent) => {
       if (touchStartY === null || !event.cancelable) return;
@@ -429,21 +453,23 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
       if (currentY === undefined) return;
       const deltaY = currentY - touchStartY;
       const direction = deltaY < 0 ? 1 : -1;
-      if (deltaY !== 0 && shouldCaptureGesture(direction)) event.preventDefault();
+      if (deltaY !== 0 && shouldCaptureGesture(direction, true)) event.preventDefault();
     };
     const handleTouchEnd = (event: TouchEvent) => {
       const endY = event.changedTouches[0]?.clientY;
       if (touchStartY !== null && endY !== undefined) {
         const deltaY = endY - touchStartY;
         const direction = deltaY < 0 ? 1 : -1;
-        if (Math.abs(deltaY) >= 30 && shouldCaptureGesture(direction)) {
+        if (Math.abs(deltaY) >= 45 && shouldCaptureGesture(direction, true)) {
           handleGesture(direction);
         }
       }
       touchStartY = null;
+      touchStartedInsideZone = false;
     };
     const clearTouchStart = () => {
       touchStartY = null;
+      touchStartedInsideZone = false;
     };
 
     window.addEventListener('wheel', handleWheel, { capture: true, passive: false });
@@ -499,18 +525,8 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         handleGesture(-1);
       },
     });
-    const touchObserver = Observer.create({
-      target: window,
-      type: 'touch',
-      tolerance: 30,
-      preventDefault: false,
-      onUp: () => handleGesture(1),
-      onDown: () => handleGesture(-1),
-    });
-
     return () => {
       wheelObserver.kill();
-      touchObserver.kill();
     };
   }, [handleGesture]);
 

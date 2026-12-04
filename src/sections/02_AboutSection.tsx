@@ -12,7 +12,7 @@ export const AboutSection: React.FC = () => {
       fullBleed={true}
       className="relative flex min-h-[100svh] w-full flex-col bg-[#FAF6EE] lg:h-[100svh] lg:items-center lg:justify-center select-none"
     >
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1340px] flex-1 flex-col items-center justify-between gap-2.5 sm:gap-3 overflow-visible px-4 pb-3.5 pt-[calc(var(--header-h,64px)+8px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-10 lg:pb-4 xl:px-12 xl:pb-5">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1340px] flex-1 flex-col items-center justify-between gap-2.5 sm:gap-3 overflow-visible px-4 pb-8 pt-[calc(var(--header-h,64px)+8px)] sm:px-6 lg:h-full lg:min-h-0 lg:overflow-hidden lg:px-10 lg:pb-4 xl:px-12 xl:pb-5">
         
         {/* Top Header */}
         <header className="flex-none text-center max-w-3xl mx-auto">
@@ -31,8 +31,8 @@ export const AboutSection: React.FC = () => {
           </p>
         </header>
 
-        {/* 2-Column Balanced Grid - Elegantly compressed from all sides */}
-        <div className="grid w-full flex-1 max-h-[500px] xl:max-h-[570px] gap-2.5 sm:gap-3 lg:min-h-0 lg:grid-cols-[1.25fr_0.85fr] xl:grid-cols-[1.3fr_0.9fr] lg:gap-3.5 xl:gap-4 my-auto">
+        {/* 2-Column Balanced Grid - Elegantly compressed from all sides on desktop, natural stack on mobile */}
+        <div className="grid w-full flex-1 lg:max-h-[500px] xl:max-h-[570px] gap-2.5 sm:gap-3 lg:min-h-0 lg:grid-cols-[1.25fr_0.85fr] xl:grid-cols-[1.3fr_0.9fr] lg:gap-3.5 xl:gap-4 my-auto">
           {/* Left Column: 3 Structured Cards */}
           <div className="grid gap-2 sm:gap-2.5 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 h-full min-h-0">
             
