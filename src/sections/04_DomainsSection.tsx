@@ -886,6 +886,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
   const prevIndexRef = useRef<number>(-1);
   const lastStepTimeRef = useRef<number>(0);
   const stepDirectionRef = useRef<number>(1);
+  const modalBackdropRef = useRef<HTMLDivElement>(null);
   const modalBoxRef = useRef<HTMLDivElement>(null);
   const modalContentRef = useRef<HTMLDivElement>(null);
 
@@ -1060,51 +1061,63 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
     }
   };
 
-  // Mouse wheel directly inside open modal dialog or on modal backdrop
-  const handleModalWheel = (e: React.WheelEvent) => {
-    if (Math.abs(e.deltaY) < 16) return;
+  // Non-passive native wheel handler on modal portal so preventDefault works without passive listener errors
+  const isModalActive = activeCardIndex >= 0;
+  useEffect(() => {
+    const backdrop = modalBackdropRef.current;
+    if (!isModalActive || !backdrop) return;
 
-    const box = modalBoxRef.current;
-    if (box && box.scrollHeight > box.clientHeight + 12) {
-      const atTop = box.scrollTop <= 5;
-      const atBottom = Math.ceil(box.scrollTop + box.clientHeight) >= box.scrollHeight - 6;
-      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
-        return; // Allow natural scrolling inside modal
+    const handleNativeModalWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return;
+      if (Math.abs(e.deltaY) < 16) return;
+
+      const box = modalBoxRef.current;
+      if (box && box.scrollHeight > box.clientHeight + 12) {
+        const atTop = box.scrollTop <= 5;
+        const atBottom = Math.ceil(box.scrollTop + box.clientHeight) >= box.scrollHeight - 6;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+          return; // Allow natural scrolling inside modal
+        }
       }
-    }
 
-    const now = Date.now();
-    if (now - lastStepTimeRef.current < 450) return;
-    if (e.cancelable) e.preventDefault();
+      if (e.cancelable) e.preventDefault();
 
-    if (e.deltaY > 0) {
-      if (activeCardIndex < DOMAINS.length - 1) {
-        lastStepTimeRef.current = now;
-        stepDirectionRef.current = 1;
-        const next = activeCardIndex + 1;
-        setActiveCardIndex(next);
-        activeCardIndexRef.current = next;
-        onSlideChange?.(next + 3);
+      const now = Date.now();
+      if (now - lastStepTimeRef.current < 450) return;
+
+      const cur = activeCardIndexRef.current;
+      if (e.deltaY > 0) {
+        if (cur < DOMAINS.length - 1) {
+          lastStepTimeRef.current = now;
+          stepDirectionRef.current = 1;
+          const next = cur + 1;
+          setActiveCardIndex(next);
+          activeCardIndexRef.current = next;
+          onSlideChange?.(next + 3);
+        } else {
+          lastStepTimeRef.current = now;
+          window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
+        }
       } else {
-        // Last card (Domain 04: Aerial Systems): advance directly to Slide 05 (Pedagogy)
-        lastStepTimeRef.current = now;
-        window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 4 }));
+        if (cur > 0) {
+          lastStepTimeRef.current = now;
+          stepDirectionRef.current = -1;
+          const prev = cur - 1;
+          setActiveCardIndex(prev);
+          activeCardIndexRef.current = prev;
+        } else {
+          lastStepTimeRef.current = now;
+          setActiveCardIndex(-1);
+          activeCardIndexRef.current = -1;
+        }
       }
-    } else {
-      if (activeCardIndex > 0) {
-        lastStepTimeRef.current = now;
-        stepDirectionRef.current = -1;
-        const prev = activeCardIndex - 1;
-        setActiveCardIndex(prev);
-        activeCardIndexRef.current = prev;
-      } else {
-        // First card (Domain 01: Robotics): DISMISS MODAL and return to deck!
-        lastStepTimeRef.current = now;
-        setActiveCardIndex(-1);
-        activeCardIndexRef.current = -1;
-      }
-    }
-  };
+    };
+
+    backdrop.addEventListener('wheel', handleNativeModalWheel, { passive: false });
+    return () => {
+      backdrop.removeEventListener('wheel', handleNativeModalWheel);
+    };
+  }, [isModalActive, onSlideChange]);
 
   // Close modal on Escape key or step through with arrow keys
   useEffect(() => {
@@ -1378,6 +1391,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
         {/* ─── Deep-Dive Modal View (Opens on card click) ─── */}
         {activeCard && typeof document !== 'undefined' && createPortal(
           <div
+            ref={modalBackdropRef}
             role="dialog"
             aria-modal="true"
             aria-label={`${activeCard.name} domain deep-dive`}
@@ -1386,13 +1400,11 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
               setActiveCardIndex(-1);
               activeCardIndexRef.current = -1;
             }}
-            onWheel={handleModalWheel}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
             <div
               ref={modalBoxRef}
-              onWheel={handleModalWheel}
               className={`relative w-full max-w-5xl xl:max-w-6xl max-h-[calc(100svh-var(--header-h,64px)-16px)] sm:max-h-[92vh] overflow-y-auto rounded-3xl border-2 ${activeCard.borderColor} bg-white p-4 sm:p-5 lg:p-6 text-[#0F172A] shadow-2xl transition-all duration-500 ease-out my-auto`}
               onClick={(e) => e.stopPropagation()}
             >
