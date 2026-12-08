@@ -60,6 +60,7 @@ interface DomainData {
   domainNumber: string;
   name: string;
   tag: string;
+  gradeLabel: string;
   description: string;
   borderColor: string;
   accentColor: string;
@@ -412,6 +413,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Robotics & Automation',
     name: 'Robotics & Automation',
     tag: 'PHYSICAL COMPUTING',
+    gradeLabel: 'Grade 3–12',
     description: 'Electronics, sensors, control systems, programming, and mechanical engineering come together to help students understand how intelligent machines work.',
     borderColor: 'border-[#38BDF8]',
     accentColor: '#0284C7',
@@ -505,6 +507,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'AI & Machine Learning',
     name: 'AI & Machine Learning',
     tag: 'COGNITIVE MODELS',
+    gradeLabel: 'Grade 11–12',
     description: 'Students explore how machines learn from data, recognize patterns, and make intelligent decisions through practical AI experiments and real-world applications.',
     borderColor: 'border-[#C084FC]',
     accentColor: '#9333EA',
@@ -596,6 +599,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Data Analytics',
     name: 'Data Analytics',
     tag: 'EVIDENCE & INSIGHTS',
+    gradeLabel: 'Grade 10',
     description: 'Students learn how to transform raw data into meaningful information through data collection, cleaning, statistical analysis, and interactive visualisation using real-world datasets and sensor-generated data.',
     borderColor: 'border-[#FB923C]',
     accentColor: '#EA580C',
@@ -706,6 +710,7 @@ const DOMAINS: DomainData[] = [
     domainNumber: 'Aerial Systems',
     name: 'Aerial Systems',
     tag: 'FLIGHT AERODYNAMICS',
+    gradeLabel: 'Grade 8–9',
     description: 'Explore the engineering behind aerial platforms through flight fundamentals, aerodynamics, sensor integration, and practical drone operations.',
     borderColor: 'border-[#4ADE80]',
     accentColor: '#16A34A',
@@ -940,7 +945,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
     }
   }, [activeCardIndex]);
 
-  // Synchronize with SlideTransitions scroll events (Step through cards on scroll)
+  // Synchronize with SlideTransitions scroll events (Step through domain modals on scroll)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -957,7 +962,6 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
       const cur = activeCardIndexRef.current;
 
       if (dir > 0) {
-        // Forward scroll (down): step from Deck (-1) into Domain 01 (Card 0), then 1 -> 2 -> 3
         if (cur < DOMAINS.length - 1) {
           e.preventDefault();
           lastStepTimeRef.current = now;
@@ -967,14 +971,9 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
           activeCardIndexRef.current = next;
           onSlideChange?.(next + 3);
         } else {
-          // Last domain reached (Domain 04: Aerial Systems):
-          // Advance directly to Slide 05 (Pedagogy) without flashing deck overview!
           lastStepTimeRef.current = now;
-          // Do NOT call setActiveCardIndex(-1) here to avoid exposing overview deck during transition!
-          // Do NOT call e.preventDefault(), so SlideTransitions proceeds to next slide!
         }
       } else {
-        // Reverse scroll (up): step back through cards: 3 -> 2 -> 1 -> 0 -> Deck (-1)
         if (cur > -1) {
           e.preventDefault();
           lastStepTimeRef.current = now;
@@ -983,7 +982,6 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
           setActiveCardIndex(prev);
           activeCardIndexRef.current = prev;
         }
-        // At Deck view (-1), e.preventDefault() is NOT called, so SlideTransitions goes back to Slide 03!
       }
     };
 
@@ -991,18 +989,15 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
       const customEvent = e as CustomEvent<{ direction?: number }>;
       const dir = customEvent.detail?.direction ?? 1;
       if (dir === -1) {
-        // Entering from Pedagogy in reverse: open Domain 04 (Aerial Systems) directly
         setActiveCardIndex(DOMAINS.length - 1);
         activeCardIndexRef.current = DOMAINS.length - 1;
       } else {
-        // Entering from Mission forward: show overview deck
         setActiveCardIndex(-1);
         activeCardIndexRef.current = -1;
       }
     };
 
     const handleSlideLeave = () => {
-      // Behind the closed shutters when slide is hidden, reset modal state
       setActiveCardIndex(-1);
       activeCardIndexRef.current = -1;
     };
@@ -1080,6 +1075,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
 
     const now = Date.now();
     if (now - lastStepTimeRef.current < 450) return;
+    if (e.cancelable) e.preventDefault();
 
     if (e.deltaY > 0) {
       if (activeCardIndex < DOMAINS.length - 1) {
@@ -1162,7 +1158,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
       chapterNumber="04"
       theme="light"
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden select-none bg-[#FAF8F5]"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible select-none bg-[#FAF8F5]"
     >
       {/* Background ambient gentle wave glows */}
       <div className="absolute top-0 left-0 w-80 h-80 bg-purple-100/35 rounded-full blur-3xl pointer-events-none" />
@@ -1173,7 +1169,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
         ref={containerRef}
         data-steppable="true"
         id="technology-suite"
-        className="relative w-full my-0 sm:my-auto flex flex-col justify-start sm:justify-center items-center gap-2.5 sm:gap-3 lg:gap-3.5 pt-[calc(var(--header-h,64px)+10px)] pb-20 sm:pb-8 lg:py-6 px-4 sm:px-6 lg:px-8 xl:px-10 box-border select-none z-10 max-w-[1440px] mx-auto min-h-[100svh] lg:min-h-0"
+        className="relative w-full my-0 sm:my-auto flex flex-col justify-start sm:justify-center items-center gap-2.5 sm:gap-3 lg:gap-3.5 pt-[calc(var(--header-h,64px)+10px)] pb-20 sm:pb-8 lg:py-6 px-4 sm:px-6 lg:px-8 lg:pr-16 xl:px-10 xl:pr-16 box-border select-none z-10 max-w-[1440px] mx-auto min-h-[100svh] lg:min-h-0"
       >
         {/* Top Header: "Our Core Technology Ecosystem" */}
         <div className="w-full text-center shrink-0 pt-0.5 pb-0.5 relative z-10 flex flex-col items-center">
@@ -1195,8 +1191,8 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
           </div>
         </div>
 
-        {/* 4 Straight, Upright Light-Themed Cards (Exact Image 1 Styling) */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 xl:gap-4.5 items-stretch relative z-10">
+        {/* 4 Vibrant Pastel-Tinted Interactive Domain Cards */}
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5 xl:gap-4 items-stretch relative z-10">
           {DOMAINS.map((domain, idx) => (
             <div
               key={domain.id}
@@ -1204,14 +1200,12 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                 setActiveCardIndex(idx);
                 onSlideChange?.(idx + 3);
               }}
-              className={`group relative flex flex-col justify-between p-3.5 sm:p-4 xl:p-4.5 rounded-2xl border-2 ${domain.borderColor} ${domain.bgGradient} shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1.5 cursor-pointer overflow-hidden min-h-[320px] sm:min-h-[340px]`}
+              style={{ borderTopColor: domain.accentColor }}
+              className={`group relative flex flex-col justify-between p-3.5 sm:p-4 xl:p-4.5 rounded-2xl border border-t-[4px] ${domain.borderColor} ${domain.bgGradient} shadow-[0_8px_24px_rgba(15,23,42,0.05)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer overflow-hidden min-h-[310px] sm:min-h-[330px]`}
             >
               {/* Corner soft pastel wave gradient accent */}
               <div
-                className={`absolute bottom-0 right-0 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-gradient-to-tl ${domain.waveColor} blur-xl pointer-events-none`}
-              />
-              <div
-                className={`absolute bottom-0 right-0 w-20 h-12 bg-gradient-to-tl ${domain.waveColor} rounded-tl-3xl pointer-events-none opacity-80`}
+                className={`absolute bottom-0 right-0 w-24 h-24 rounded-full bg-gradient-to-tl ${domain.waveColor} blur-xl pointer-events-none`}
               />
 
               {/* Card Body - Balanced Vertical Rhythm */}
@@ -1219,10 +1213,10 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                 <div>
                   {/* Domain Pill Badge & Number */}
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className={`font-mono text-[8px] sm:text-[8.5px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full border ${domain.tagBg}`}>
+                    <span className={`font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider font-bold px-2.5 py-0.5 rounded-full border ${domain.tagBg}`}>
                       {domain.tag}
                     </span>
-                    <span className="font-mono text-[9px] text-slate-400 font-bold">
+                    <span className="font-mono text-[10px] text-slate-400 font-bold">
                       0{idx + 1}
                     </span>
                   </div>
@@ -1230,7 +1224,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   {/* Title & Vector Line-Art Icon Row */}
                   <div className="flex items-start justify-between gap-2 mb-1">
                     <div>
-                      <h3 className="font-serif text-[17px] sm:text-[18px] xl:text-[20px] font-bold text-[#0F172A] leading-tight tracking-tight group-hover:text-[#EA580C] transition-colors">
+                      <h3 className="font-serif text-[17px] sm:text-[18px] xl:text-[19.5px] font-bold text-[#0F172A] leading-tight tracking-tight group-hover:text-[#EA580C] transition-colors">
                         {domain.name}
                       </h3>
                       {/* Horizontal Colored Bar */}
@@ -1250,18 +1244,18 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   </p>
                 </div>
 
-                {/* What Students Do - 3 Practical Highlights */}
+                {/* What Students Do - 3 Practical Highlights with Solid Check Circles */}
                 <div className="pt-2 my-1 border-t border-slate-200/70 flex flex-col gap-1.5">
-                  <span className="font-mono text-[8px] sm:text-[8.5px] uppercase tracking-wider text-slate-400 font-bold block">
+                  <span className="font-mono text-[8.5px] uppercase tracking-wider text-slate-400 font-bold block">
                     What Students Do
                   </span>
                   {domain.items.map((item, itemIdx) => (
                     <div key={itemIdx} className="flex items-start gap-1.5 text-[10.5px] sm:text-[11px] text-slate-700 leading-tight">
                       <span
-                        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-2xs"
-                        style={{ backgroundColor: `${domain.accentColor}18`, color: domain.accentColor }}
+                        className="w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-white shadow-2xs"
+                        style={{ backgroundColor: domain.accentColor }}
                       >
-                        <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
                       <span className="font-sans font-medium line-clamp-2">{item}</span>
                     </div>
@@ -1273,7 +1267,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   {domain.metrics.map((m) => (
                     <span
                       key={m.value}
-                      className="font-mono text-[7px] sm:text-[7.5px] xl:text-[8px] px-1.5 py-0.5 rounded bg-white text-slate-600 font-semibold border border-slate-200/80 shadow-2xs"
+                      className="font-mono text-[7.5px] xl:text-[8px] px-1.5 py-0.5 rounded-md bg-white text-slate-600 font-semibold border border-slate-200/80 shadow-2xs"
                     >
                       {m.value}
                     </span>
@@ -1282,13 +1276,16 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
               </div>
 
               {/* Bottom Action Footer */}
-              <div className="relative z-10 pt-2 border-t border-slate-200/80 mt-2 sm:mt-2.5 flex items-center justify-between text-[11px] sm:text-[11.5px] font-mono font-medium">
-                <span className="text-[10px] text-slate-500 font-sans font-medium">
-                  Grade 3&ndash;12
+              <div className="relative z-10 pt-2 border-t border-slate-200/80 mt-2 sm:mt-2.5 flex items-center justify-between text-[11px] sm:text-[11.5px] font-sans font-semibold">
+                <span className="text-[10.5px] text-slate-500 font-medium">
+                  {domain.gradeLabel}
                 </span>
                 <span
-                  style={{ color: domain.accentColor }}
-                  className="font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                  style={{
+                    color: '#FFFFFF',
+                    backgroundColor: domain.accentColor,
+                  }}
+                  className="font-bold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full flex items-center gap-1 group-hover:translate-x-0.5 transition-transform shadow-2xs"
                 >
                   Explore →
                 </span>
@@ -1297,18 +1294,15 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
           ))}
         </div>
 
-        {/* Bottom Full-Width "Computational Foundation" Container (Exact Image 1) */}
-        <div className="w-full shrink-0 mt-2 sm:mt-2.5 relative z-10">
-          <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-4 sm:px-5 py-3 shadow-xs flex flex-col lg:flex-row items-center justify-between gap-3">
-            {/* Left: Math/Science Engineering Pedestal & Symbols */}
+        {/* Bottom Royal-Navy "Computational Foundation" Dock Card */}
+        <div className="w-full shrink-0 mt-1.5 sm:mt-2 relative z-10">
+          <div className="relative overflow-hidden rounded-2xl border border-sky-400/20 bg-gradient-to-r from-[#092554] via-[#0D3370] to-[#081F47] px-4 sm:px-5 py-3 shadow-[0_12px_30px_rgba(8,31,71,0.28)] flex flex-col lg:flex-row items-center justify-between gap-3">
+            {/* Left: Glowing Amber Math/Engineering Symbols & Title */}
             <div className="flex items-center gap-3 sm:gap-4 shrink-0 w-full lg:w-auto justify-between lg:justify-start">
-              <div className="flex items-center gap-2.5 text-[#EA580C] shrink-0">
-                {/* 1. Sigma Symbol Σ */}
+              <div className="flex items-center gap-2.5 text-[#FBBF24] shrink-0">
                 <span className="font-serif text-2xl sm:text-[26px] font-bold leading-none select-none">
                   Σ
                 </span>
-
-                {/* 2. Protractor SVG */}
                 <svg
                   viewBox="0 0 28 20"
                   fill="none"
@@ -1325,8 +1319,6 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   <line x1="8" y1="8" x2="9.5" y2="9.5" />
                   <line x1="20" y1="8" x2="18.5" y2="9.5" />
                 </svg>
-
-                {/* 3. Drafting Compass SVG */}
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -1336,7 +1328,7 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                   strokeLinejoin="round"
                   className="w-5 h-5 sm:w-6 sm:h-6"
                 >
-                  <circle cx="12" cy="4" r="2" fill="currentColor" fillOpacity="0.2" />
+                  <circle cx="12" cy="4" r="2" fill="currentColor" fillOpacity="0.25" />
                   <line x1="12" y1="2" x2="12" y2="4" />
                   <line x1="11" y1="6" x2="4" y2="22" />
                   <line x1="13" y1="6" x2="20" y2="22" />
@@ -1345,39 +1337,38 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                 </svg>
               </div>
 
-              <div className="hidden sm:block w-px h-8 bg-slate-200 shrink-0" />
+              <div className="hidden sm:block w-px h-8 bg-white/15 shrink-0" />
 
-              {/* Title & Core Description */}
               <div className="text-left flex-1 min-w-0">
-                <h4 className="font-serif text-sm sm:text-base font-bold text-[#0F172A] tracking-tight leading-tight">
+                <h4 className="font-serif text-sm sm:text-base font-bold text-white tracking-tight leading-tight">
                   Computational Foundation
                 </h4>
-                <p className="font-sans text-[10.5px] sm:text-[11.5px] text-[#475569] leading-tight truncate sm:whitespace-normal">
+                <p className="font-sans text-[10.5px] sm:text-[11.5px] text-slate-200 leading-tight truncate sm:whitespace-normal">
                   Logic, measurement, geometry, data reasoning, algorithms, and problem-solving that support all four.
                 </p>
               </div>
             </div>
 
-            {/* Right: 5 Interactive Badges */}
+            {/* Right: 5 Crisp Pill Badges */}
             <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1.5 sm:gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] text-[10.5px] font-mono font-bold shadow-2xs">
-                <Puzzle className="w-3 h-3 text-[#0284C7]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-sky-300/30 bg-sky-400/15 text-sky-200 text-[10.5px] font-mono font-bold">
+                <Puzzle className="w-3 h-3 text-sky-300" />
                 <span>Logic</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-orange-200 bg-orange-50 text-[#EA580C] text-[10.5px] font-mono font-bold shadow-2xs">
-                <Ruler className="w-3 h-3 text-[#EA580C]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-orange-300/30 bg-orange-400/15 text-orange-200 text-[10.5px] font-mono font-bold">
+                <Ruler className="w-3 h-3 text-orange-300" />
                 <span>Measurement</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-purple-200 bg-purple-50 text-[#9333EA] text-[10.5px] font-mono font-bold shadow-2xs">
-                <Triangle className="w-3 h-3 text-[#9333EA]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-purple-300/30 bg-purple-400/15 text-purple-200 text-[10.5px] font-mono font-bold">
+                <Triangle className="w-3 h-3 text-purple-300" />
                 <span>Geometry</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-cyan-200 bg-cyan-50 text-[#0891B2] text-[10.5px] font-mono font-bold shadow-2xs">
-                <BarChart2 className="w-3 h-3 text-[#0891B2]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-cyan-300/30 bg-cyan-400/15 text-cyan-200 text-[10.5px] font-mono font-bold">
+                <BarChart2 className="w-3 h-3 text-cyan-300" />
                 <span>Data Reasoning</span>
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-[#16A34A] text-[10.5px] font-mono font-bold shadow-2xs">
-                <Code2 className="w-3 h-3 text-[#16A34A]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-300/30 bg-emerald-400/15 text-emerald-200 text-[10.5px] font-mono font-bold">
+                <Code2 className="w-3 h-3 text-emerald-300" />
                 <span>Algorithms</span>
               </div>
             </div>
@@ -1421,6 +1412,9 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                         <span className={`font-mono text-[8px] sm:text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full border ${activeCard.tagBg}`}>
                           Domain 0{activeCardIndex + 1}
                         </span>
+                        <span className="font-mono text-[8px] sm:text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200/80">
+                          {activeCard.gradeLabel}
+                        </span>
                       </div>
                       {activeCard.tagline && (
                         <p className="font-serif italic text-xs sm:text-[13px] text-slate-500 font-light mt-0.5">
@@ -1450,9 +1444,8 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                               setActiveCardIndex(dIdx);
                               onSlideChange?.(dIdx + 3);
                             }}
-                            className={`h-2 rounded-full transition-all duration-400 cursor-pointer ${
-                              isCurrent ? 'w-6' : 'w-2 bg-slate-200 hover:bg-slate-300'
-                            }`}
+                            className={`h-2 rounded-full transition-all duration-400 cursor-pointer ${isCurrent ? 'w-6' : 'w-2 bg-slate-200 hover:bg-slate-300'
+                              }`}
                             style={{
                               backgroundColor: isCurrent ? activeCard.accentColor : undefined,
                             }}
@@ -1598,10 +1591,10 @@ export const DomainsSection: React.FC<DomainsSectionProps> = ({ onSlideChange })
                               activeCard.id === 'robotics'
                                 ? '#38BDF8'
                                 : activeCard.id === 'ai-ml'
-                                ? '#C084FC'
-                                : activeCard.id === 'data-analytics'
-                                ? '#FB923C'
-                                : '#4ADE80',
+                                  ? '#C084FC'
+                                  : activeCard.id === 'data-analytics'
+                                    ? '#FB923C'
+                                    : '#4ADE80',
                           }}
                         >
                           {activeCard.imageCaption || activeCard.name}

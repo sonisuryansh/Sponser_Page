@@ -245,18 +245,18 @@ export const ResourcesSection: React.FC = () => {
       chapterNumber="10"
       theme="light"
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden select-none bg-[#FAF6EE]"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible select-none bg-[#FAF6EE]"
     >
-      {/* Main Viewport Container (Centered in 100svh window, matching Section 11 exactly) */}
+      {/* Main Viewport Container */}
       <div
         ref={containerRef}
-        className="relative w-full h-full min-h-full flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+6px)] pb-3 sm:pb-4 px-4 sm:px-6 lg:px-8 xl:px-10 box-border select-none z-10 max-w-[1440px] mx-auto overflow-hidden"
+        className="relative w-full h-auto min-h-[calc(100svh-var(--header-h,64px))] flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+4px)] pb-5 sm:pb-6 lg:pb-3 px-4 sm:px-6 lg:px-8 lg:pr-16 xl:px-10 xl:pr-16 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible"
       >
-        {/* Top Header: Eyebrow with gold accent lines, Serif Title, Subtitle & Status Notice */}
-        <div className="flex-none max-w-4xl mx-auto text-center flex flex-col items-center mb-1.5 sm:mb-2">
-          <div className="editorial-reveal flex items-center justify-center gap-2.5 mb-1">
+        {/* Top Header */}
+        <div className="flex-none max-w-4xl mx-auto text-center flex flex-col items-center mb-1">
+          <div className="editorial-reveal flex items-center justify-center gap-2.5 mb-0.5">
             <span className="h-[1px] w-8 sm:w-12 bg-gradient-to-r from-transparent to-[#b45309]" />
-            <span className="font-mono text-[10.5px] sm:text-[11.5px] uppercase tracking-[0.24em] text-[#b45309] font-bold">
+            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#b45309] font-bold">
               {siteConfig.resources.eyebrow}
             </span>
             <span className="h-[1px] w-8 sm:w-12 bg-gradient-to-l from-transparent to-[#b45309]" />
@@ -264,18 +264,18 @@ export const ResourcesSection: React.FC = () => {
 
           <h2
             ref={headlineRef}
-            className="editorial-reveal font-serif text-xl sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold leading-tight tracking-tight text-[#0F172A] mb-1 text-center"
+            className="editorial-reveal font-serif text-xl sm:text-2xl lg:text-[26px] xl:text-[30px] font-bold leading-tight tracking-tight text-[#0F172A] mb-0.5 text-center"
           >
             {siteConfig.resources.headline}
           </h2>
 
-          <p className="editorial-reveal font-sans text-[12.5px] sm:text-[13.5px] text-[#475569] leading-relaxed max-w-3xl text-center font-normal mb-1.5">
+          <p className="editorial-reveal font-sans text-[12px] sm:text-[13px] text-[#475569] leading-snug max-w-3xl text-center font-normal mb-1">
             {siteConfig.resources.paragraph}
           </p>
 
           {!siteConfig.confirm.lmsReady && (
-            <div className="editorial-reveal inline-flex items-center gap-1.5 px-3 py-0.5 bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] text-[10px] sm:text-[10.5px] font-mono uppercase tracking-wider rounded-full font-bold shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] animate-pulse" />
+            <div className="editorial-reveal inline-flex items-center gap-1.5 px-3.5 py-0.5 bg-gradient-to-r from-[#FFF3DF] to-[#FFE7C7] border border-[#FDBA74]/50 text-[#C2410C] text-[9.5px] sm:text-[10px] font-mono uppercase tracking-wider rounded-full font-bold shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] animate-pulse" />
               <span>{siteConfig.resources.statusNotice}</span>
             </div>
           )}
@@ -428,20 +428,20 @@ export const ResourcesSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Highlight Banner (Matching Section 11 Exact Architecture) */}
-        <div className="editorial-reveal w-full self-stretch flex-none bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl px-5 py-2.5 sm:px-6 sm:py-3 shadow-xs mt-1.5 sm:mt-2">
-          <div className="flex items-center gap-4 sm:gap-6">
-            <div className="shrink-0 flex items-center justify-center">
-              <BookOpen className="w-8 h-8 sm:w-10 sm:h-10 text-[#D97706]" />
+        {/* Royal-Navy Highlight Banner */}
+        <div className="editorial-reveal w-full self-stretch flex-none rounded-2xl border border-sky-400/20 bg-gradient-to-r from-[#092554] via-[#0D3370] to-[#081F47] px-5 py-2.5 sm:px-6 sm:py-3 shadow-[0_12px_28px_rgba(8,31,71,0.22)] mt-1.5 sm:mt-2">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div className="shrink-0 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#0B2D66] border border-amber-400/35 text-[#FBBF24]">
+              <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div className="w-[1.5px] h-8 sm:h-10 bg-[#FDE68A] shrink-0" />
-            <h3 className="font-serif text-base sm:text-lg lg:text-[20px] font-bold text-[#0F172A] leading-snug">
-              Structured digital assets ensuring zero learning loss between weekly school lab sessions.
+            <div className="w-px h-7 bg-white/15 shrink-0" />
+            <h3 className="font-serif text-sm sm:text-base lg:text-[17px] font-bold text-white leading-snug">
+              Structured digital assets ensuring <span className="text-[#FFCA64]">zero learning loss</span> between weekly school lab sessions.
             </h3>
           </div>
         </div>
 
-        {/* Digital Ecosystem Bottom Strip (Matching Section 11 Exact Architecture) */}
+        {/* Digital Ecosystem Bottom Strip */}
         <div className="editorial-reveal w-full self-stretch flex-none mt-1.5 sm:mt-2 pt-2 border-t border-slate-200/80">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-3.5 shrink-0">
@@ -452,24 +452,24 @@ export const ResourcesSection: React.FC = () => {
               <div className="hidden sm:block w-[1.5px] h-6 bg-slate-300" />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 sm:gap-7 lg:gap-9 font-sans text-xs sm:text-[12.5px] text-[#1E293B] font-semibold">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-5 lg:gap-7 font-sans text-xs sm:text-[12.5px] text-[#1E293B] font-semibold">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#D97706]" />
+                <div className="w-6 h-6 rounded-lg bg-[#EFF6FF] border border-sky-200 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
                 </div>
                 <span>100% Offline Cached on Lab Workstations</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <Layers className="w-3.5 h-3.5 text-[#D97706]" />
+                <div className="w-6 h-6 rounded-lg bg-[#FFF7ED] border border-orange-200 flex items-center justify-center shrink-0">
+                  <Layers className="w-3.5 h-3.5 text-[#F97316]" />
                 </div>
                 <span>Grade-wise NEP 2020 Aligned Courseware</span>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <Users className="w-3.5 h-3.5 text-[#D97706]" />
+                <div className="w-6 h-6 rounded-lg bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center shrink-0">
+                  <Users className="w-3.5 h-3.5 text-[#10B981]" />
                 </div>
                 <span>Real-Time Teacher Progress Heatmaps</span>
               </div>

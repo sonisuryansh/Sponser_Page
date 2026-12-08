@@ -1,8 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Observer } from 'gsap/Observer';
-
-gsap.registerPlugin(Observer);
 
 export interface SlideItem {
   id: string;
@@ -48,7 +45,8 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
   const activeIndexRef = useRef(currentIndex);
   const transitioningRef = useRef(false);
   const lastGestureTimeRef = useRef(0);
-  const scrollableWheelRef = useRef(false);
+  const lastTransitionFinishTimeRef = useRef(0);
+  const lastPaneScrollTimeRef = useRef(0);
   const wrappersRef = useRef<(HTMLDivElement | null)[]>([]);
   const backdropRef = useRef<HTMLDivElement>(null);
   const shuttersRef = useRef<HTMLDivElement>(null);
@@ -136,7 +134,8 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         onSlideChange(targetIndex);
         transitioningRef.current = false;
         setIsTransitioning(false);
-        lastGestureTimeRef.current = Date.now();
+        const now = Date.now();
+        lastTransitionFinishTimeRef.current = now;
       };
 
       // Failsafe watchdog timer (1100ms) to ensure transition state never deadlocks
@@ -336,13 +335,22 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
       const now = Date.now();
       if (
         transitioningRef.current ||
-        now - lastGestureTimeRef.current < 450 ||
+        now - lastGestureTimeRef.current < 420 ||
         isModalOpen()
       ) {
         return;
       }
 
-      // Check if current active slide handles internal multi-step animations (e.g. Domains, Curriculum, Lab zones)
+      const pane = wrappersRef.current[activeIndexRef.current]?.querySelector<HTMLElement>(
+        '.slide-scroll-pane'
+      );
+      if (pane && pane.scrollHeight > pane.clientHeight + 8) {
+        const atTop = pane.scrollTop <= 6;
+        const atBottom = Math.ceil(pane.scrollTop + pane.clientHeight) >= pane.scrollHeight - 8;
+        if ((direction > 0 && !atBottom) || (direction < 0 && !atTop)) return;
+      }
+
+      // Check internal multi-step handlers (Domains modals, Curriculum grades, Lab zones) after edge scroll
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
       const activeWrapper = wrappersRef.current[activeIndexRef.current];
       const customSteppable = !isMobile ? activeWrapper?.querySelector<HTMLElement>('[data-steppable="true"]') : null;
@@ -354,19 +362,9 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
         });
         const notPrevented = customSteppable.dispatchEvent(stepEvent);
         if (!notPrevented) {
-          // Slide handled the step internally! Don't transition slides.
           lastGestureTimeRef.current = now;
           return;
         }
-      }
-
-      const pane = wrappersRef.current[activeIndexRef.current]?.querySelector<HTMLElement>(
-        '.slide-scroll-pane'
-      );
-      if (pane && pane.scrollHeight > pane.clientHeight + 8) {
-        const atTop = pane.scrollTop <= 6;
-        const atBottom = Math.ceil(pane.scrollTop + pane.clientHeight) >= pane.scrollHeight - 8;
-        if ((direction > 0 && !atBottom) || (direction < 0 && !atTop)) return;
       }
 
       lastGestureTimeRef.current = now;
@@ -384,6 +382,9 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
     let touchStartedAtTop = false;
     let touchStartedAtBottom = false;
     let touchStartedInsideZone = false;
+    let wheelDeltaAcc = 0;
+    let lastWheelDir = 0;
+    let lastWheelTime = 0;
 
     const getPaneEdgeState = () => {
       const pane = wrappersRef.current[activeIndexRef.current]?.querySelector<HTMLElement>(
@@ -397,46 +398,92 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
       return { isScrollable: true, atTop, atBottom };
     };
 
-    const shouldCaptureGesture = (direction: number, isTouch = false) => {
+    const shouldCaptureTouch = (direction: number) => {
       if (transitioningRef.current) return true;
       if (isModalOpen()) return false;
-      if (isTouch && touchStartedInsideZone) return false;
-
-      const isMobile = window.innerWidth < 1024;
-      const activeWrapper = wrappersRef.current[activeIndexRef.current];
-      const customSteppable = !isMobile ? activeWrapper?.querySelector<HTMLElement>('[data-steppable="true"]') : null;
-      if (customSteppable) return true;
+      if (touchStartedInsideZone) return false;
 
       const { isScrollable, atTop, atBottom } = getPaneEdgeState();
       if (!isScrollable) return true;
 
-      if (isTouch) {
-        // Require the touch gesture to have started at the boundary so scrolling to bottom/top never skips slides
-        return direction > 0 ? atBottom && touchStartedAtBottom : atTop && touchStartedAtTop;
-      }
-
-      return direction > 0 ? atBottom : atTop;
+      // Require touch gesture to start at boundary so scrolling never skips slides
+      return direction > 0 ? atBottom && touchStartedAtBottom : atTop && touchStartedAtTop;
     };
 
     const handleWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || !event.cancelable) return;
+      if (event.ctrlKey || isModalOpen()) return;
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) && Math.abs(event.deltaX) > 2) {
+        return; // Allow horizontal scrolling inside tab lists/strips
+      }
+
       const direction = Math.sign(event.deltaY);
+      if (!direction) return;
+
+      const now = Date.now();
       const target = event.target;
       const scrollArea = target instanceof HTMLElement
         ? target.closest<HTMLElement>('[data-zone-scroll="true"]')
         : null;
       if (scrollArea) {
         const canScroll = direction > 0
-          ? scrollArea.scrollTop + scrollArea.clientHeight < scrollArea.scrollHeight - 1
-          : scrollArea.scrollTop > 0;
+          ? scrollArea.scrollTop + scrollArea.clientHeight < scrollArea.scrollHeight - 2
+          : scrollArea.scrollTop > 1;
         if (canScroll) {
-          scrollableWheelRef.current = true;
+          lastPaneScrollTimeRef.current = now;
+          wheelDeltaAcc = 0;
           return;
         }
       }
-      scrollableWheelRef.current = false;
-      if (direction && shouldCaptureGesture(direction, false)) event.preventDefault();
+
+      if (transitioningRef.current) {
+        if (event.cancelable) event.preventDefault();
+        lastWheelTime = now;
+        wheelDeltaAcc = 0;
+        return;
+      }
+
+      const { isScrollable, atTop, atBottom } = getPaneEdgeState();
+      const canScrollPane = isScrollable && ((direction > 0 && !atBottom) || (direction < 0 && !atTop));
+      if (canScrollPane) {
+        // Let native smooth scroll run inside .slide-scroll-pane and record active pane scroll
+        lastPaneScrollTimeRef.current = now;
+        lastWheelTime = now;
+        wheelDeltaAcc = 0;
+        return;
+      }
+
+      // Slide is either unscrollable or resting at top/bottom boundary
+      if (event.cancelable) event.preventDefault();
+
+      // Guard against inertial trackpad overscroll right after hitting scroll boundary
+      if (isScrollable && now - lastPaneScrollTimeRef.current < 320 && now - lastWheelTime < 140) {
+        lastWheelTime = now;
+        return;
+      }
+
+      // Guard against residual touchpad inertia right after finishing a slide transition
+      const timeSinceFinish = now - lastTransitionFinishTimeRef.current;
+      const timeSinceLastTick = now - lastWheelTime;
+      if (timeSinceFinish < 520 && timeSinceLastTick < 130) {
+        lastWheelTime = now;
+        return;
+      }
+
+      if (direction !== lastWheelDir || timeSinceLastTick > 160) {
+        wheelDeltaAcc = 0;
+      }
+      lastWheelDir = direction;
+      lastWheelTime = now;
+
+      const normalizedDelta = event.deltaMode === 1 ? event.deltaY * 28 : event.deltaY;
+      wheelDeltaAcc += normalizedDelta;
+
+      if (Math.abs(wheelDeltaAcc) >= 32) {
+        wheelDeltaAcc = 0;
+        handleGesture(direction);
+      }
     };
+
     const handleTouchStart = (event: TouchEvent) => {
       touchStartY = event.touches[0]?.clientY ?? null;
       const target = event.target;
@@ -453,14 +500,14 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
       if (currentY === undefined) return;
       const deltaY = currentY - touchStartY;
       const direction = deltaY < 0 ? 1 : -1;
-      if (deltaY !== 0 && shouldCaptureGesture(direction, true)) event.preventDefault();
+      if (deltaY !== 0 && shouldCaptureTouch(direction)) event.preventDefault();
     };
     const handleTouchEnd = (event: TouchEvent) => {
       const endY = event.changedTouches[0]?.clientY;
       if (touchStartY !== null && endY !== undefined) {
         const deltaY = endY - touchStartY;
         const direction = deltaY < 0 ? 1 : -1;
-        if (Math.abs(deltaY) >= 45 && shouldCaptureGesture(direction, true)) {
+        if (Math.abs(deltaY) >= 45 && shouldCaptureTouch(direction)) {
           handleGesture(direction);
         }
       }
@@ -503,32 +550,6 @@ export const SlideTransitions: React.FC<SlideTransitionsProps> = ({
     window.addEventListener('go-to-slide', handleGoTo);
     return () => window.removeEventListener('go-to-slide', handleGoTo);
   }, [goToSlide]);
-
-  useEffect(() => {
-    const wheelObserver = Observer.create({
-      target: window,
-      type: 'wheel',
-      tolerance: 30,
-      preventDefault: false,
-      onDown: () => {
-        if (scrollableWheelRef.current) {
-          scrollableWheelRef.current = false;
-          return;
-        }
-        handleGesture(1);
-      },
-      onUp: () => {
-        if (scrollableWheelRef.current) {
-          scrollableWheelRef.current = false;
-          return;
-        }
-        handleGesture(-1);
-      },
-    });
-    return () => {
-      wheelObserver.kill();
-    };
-  }, [handleGesture]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

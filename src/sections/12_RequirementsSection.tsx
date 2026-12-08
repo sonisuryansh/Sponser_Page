@@ -134,15 +134,15 @@ export const RequirementsSection: React.FC = () => {
       chapterNumber="13"
       theme="light"
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden select-none bg-[#FAF8F5]"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible select-none bg-[#FAF8F5]"
     >
       {/* Centered Main Viewport Container */}
       <div
         ref={containerRef}
-        className="relative w-full h-full min-h-full flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+4px)] pb-2 px-3 sm:px-6 lg:px-8 xl:px-10 box-border select-none z-10 max-w-[1380px] mx-auto overflow-hidden"
+        className="relative w-full h-auto min-h-[calc(100svh-var(--header-h,64px))] flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+4px)] pb-5 lg:pb-3.5 px-3 sm:px-6 lg:px-8 lg:pr-16 xl:px-10 xl:pr-16 box-border select-none z-10 max-w-[1380px] mx-auto overflow-visible"
       >
         {/* Eyebrow & Grand Headline */}
-        <div className="flex-none max-w-4xl mx-auto text-center flex flex-col items-center mb-1 sm:mb-1.5">
+        <div className="flex-none max-w-4xl mx-auto text-center flex flex-col items-center mb-1">
           <div className="editorial-reveal flex items-center justify-center gap-2 mb-0.5">
             <span className="h-[1.5px] w-6 sm:w-10 bg-gradient-to-r from-transparent to-[#b45309]" />
             <span className="font-mono text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.24em] text-[#b45309] font-bold">
@@ -161,20 +161,20 @@ export const RequirementsSection: React.FC = () => {
         </div>
 
         {/* Two Balanced Architectural Cards: School Provides vs MedhaArc Labs Delivers */}
-        <div className="editorial-reveal grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:gap-5 items-stretch w-full max-w-[1360px] mx-auto flex-1 min-h-0 my-1 lg:my-1.5">
+        <div className="editorial-reveal grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:gap-5 items-stretch w-full max-w-[1360px] mx-auto flex-1 min-h-0 my-1">
           {/* Card 1: School provides */}
           <div
             ref={leftColRef}
-            className="bg-white rounded-2xl shadow-[0_10px_30px_rgba(2,132,199,0.07)] border-2 border-[#BAE6FD] border-b-[4px] border-b-[#0284C7] overflow-hidden flex flex-col justify-between transition-all hover:shadow-[0_16px_36px_rgba(2,132,199,0.12)]"
+            className="bg-gradient-to-b from-[#EFF6FF]/65 via-white to-white rounded-2xl shadow-[0_10px_30px_rgba(2,132,199,0.08)] border border-sky-200/90 border-l-[5px] border-l-[#0284C7] overflow-hidden flex flex-col justify-between transition-all hover:shadow-[0_16px_36px_rgba(2,132,199,0.12)]"
           >
-            {/* Top Header Bar with Soft Blue Gradient */}
-            <div className="relative bg-gradient-to-r from-[#E0F2FE] via-[#F0F9FF] to-[#E0F2FE]/60 px-4 py-2 sm:px-4.5 sm:py-2.5 flex items-center justify-between border-b border-[#BAE6FD]/80 flex-none">
+            {/* Top Header Bar */}
+            <div className="relative bg-gradient-to-r from-[#E0F2FE] via-[#F0F9FF] to-white px-4 py-2 sm:px-4.5 flex items-center justify-between border-b border-sky-200/70 flex-none">
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white border border-[#BAE6FD] shadow-xs flex items-center justify-center shrink-0">
-                  <School className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#0284C7]" />
+                <div className="w-8 h-8 rounded-xl bg-[#0284C7] text-white shadow-xs flex items-center justify-center shrink-0">
+                  <School className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#0284C7] font-bold block leading-none mb-0.5">
+                  <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#0284C7] font-extrabold block leading-none mb-0.5">
                     FACILITY &amp; ACCESS
                   </span>
                   <h3 className="font-serif text-sm sm:text-base lg:text-[17px] font-bold text-[#0F172A] tracking-tight leading-tight">
@@ -182,27 +182,27 @@ export const RequirementsSection: React.FC = () => {
                   </h3>
                 </div>
               </div>
-              <span className="inline-flex px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0369A1] font-mono text-[9px] sm:text-[9.5px] font-bold border border-sky-200 shadow-2xs">
+              <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#0284C7] text-white font-sans text-[9px] font-bold uppercase tracking-wider shadow-2xs">
                 School Space
               </span>
             </div>
 
             {/* List Items - Evenly Distributed to Fill Card Height */}
-            <div className="p-3 sm:p-3.5 lg:p-4 flex-1 flex flex-col justify-evenly min-h-0">
-              <ul className="flex-1 flex flex-col justify-evenly gap-2 sm:gap-2.5">
+            <div className="p-2.5 sm:p-3 lg:p-3.5 flex-1 flex flex-col justify-evenly min-h-0">
+              <ul className="flex-1 flex flex-col justify-evenly gap-1.5 sm:gap-2">
                 {schoolRequirements.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 sm:gap-3 pb-1.5 border-b border-slate-100 last:border-b-0 last:pb-0"
+                    className="flex items-start gap-2.5 pb-1 border-b border-slate-100 last:border-b-0 last:pb-0"
                   >
-                    <span className="w-5 h-5 rounded-full bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <span className="w-5 h-5 rounded-full bg-[#0284C7] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-sans text-[12px] sm:text-[12.5px] lg:text-[13px] font-bold text-[#0F172A] leading-tight">
+                      <h4 className="font-sans text-[12px] sm:text-[12.5px] font-bold text-[#0F172A] leading-tight">
                         {item.title}
                       </h4>
-                      <p className="font-sans text-[11px] sm:text-[11.5px] lg:text-[12px] text-[#475569] leading-snug mt-0.5 font-normal">
+                      <p className="font-sans text-[11px] sm:text-[11.5px] text-slate-600 leading-snug mt-0.5 font-normal">
                         {item.detail}
                       </p>
                     </div>
@@ -212,8 +212,8 @@ export const RequirementsSection: React.FC = () => {
             </div>
 
             {/* School Commitment Footer */}
-            <div className="bg-sky-50/80 border-t border-[#BAE6FD]/80 px-4 py-1.5 sm:px-4.5 sm:py-2 flex items-center justify-between text-[9px] sm:text-[9.5px] font-mono text-[#0369A1] flex-none">
-              <span className="font-bold uppercase tracking-wider">School Responsibility</span>
+            <div className="bg-[#EFF6FF]/90 border-t border-sky-200/70 px-4 py-1.5 flex items-center justify-between text-[9px] sm:text-[9.5px] font-sans text-[#0369A1] flex-none">
+              <span className="font-extrabold uppercase tracking-wider">School Responsibility</span>
               <span className="font-semibold text-slate-600">Space Ready by Term Start</span>
             </div>
           </div>
@@ -221,45 +221,45 @@ export const RequirementsSection: React.FC = () => {
           {/* Card 2: MedhaArc Labs delivers */}
           <div
             ref={rightColRef}
-            className="bg-white rounded-2xl shadow-[0_10px_30px_rgba(217,119,6,0.07)] border-2 border-[#FDE68A] border-b-[4px] border-b-[#D97706] overflow-hidden flex flex-col justify-between transition-all hover:shadow-[0_16px_36px_rgba(217,119,6,0.12)]"
+            className="bg-gradient-to-b from-[#FFF7ED]/70 via-white to-white rounded-2xl shadow-[0_10px_30px_rgba(249,115,22,0.08)] border border-orange-200/90 border-l-[5px] border-l-[#F97316] overflow-hidden flex flex-col justify-between transition-all hover:shadow-[0_16px_36px_rgba(249,115,22,0.12)]"
           >
-            {/* Top Header Bar with Soft Amber Gradient */}
-            <div className="relative bg-gradient-to-r from-[#FEF3C7] via-[#FFFBEB] to-[#FEF3C7]/60 px-4 py-2 sm:px-4.5 sm:py-2.5 flex items-center justify-between border-b border-[#FDE68A]/80 flex-none">
+            {/* Top Header Bar */}
+            <div className="relative bg-gradient-to-r from-[#FFEDD5] via-[#FFF7ED] to-white px-4 py-2 sm:px-4.5 flex items-center justify-between border-b border-orange-200/70 flex-none">
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white border border-[#FDE68A] shadow-xs flex items-center justify-center shrink-0">
-                  <Settings className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#B45309]" />
+                <div className="w-8 h-8 rounded-xl bg-[#F97316] text-white shadow-xs flex items-center justify-center shrink-0">
+                  <Settings className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#B45309] font-bold block leading-none mb-0.5">
+                  <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#EA580C] font-extrabold block leading-none mb-0.5">
                     FULL TURNKEY EXECUTION
                   </span>
                   <h3 className="font-serif text-sm sm:text-base lg:text-[17px] text-[#0F172A] tracking-tight leading-tight">
                     <span className="font-normal">MedhaArc Labs </span>
-                    <span className="font-bold">delivers</span>
+                    <span className="font-bold text-[#EA580C]">delivers</span>
                   </h3>
                 </div>
               </div>
-              <span className="inline-flex px-2.5 py-0.5 rounded-full bg-amber-100 text-[#92400E] font-mono text-[9px] sm:text-[9.5px] font-bold border border-amber-200 shadow-2xs">
+              <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#F97316] text-white font-sans text-[9px] font-bold uppercase tracking-wider shadow-2xs">
                 100% Turnkey
               </span>
             </div>
 
             {/* List Items - Evenly Distributed to Fill Card Height */}
-            <div className="p-3 sm:p-3.5 lg:p-4 flex-1 flex flex-col justify-evenly min-h-0">
-              <ul className="flex-1 flex flex-col justify-evenly gap-2 sm:gap-2.5">
+            <div className="p-2.5 sm:p-3 lg:p-3.5 flex-1 flex flex-col justify-evenly min-h-0">
+              <ul className="flex-1 flex flex-col justify-evenly gap-1.5 sm:gap-2">
                 {medhaarcDeliverables.map((item, idx) => (
                   <li
                     key={idx}
-                    className="flex items-start gap-2.5 sm:gap-3 pb-1.5 border-b border-slate-100 last:border-b-0 last:pb-0"
+                    className="flex items-start gap-2.5 pb-1 border-b border-slate-100 last:border-b-0 last:pb-0"
                   >
-                    <span className="w-5 h-5 rounded-full bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
+                    <span className="w-5 h-5 rounded-full bg-[#F97316] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </span>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-sans text-[12px] sm:text-[12.5px] lg:text-[13px] font-bold text-[#0F172A] leading-tight">
+                      <h4 className="font-sans text-[12px] sm:text-[12.5px] font-bold text-[#0F172A] leading-tight">
                         {item.title}
                       </h4>
-                      <p className="font-sans text-[11px] sm:text-[11.5px] lg:text-[12px] text-[#475569] leading-snug mt-0.5 font-normal">
+                      <p className="font-sans text-[11px] sm:text-[11.5px] text-slate-600 leading-snug mt-0.5 font-normal">
                         {item.detail}
                       </p>
                     </div>
@@ -269,22 +269,22 @@ export const RequirementsSection: React.FC = () => {
             </div>
 
             {/* MedhaArc Guarantee Footer */}
-            <div className="bg-amber-50/80 border-t border-[#FDE68A]/80 px-4 py-1.5 sm:px-4.5 sm:py-2 flex items-center justify-between text-[9px] sm:text-[9.5px] font-mono text-[#B45309] flex-none">
-              <span className="font-bold uppercase tracking-wider">MedhaArc Commitment</span>
+            <div className="bg-[#FFF7ED]/90 border-t border-orange-200/70 px-4 py-1.5 flex items-center justify-between text-[9px] sm:text-[9.5px] font-sans text-[#C2410C] flex-none">
+              <span className="font-extrabold uppercase tracking-wider">MedhaArc Commitment</span>
               <span className="font-semibold text-slate-600">Hardware, Mentors &amp; Syllabus 100% Managed</span>
             </div>
           </div>
         </div>
 
-        {/* Highlight Boundary & SLA Banner */}
-        <div className="editorial-reveal w-full max-w-[1360px] mx-auto self-stretch flex-none bg-[#FFFBEB] border border-[#FDE68A] rounded-xl px-4 py-2 sm:px-5 sm:py-2.5 shadow-xs my-1 sm:my-1.5">
+        {/* Royal-Navy Highlight Boundary & SLA Banner */}
+        <div className="editorial-reveal w-full max-w-[1360px] mx-auto self-stretch flex-none rounded-2xl border border-sky-400/20 bg-gradient-to-r from-[#092554] via-[#0D3370] to-[#081F47] px-4 py-2 sm:px-5 shadow-[0_12px_28px_rgba(8,31,71,0.22)] my-1">
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="shrink-0 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#D97706]" />
+            <div className="shrink-0 flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B2D66] border border-amber-400/35 text-[#FBBF24]">
+              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="w-[1.5px] h-5 sm:h-6 bg-[#FDE68A] shrink-0" />
-            <h3 className="font-serif text-xs sm:text-[13.5px] lg:text-[14.5px] font-bold text-[#0F172A] leading-snug">
-              Zero Teacher Burden: MedhaArc mentors run 100% of the practical curriculum inside your school.
+            <div className="w-px h-6 bg-white/15 shrink-0" />
+            <h3 className="font-serif text-xs sm:text-[13.5px] lg:text-[14.5px] font-bold text-white leading-snug">
+              <span className="text-[#FFCA64]">Zero Teacher Burden:</span> MedhaArc mentors run 100% of the practical curriculum inside your school.
             </h3>
           </div>
         </div>
@@ -302,22 +302,22 @@ export const RequirementsSection: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-5 lg:gap-7 font-sans text-[10.5px] sm:text-[11px] text-[#1E293B] font-semibold">
               <div className="flex items-center gap-1.5">
-                <div className="w-5 h-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-3 h-3 text-[#D97706]" />
+                <div className="w-5 h-5 rounded-md bg-[#EFF6FF] border border-sky-200 flex items-center justify-center shrink-0">
+                  <CheckCircle2 className="w-3 h-3 text-[#0284C7]" />
                 </div>
                 <span>Zero Preparation Required for School Faculty</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="w-5 h-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <RefreshCw className="w-3 h-3 text-[#D97706]" />
+                <div className="w-5 h-5 rounded-md bg-[#FFF7ED] border border-orange-200 flex items-center justify-center shrink-0">
+                  <RefreshCw className="w-3 h-3 text-[#F97316]" />
                 </div>
                 <span>Continuous Component Servicing &amp; Replenishment</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="w-5 h-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <Sparkles className="w-3 h-3 text-[#D97706]" />
+                <div className="w-5 h-5 rounded-md bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-3 h-3 text-[#10B981]" />
                 </div>
                 <span>Turnkey Lab Operations with Verified Protocols</span>
               </div>
@@ -326,7 +326,7 @@ export const RequirementsSection: React.FC = () => {
         </div>
 
         {/* Bottom Trailing Navigation CTA */}
-        <div className="editorial-reveal flex-none pt-0.5 pb-0.5 flex items-center justify-center">
+        <div className="editorial-reveal flex-none pt-1 pb-1 flex items-center justify-center">
           <button
             type="button"
             onClick={handleScrollToNext}

@@ -130,15 +130,15 @@ export const ProjectShowcaseSection: React.FC = () => {
       chapterNumber="08"
       theme="light"
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden bg-[#FAF6EE] flex flex-col lg:items-center lg:justify-center select-none"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible bg-[#FAF6EE] flex flex-col lg:items-center lg:justify-center select-none"
     >
-      {/* Viewport Container - Exact same outer dimensions as Section 02 */}
+      {/* Viewport Container */}
       <div
         ref={containerRef}
-        className="relative w-full h-auto lg:h-full max-h-none lg:max-h-full min-h-0 flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+10px)] pb-8 lg:pb-3 px-3 sm:px-5 lg:px-6 xl:px-8 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible lg:overflow-hidden"
+        className="relative w-full h-auto min-h-[calc(100svh-var(--header-h,64px))] flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+8px)] pb-8 lg:pb-3 px-3 sm:px-5 lg:px-6 lg:pr-14 xl:px-8 xl:pr-14 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible"
       >
-        {/* Main Inset Grand White Card Container - Matches Section 02 Executive Size & Border */}
-        <div className="relative w-full h-auto lg:h-full max-h-none lg:max-h-[820px] xl:lg:max-h-[860px] min-h-0 flex-1 lg:my-auto bg-white rounded-2xl sm:rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.04)] border border-slate-200/80 p-3 sm:p-4 lg:p-5 flex flex-col justify-between box-border gap-2 sm:gap-2.5 overflow-visible lg:overflow-hidden">
+        {/* Main Inset Grand White Card Container */}
+        <div className="relative w-full h-auto min-h-0 flex-1 lg:my-auto bg-white rounded-2xl sm:rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.04)] border border-slate-200/80 p-3 sm:p-4 lg:p-4 flex flex-col justify-between box-border gap-2 overflow-visible">
 
           {/* Top Header: Eyebrow with gold accent & Headline */}
           <div className="flex-none text-center">
@@ -170,8 +170,8 @@ export const ProjectShowcaseSection: React.FC = () => {
                     onClick={() => setActiveProjectIndex(idx)}
                     className={`group relative px-3 sm:px-3.5 py-1.5 rounded-xl border text-[11px] sm:text-[11.5px] font-semibold tracking-tight transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
                       isActive
-                        ? 'bg-[#0F172A] text-white shadow-xs border-[#0F172A] font-bold'
-                        : 'bg-slate-50/90 border-slate-200/90 text-slate-600 hover:text-[#0F172A] hover:bg-white hover:border-slate-300'
+                        ? 'bg-gradient-to-r from-[#092554] to-[#0D3370] text-white shadow-sm border-[#092554] font-bold'
+                        : 'bg-[#F4F8FF]/80 border-slate-200/90 text-slate-600 hover:text-[#0F172A] hover:bg-white hover:border-slate-300'
                     }`}
                   >
                     <span
@@ -183,8 +183,8 @@ export const ProjectShowcaseSection: React.FC = () => {
                     <span className="whitespace-nowrap">{proj.name}</span>
                     {isActive && (
                       <span
-                        style={{ backgroundColor: meta.color }}
-                        className="absolute -bottom-[1px] left-3 right-3 h-[2px] rounded-full shadow-xs"
+                        style={{ backgroundColor: meta.pillBorder }}
+                        className="absolute -bottom-[1px] left-3 right-3 h-[2.5px] rounded-full"
                       />
                     )}
                   </button>
@@ -219,7 +219,7 @@ export const ProjectShowcaseSection: React.FC = () => {
                       borderColor: currentMeta.borderLight,
                       color: currentMeta.textColor,
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-wider shadow-2xs"
                   >
                     {currentMeta.icon}
                     <span>{currentProject.domain}</span>
@@ -230,11 +230,11 @@ export const ProjectShowcaseSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* 2. Project Title & Orange Accent Bar */}
+                {/* 2. Project Title & Accent Bar */}
                 <h3 className="font-serif text-xl sm:text-2xl lg:text-[26px] font-bold text-[#0F172A] leading-tight mb-1">
                   {currentProject.name}
                 </h3>
-                <div className="w-12 h-1 bg-[#EA580C] rounded-full mb-1.5" />
+                <div className="w-14 h-1 bg-gradient-to-r from-[#0284C7] to-[#F97316] rounded-full mb-1.5" />
 
                 {/* 3. Summary Description */}
                 <p className="font-sans text-[12px] sm:text-[12.5px] text-slate-600 leading-snug font-normal max-w-2xl">
@@ -250,8 +250,8 @@ export const ProjectShowcaseSection: React.FC = () => {
                 return (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 my-auto flex-none items-stretch">
                     {/* Architecture Card */}
-                    <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 shadow-2xs flex flex-col justify-center">
-                      <div className="flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider font-bold text-[#0284C7] mb-1">
+                    <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-br from-[#EFF6FF] to-white border border-sky-200/80 border-l-[4px] border-l-[#0284C7] shadow-2xs flex flex-col justify-center">
+                      <div className="flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider font-extrabold text-[#0284C7] mb-1">
                         <Cpu className="w-3.5 h-3.5 shrink-0" />
                         <span>Architecture &amp; Hardware</span>
                       </div>
@@ -261,8 +261,8 @@ export const ProjectShowcaseSection: React.FC = () => {
                     </div>
 
                     {/* Student Mastery Card */}
-                    <div className="p-3 sm:p-3.5 rounded-xl bg-orange-50/40 border border-orange-200/60 shadow-2xs flex flex-col justify-center">
-                      <div className="flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider font-bold text-[#EA580C] mb-1">
+                    <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-br from-[#FFF7ED] to-white border border-orange-200/80 border-l-[4px] border-l-[#F97316] shadow-2xs flex flex-col justify-center">
+                      <div className="flex items-center gap-1.5 font-mono text-[9.5px] sm:text-[10px] uppercase tracking-wider font-extrabold text-[#EA580C] mb-1">
                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                         <span>Student Mastery &amp; Defense</span>
                       </div>
@@ -274,83 +274,81 @@ export const ProjectShowcaseSection: React.FC = () => {
                 );
               })()}
 
-              {/* 5b. Unified Capstone Milestone & Verification Strip */}
-              {(() => {
-                return (
-                  <div className="px-3.5 py-2 rounded-xl bg-[#FFF7ED] border border-[#FED7AA] flex items-center justify-between gap-2 flex-none shadow-2xs">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
-                      <span className="font-mono text-[9px] sm:text-[9.5px] uppercase font-bold text-[#C2410C] shrink-0">
-                        Capstone Milestone:
-                      </span>
-                      <span className="font-sans text-[11px] sm:text-[11.5px] font-bold text-[#9A3412] truncate">
-                        {projectMilestones[currentProject.id] || 'Verified Working Hardware Prototype'}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })()}
+              {/* 5b & 6. Combined Capstone Milestone + Royal-Navy Inspect CTA Row */}
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 flex-none">
+                <div className="flex-1 px-3.5 py-2 rounded-xl bg-[#FFF7ED] border border-orange-200/90 flex items-center gap-2 min-w-0">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#F97316] shrink-0" />
+                  <span className="font-mono text-[9px] sm:text-[9.5px] uppercase font-extrabold text-[#C2410C] shrink-0">
+                    Milestone:
+                  </span>
+                  <span className="font-sans text-[11px] sm:text-[11.5px] font-bold text-[#9A3412] truncate">
+                    {projectMilestones[currentProject.id] || 'Verified Working Hardware Prototype'}
+                  </span>
+                </div>
 
-              {/* 6. Action Button & Telemetry Indicator */}
-              <div className="pt-2 border-t border-black/6 flex items-center justify-between gap-2 flex-wrap flex-none">
                 <button
                   type="button"
                   onClick={() => setSelectedProject(currentProject)}
-                  className="group inline-flex items-center gap-2 px-4 py-1.5 sm:py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider transition-all shadow-xs hover:shadow-md cursor-pointer active:scale-95"
+                  className="group inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#092554] to-[#0D3370] hover:brightness-110 text-white font-mono text-[10px] sm:text-[10.5px] font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer active:scale-95 shrink-0"
                 >
-                  <span>Inspect Full Project Build</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#38BDF8]" />
+                  <span>Inspect Build</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-[#FFCA64]" />
                 </button>
               </div>
             </div>
 
-            {/* Right Column (Span 5 of 12 on Desktop): Full-Height Interactive Photo Frame */}
-            <div
-              onClick={() => setSelectedProject(currentProject)}
-              style={{ borderColor: currentMeta.borderLight }}
-              className="lg:col-span-5 xl:col-span-4 h-56 sm:h-64 lg:h-full min-h-[220px] lg:min-h-0 relative rounded-xl sm:rounded-2xl overflow-hidden border-2 bg-slate-900 shadow-sm group cursor-pointer transition-all hover:shadow-xl flex flex-col justify-between"
-            >
-              <img
-                src={currentProject.image}
-                alt={currentProject.name}
-                className="absolute inset-0 w-full h-full object-cover object-center filter saturate-[0.92] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
+            {/* Right Column (Span 5 of 12 on Desktop; order-first on Mobile so visuals sit above fold) */}
+            <div className="order-first lg:order-none lg:col-span-5 xl:col-span-4 h-64 sm:h-72 lg:h-full min-h-[240px] lg:min-h-0 relative">
+              <div
+                aria-hidden="true"
+                className="hidden lg:block absolute -left-1.5 -top-1 bottom-1 right-1 rounded-tl-[56px] rounded-tr-2xl rounded-b-2xl bg-gradient-to-b from-[#F97316] to-[#EA580C]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+              <div
+                onClick={() => setSelectedProject(currentProject)}
+                className="relative h-full w-full rounded-2xl lg:rounded-tl-[52px] overflow-hidden border-[3px] border-white bg-[#091833] shadow-md group cursor-pointer transition-all hover:shadow-xl flex flex-col justify-between"
+              >
+                <img
+                  src={currentProject.image}
+                  alt={currentProject.name}
+                  className="absolute inset-0 w-full h-full object-cover object-[center_35%] filter saturate-[0.95] contrast-[1.04] group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071633]/92 via-[#092554]/20 to-transparent pointer-events-none" />
 
-              {/* Maximize Icon Pill */}
-              <div className="relative z-10 self-end m-3 p-1.5 bg-black/60 hover:bg-black/80 backdrop-blur-xs rounded-full text-white/90 group-hover:text-white group-hover:scale-110 transition-all border border-white/20 shadow-xs">
-                <Maximize2 className="w-3.5 h-3.5" />
-              </div>
+                {/* Maximize Icon Pill */}
+                <div className="relative z-10 self-end m-3 p-1.5 bg-black/55 hover:bg-black/80 backdrop-blur-xs rounded-full text-white/90 group-hover:text-white group-hover:scale-110 transition-all border border-white/25 shadow-xs">
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </div>
 
-              {/* Bottom Label Overlay */}
-              <div className="relative z-10 p-3.5 sm:p-4 text-white">
-                <span
-                  style={{ color: currentMeta.pillBorder }}
-                  className="font-mono text-[9px] uppercase tracking-wider block font-bold leading-tight mb-0.5"
-                >
-                  Student Portfolio Showcase
-                </span>
-                <span className="font-serif text-[16px] sm:text-[17px] font-bold leading-tight text-white block">
-                  {currentProject.name}
-                </span>
+                {/* Bottom Label Overlay */}
+                <div className="relative z-10 p-3.5 sm:p-4 text-white">
+                  <span
+                    style={{ color: currentMeta.pillBorder }}
+                    className="font-mono text-[9px] uppercase tracking-wider block font-bold leading-tight mb-0.5"
+                  >
+                    Student Portfolio Showcase
+                  </span>
+                  <span className="font-serif text-[16px] sm:text-[17px] font-bold leading-tight text-white block">
+                    {currentProject.name}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* ─── Bottom Trailing Navigation Bar (Matching Section 02 & Section 06) ─── */}
+          {/* ─── Bottom Trailing Navigation Bar ─── */}
           <div className="editorial-reveal flex-none pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-            {/* 3 Structured Metric Tags */}
+            {/* 3 Tinted Metric Tags */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFF7ED] border border-orange-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
                 <span className="font-bold text-[#0F172A]">Physical AI &amp; Robotics</span> Hardware Ready
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EFF6FF] border border-sky-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
                 <span className="font-bold text-[#0F172A]">100% Real Code</span> &amp; Circuit Telemetry
               </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#ECFDF5] border border-emerald-200/80 text-[10.5px] sm:text-[11px] font-sans font-medium text-slate-700">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                 <span className="font-bold text-[#0F172A]">Annual Exhibition</span> Capstone Defense
               </div>
             </div>

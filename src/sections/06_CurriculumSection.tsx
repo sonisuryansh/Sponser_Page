@@ -247,7 +247,7 @@ export const CurriculumSection: React.FC = () => {
     [allStages.length]
   );
 
-  // Step through grades on scroll / gesture, and only advance slide when reaching boundary
+  // Step through curriculum stages on SlideTransitions step events & reset on enter
   useEffect(() => {
     const el = steppableRef.current;
     if (!el) return;
@@ -261,29 +261,6 @@ export const CurriculumSection: React.FC = () => {
       }
     };
 
-    const handleWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) return;
-      if (Math.abs(e.deltaY) < 14) return;
-
-      const target = e.target;
-      const scrollArea = target instanceof HTMLElement
-        ? target.closest<HTMLElement>('[data-zone-scroll="true"]')
-        : null;
-      if (scrollArea) {
-        const canScroll = e.deltaY > 0
-          ? scrollArea.scrollTop + scrollArea.clientHeight < scrollArea.scrollHeight - 1
-          : scrollArea.scrollTop > 0;
-        if (canScroll) return;
-      }
-
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const handled = stepStage(dir);
-      if (handled) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    };
-
     const handleEnter = (e: Event) => {
       const customEvent = e as CustomEvent<{ direction: number }>;
       const dir = customEvent.detail?.direction || 1;
@@ -294,12 +271,10 @@ export const CurriculumSection: React.FC = () => {
 
     el.addEventListener('slide:step', handleStep);
     el.addEventListener('slide:enter', handleEnter);
-    el.addEventListener('wheel', handleWheel, { passive: false });
 
     return () => {
       el.removeEventListener('slide:step', handleStep);
       el.removeEventListener('slide:enter', handleEnter);
-      el.removeEventListener('wheel', handleWheel);
     };
   }, [stepStage, allStages.length]);
 
@@ -315,12 +290,12 @@ export const CurriculumSection: React.FC = () => {
         return;
       }
 
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      if (e.key === 'ArrowRight') {
         const handled = stepStage(1);
         if (handled) {
           e.preventDefault();
         }
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      } else if (e.key === 'ArrowLeft') {
         const handled = stepStage(-1);
         if (handled) {
           e.preventDefault();
@@ -373,29 +348,29 @@ export const CurriculumSection: React.FC = () => {
       chapterNumber="07"
       theme="light"
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden bg-[#FAF6EE] select-none"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible bg-[#FAF6EE] select-none"
     >
       {/* Main Viewport Container - Centered card without empty vertical void */}
       <div
         ref={steppableRef}
         data-steppable="true"
-        className="relative w-full h-auto lg:h-full max-h-none lg:max-h-full min-h-0 flex-1 flex flex-col justify-center items-center pt-[calc(var(--header-h,64px)+2px)] pb-2 sm:pb-3 lg:pb-2.5 px-3 sm:px-5 lg:px-6 xl:px-8 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible lg:overflow-hidden"
+        className="relative w-full h-auto min-h-[calc(100svh-var(--header-h,64px))] flex-1 flex flex-col justify-center items-center pt-[calc(var(--header-h,64px)+2px)] pb-4 sm:pb-5 lg:pb-3 px-3 sm:px-5 lg:px-6 lg:pr-14 xl:px-8 xl:pr-14 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible"
       >
-        {/* Main Unified Inset Card - Snugly wraps content text cards without excess bottom void */}
-        <div className="relative w-full h-auto my-auto bg-white rounded-2xl sm:rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.04)] border border-slate-200/80 p-2.5 sm:p-3.5 lg:p-3 flex flex-col box-border gap-1.5 sm:gap-2 overflow-hidden">
+        {/* Main Unified Inset Card */}
+        <div className="relative w-full h-auto my-auto bg-white rounded-2xl sm:rounded-3xl shadow-[0_18px_50px_rgba(15,23,42,0.06)] border border-slate-200/80 p-2.5 sm:p-3.5 lg:p-3.5 flex flex-col box-border gap-1.5 sm:gap-2 overflow-hidden">
 
           {/* Middle Layout (Sidebar + Main Content + Photo) */}
           <div className="w-full flex flex-col sm:flex-row items-stretch min-h-0 gap-2.5 sm:gap-3.5 lg:gap-4 overflow-hidden">
 
             {/* ─── Left Sidebar: "LEARNING JOURNEY" & Vertical Grade Tabs with Icons ─── */}
-            <div className="w-full sm:w-44 lg:w-48 xl:w-52 border-b sm:border-b-0 sm:border-r border-slate-200/80 bg-[#FAF9F6] rounded-xl sm:rounded-2xl flex flex-col py-2 sm:py-3 px-2 sm:px-2.5 select-none shrink-0">
+            <div className="w-full sm:w-44 lg:w-48 xl:w-52 border-b sm:border-b-0 sm:border-r border-slate-200/80 bg-[#F4F8FF]/85 rounded-xl sm:rounded-2xl flex flex-col py-2 sm:py-3 px-2 sm:px-2.5 select-none shrink-0">
               <div className="flex flex-col h-full">
                 {/* Header Label with mobile swipe hint */}
                 <div className="flex items-center justify-between px-2 pt-1 mb-1.5 sm:mb-2">
-                  <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#94A3B8] font-bold block">
+                  <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-slate-500 font-bold block">
                     Learning Journey
                   </span>
-                  <span className="sm:hidden font-mono text-[9px] text-[#EA580C] font-semibold">
+                  <span className="sm:hidden font-mono text-[9px] text-[#F97316] font-semibold">
                     {activeStageIndex + 1}/{allStages.length}
                   </span>
                 </div>
@@ -421,16 +396,15 @@ export const CurriculumSection: React.FC = () => {
                           tabButtonRefs.current[idx] = el;
                         }}
                         onClick={() => setActiveStageIndex(idx)}
-                        className={`group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 sm:flex-1 text-left cursor-pointer transition-all rounded-xl text-[11px] sm:text-[12px] font-semibold shrink-0 sm:shrink-0 whitespace-nowrap ${
-                          isActive
-                            ? 'bg-[#FFF7ED] text-[#0F172A] border sm:border-0 border-[#EA580C]/40 sm:border-r-[3.5px] sm:border-[#EA580C] shadow-xs font-bold'
-                            : 'text-[#64748B] hover:bg-black/[0.03] hover:text-[#0F172A] border border-transparent'
-                        }`}
+                        className={`group relative flex items-center gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 sm:flex-1 text-left cursor-pointer transition-all rounded-xl text-[11px] sm:text-[12px] font-semibold shrink-0 whitespace-nowrap ${isActive
+                            ? 'bg-gradient-to-r from-[#FFF7ED] to-white text-[#0F172A] border border-orange-200/90 sm:border-l-[4px] sm:border-l-[#F97316] shadow-xs font-bold'
+                            : 'text-slate-600 hover:bg-white/75 hover:text-[#0F172A] border border-transparent'
+                          }`}
                         aria-label={`Go to ${stage.gradeLabel}`}
                       >
                         <span
                           className="shrink-0 transition-transform group-hover:scale-110"
-                          style={{ color: isActive ? '#EA580C' : itemMeta.iconColor }}
+                          style={{ color: isActive ? '#F97316' : itemMeta.iconColor }}
                         >
                           {itemMeta.icon}
                         </span>
@@ -474,8 +448,8 @@ export const CurriculumSection: React.FC = () => {
                   return (
                     <div className="stage-anim grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2 mb-1">
                       {/* Chip 1: Blue Theme */}
-                      <div className="flex items-start gap-1.5 p-1 sm:p-1.5 rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] shadow-xs">
-                        <div className="w-4 h-4 rounded-md bg-[#E0F2FE] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="flex items-start gap-1.5 p-1.5 sm:p-2 rounded-xl bg-gradient-to-br from-[#EFF6FF] to-[#E0F2FE]/60 border border-sky-200/90 shadow-2xs">
+                        <div className="w-5 h-5 rounded-md bg-white border border-sky-200/80 flex items-center justify-center shrink-0 mt-0.5">
                           {meta.chipIcons[0]}
                         </div>
                         <div className="min-w-0">
@@ -489,30 +463,30 @@ export const CurriculumSection: React.FC = () => {
                       </div>
 
                       {/* Chip 2: Purple Theme */}
-                      <div className="flex items-start gap-1.5 p-1 sm:p-1.5 rounded-lg bg-[#FAF5FF] border border-[#E9D5FF] shadow-xs">
-                        <div className="w-4 h-4 rounded-md bg-[#F3E8FF] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="flex items-start gap-1.5 p-1.5 sm:p-2 rounded-xl bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE]/60 border border-purple-200/90 shadow-2xs">
+                        <div className="w-5 h-5 rounded-md bg-white border border-purple-200/80 flex items-center justify-center shrink-0 mt-0.5">
                           {meta.chipIcons[1]}
                         </div>
                         <div className="min-w-0">
                           <span className="font-sans text-[10px] sm:text-[10.5px] font-bold text-[#0F172A] leading-tight block">
                             {stageChips[1].title}
                           </span>
-                          <span className="font-sans text-[9.5px] sm:text-[10px] text-[#9333EA] leading-snug block mt-0.5 font-medium">
+                          <span className="font-sans text-[9.5px] sm:text-[10px] text-[#7C3AED] leading-snug block mt-0.5 font-medium">
                             {stageChips[1].subtitle}
                           </span>
                         </div>
                       </div>
 
                       {/* Chip 3: Green Theme */}
-                      <div className="flex items-start gap-1.5 p-1 sm:p-1.5 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] shadow-xs">
-                        <div className="w-4 h-4 rounded-md bg-[#DCFCE7] flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="flex items-start gap-1.5 p-1.5 sm:p-2 rounded-xl bg-gradient-to-br from-[#ECFDF5] to-[#D1FAE5]/60 border border-emerald-200/90 shadow-2xs">
+                        <div className="w-5 h-5 rounded-md bg-white border border-emerald-200/80 flex items-center justify-center shrink-0 mt-0.5">
                           {meta.chipIcons[2]}
                         </div>
                         <div className="min-w-0">
                           <span className="font-sans text-[10px] sm:text-[10.5px] font-bold text-[#0F172A] leading-tight block">
                             {stageChips[2].title}
                           </span>
-                          <span className="font-sans text-[9.5px] sm:text-[10px] text-[#16A34A] leading-snug block mt-0.5 font-medium">
+                          <span className="font-sans text-[9.5px] sm:text-[10px] text-[#059669] leading-snug block mt-0.5 font-medium">
                             {stageChips[2].subtitle}
                           </span>
                         </div>
@@ -523,9 +497,9 @@ export const CurriculumSection: React.FC = () => {
 
                 {/* 5. "Students can..." Callout Box */}
                 {currentStage.outcome && (
-                  <div className="stage-anim p-1 sm:p-1.5 rounded-lg bg-gradient-to-r from-[#FFF7ED] via-[#FFFAF0] to-white border border-[#FED7AA] flex items-start gap-1.5 sm:gap-2 shadow-xs mb-1">
-                    <div className="w-4 h-4 rounded-full bg-[#FFEDD5] border border-[#FDBA74] flex items-center justify-center shrink-0 text-[#EA580C] shadow-inner mt-0.5">
-                      <Target className="w-2.5 h-2.5" />
+                  <div className="stage-anim p-1.5 sm:p-2 rounded-xl bg-gradient-to-r from-[#FFF7ED] via-[#FFFAF3] to-white border border-orange-200/80 border-l-[4px] border-l-[#F97316] flex items-start gap-2 shadow-2xs mb-1">
+                    <div className="w-5 h-5 rounded-full bg-[#F97316] flex items-center justify-center shrink-0 text-white mt-0.5">
+                      <Target className="w-3 h-3" />
                     </div>
                     <div>
                       <span className="font-serif font-bold text-[10.5px] sm:text-[11px] text-[#C2410C] block leading-tight mb-0.5">
@@ -542,11 +516,11 @@ export const CurriculumSection: React.FC = () => {
                 {currentStage.termProject && (
                   <div className="stage-anim grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 flex-1 min-h-0 items-stretch">
                     {/* Term Project Card */}
-                    <div className="p-2 sm:p-2.5 rounded-xl bg-[#FAF9F6] border border-black/8 shadow-2xs hover:border-[#EA580C]/40 transition-colors flex flex-col justify-between min-h-0 h-full overflow-hidden">
+                    <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#FFF7ED]/70 to-white border border-orange-200/80 border-t-[3px] border-t-[#F97316] shadow-2xs flex flex-col justify-between min-h-0 h-full overflow-hidden">
                       <div data-zone-scroll="true" className="curriculum-detail-scroll flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain pr-1">
                         <div className="flex items-center justify-between mb-0.5">
                           <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#C2410C] font-bold flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
                             Hands-on Term Project
                           </span>
                         </div>
@@ -559,14 +533,14 @@ export const CurriculumSection: React.FC = () => {
 
                         {/* Term Project Key Highlights */}
                         {currentStage.termProjectHighlights && currentStage.termProjectHighlights.length > 0 && (
-                          <div className="pt-0.5 border-t border-black/6">
+                          <div className="pt-1 border-t border-orange-200/50">
                             <span className="font-mono text-[8px] sm:text-[8.5px] uppercase tracking-wider text-[#64748B] font-bold block mb-0.5">
                               Key Build Deliverables
                             </span>
                             <ul className="space-y-0.5">
                               {currentStage.termProjectHighlights.map((hl, i) => (
                                 <li key={i} className="flex items-start gap-1 text-[10px] sm:text-[10.5px] text-[#334155] leading-snug font-medium">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C] shrink-0 mt-0.5 shadow-2xs" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] shrink-0 mt-1 shadow-2xs" />
                                   <span>{hl}</span>
                                 </li>
                               ))}
@@ -578,9 +552,9 @@ export const CurriculumSection: React.FC = () => {
 
                       {/* Milestone Footer Badge */}
                       {currentStage.termProjectDeliverable && (
-                        <div className="mt-1 pt-1 border-t border-black/6 flex-none">
-                          <div className="px-2 py-0.5 rounded-md bg-[#FFF7ED] border border-[#FED7AA] flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
-                            <CheckCircle2 className="w-3 h-3 text-[#EA580C] shrink-0" />
+                        <div className="mt-1 pt-1 border-t border-orange-200/50 flex-none">
+                          <div className="px-2 py-0.5 rounded-lg bg-[#FFF7ED] border border-orange-200 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                            <CheckCircle2 className="w-3 h-3 text-[#F97316] shrink-0" />
                             <span className="font-mono text-[8px] sm:text-[8.5px] uppercase font-bold text-[#C2410C] shrink-0">Milestone:</span>
                             <span className="font-sans text-[9.5px] sm:text-[10px] font-bold text-[#9A3412] leading-snug min-w-0">
                               {currentStage.termProjectDeliverable.replace(/^Milestone:\s*/, '')}
@@ -591,7 +565,7 @@ export const CurriculumSection: React.FC = () => {
                     </div>
 
                     {/* Lab Hardware & Tools Card */}
-                    <div className="p-2 sm:p-2.5 rounded-xl bg-[#FAF9F6] border border-black/8 shadow-2xs hover:border-[#0284C7]/40 transition-colors flex flex-col justify-between min-h-0 h-full overflow-hidden">
+                    <div className="p-2.5 rounded-xl bg-gradient-to-b from-[#EFF6FF]/75 to-white border border-sky-200/80 border-t-[3px] border-t-[#0284C7] shadow-2xs flex flex-col justify-between min-h-0 h-full overflow-hidden">
                       <div data-zone-scroll="true" className="curriculum-detail-scroll flex-1 min-h-0 flex flex-col overflow-y-auto overscroll-contain pr-1">
                         <div className="flex items-center justify-between mb-0.5">
                           <span className="font-mono text-[8.5px] sm:text-[9px] uppercase tracking-wider text-[#0284C7] font-bold flex items-center gap-1.5">
@@ -608,14 +582,14 @@ export const CurriculumSection: React.FC = () => {
 
                         {/* Hardware & Tools Specification Highlights */}
                         {currentStage.hardwarePlatformTools && currentStage.hardwarePlatformTools.length > 0 && (
-                          <div className="pt-0.5 border-t border-black/6">
+                          <div className="pt-1 border-t border-sky-200/50">
                             <span className="font-mono text-[8px] sm:text-[8.5px] uppercase tracking-wider text-[#64748B] font-bold block mb-0.5">
                               Hardware &amp; Toolchain Setup
                             </span>
                             <ul className="space-y-0.5">
                               {currentStage.hardwarePlatformTools.map((tool, i) => (
                                 <li key={i} className="flex items-start gap-1 text-[10px] sm:text-[10.5px] text-[#334155] leading-snug font-medium">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0 mt-0.5 shadow-2xs" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0 mt-1 shadow-2xs" />
                                   <span>{tool}</span>
                                 </li>
                               ))}
@@ -627,8 +601,8 @@ export const CurriculumSection: React.FC = () => {
 
                       {/* Lab Standard Environment Footer Badge */}
                       {currentStage.hardwareEnvironment && (
-                        <div className="mt-1 pt-1 border-t border-black/6 flex-none">
-                          <div className="px-2 py-0.5 rounded-md bg-[#F0F9FF] border border-[#BAE6FD] flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
+                        <div className="mt-1 pt-1 border-t border-sky-200/50 flex-none">
+                          <div className="px-2 py-0.5 rounded-lg bg-[#EFF6FF] border border-sky-200 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 min-w-0">
                             <Cpu className="w-3 h-3 text-[#0284C7] shrink-0" />
                             <span className="font-mono text-[8px] sm:text-[8.5px] uppercase font-bold text-[#0284C7] shrink-0">Standard:</span>
                             <span className="font-sans text-[9.5px] sm:text-[10px] font-bold text-[#0369A1] leading-snug min-w-0">
@@ -652,48 +626,57 @@ export const CurriculumSection: React.FC = () => {
                         window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 7 }));
                       }
                     }}
-                    className="group inline-flex items-center gap-1.5 text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors cursor-pointer py-1"
+                    className="group inline-flex items-center gap-1.5 text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#F97316] transition-colors cursor-pointer py-1"
                   >
                     <span>{activeStageIndex < allStages.length - 1 ? `Next Grade: ${allStages[activeStageIndex + 1].gradeLabel}` : 'Discover Student Showcase'}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#EA580C]" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#F97316]" />
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* ─── Right Photo Column ─── */}
+            {/* ─── Right Photo Column with Curved Orange Edge & Unclipped 4:3 Stage Frame ─── */}
             <div
               ref={imageAreaRef}
-              className="hidden lg:flex w-[260px] lg:w-[290px] xl:w-[320px] shrink-0 flex-col justify-between h-full pt-6 sm:pt-7 lg:pt-7 xl:pt-8 pb-0.5 gap-2"
+              className="hidden lg:flex w-[275px] xl:w-[325px] shrink-0 flex-col justify-center h-full pt-4 lg:pt-5 pb-0.5 gap-2"
             >
-              <div className="relative w-full flex-1 min-h-[300px] lg:min-h-[330px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs group bg-slate-900 flex flex-col justify-between">
-                <img
-                  src={meta.image}
-                  alt={`${currentStage.gradeLabel} hardware and curriculum session`}
-                  className="absolute inset-0 w-full h-full object-cover object-[center_20%] filter saturate-[0.92] contrast-[1.04] group-hover:scale-104 transition-transform duration-700 ease-out"
+              <div className="relative flex flex-col justify-between">
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-1.5 -top-1.5 bottom-1.5 right-1.5 rounded-tl-[64px] rounded-tr-2xl rounded-b-2xl bg-gradient-to-b from-[#F97316] to-[#EA580C] shadow-md"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                <div className="relative rounded-tl-[60px] rounded-tr-2xl rounded-b-2xl overflow-hidden border-[3px] border-white shadow-md group bg-[#071633] flex flex-col">
+                  {/* 4:3 Stage Photo / Diagram container prevents left/right label clipping */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B1E3B]">
+                    <img
+                      src={meta.image}
+                      alt={`${currentStage.gradeLabel} hardware and curriculum session`}
+                      className="w-full h-full object-cover object-center filter saturate-[0.95] contrast-[1.03] group-hover:scale-104 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071633]/55 via-transparent to-transparent pointer-events-none" />
 
-                {/* Corner Branding Tag */}
-                <div className="relative z-10 m-3 self-end bg-white/95 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-black/10 shadow-xs flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C]" />
-                  <span className="font-mono text-[9px] font-bold text-[#0F172A] uppercase tracking-wider">
-                    {currentStage.gradeLabel}
-                  </span>
-                </div>
+                    {/* Orange Pill Grade Tag */}
+                    <div className="absolute top-2.5 right-2.5 z-10 bg-[#F97316] px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <span className="font-mono text-[9px] font-bold text-white uppercase tracking-wider">
+                        {currentStage.gradeLabel}
+                      </span>
+                    </div>
+                  </div>
 
-                {/* Bottom Overlay Title */}
-                <div className="relative z-10 p-3.5 sm:p-4 text-white">
-                  <span className="font-mono text-[8.5px] uppercase tracking-wider block opacity-95 text-[#FDBA74] font-bold mb-0.5">
-                    Hands-On Student Platform
-                  </span>
-                  <span className="font-serif text-[14px] sm:text-[15px] font-bold leading-tight text-white block">
-                    {currentStage.termProject || currentStage.title}
-                  </span>
+                  {/* Royal-Navy Footer Strip (separated from image so no labels are obscured) */}
+                  <div className="relative z-10 bg-gradient-to-r from-[#092554] via-[#0D3370] to-[#081F47] p-3 text-white border-t border-sky-400/20">
+                    <span className="font-mono text-[8.5px] uppercase tracking-wider block text-[#FBBF24] font-bold mb-0.5">
+                      Hands-On Student Platform
+                    </span>
+                    <span className="font-serif text-[13.5px] xl:text-[14.5px] font-bold leading-snug text-white block">
+                      {currentStage.termProject || currentStage.title}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Action Button Located Under Image (Filling empty space as requested) */}
+              {/* Action Button Located Under Image */}
               <div className="w-full flex items-center justify-end px-1 pt-0.5">
                 <button
                   type="button"
@@ -704,10 +687,10 @@ export const CurriculumSection: React.FC = () => {
                       window.dispatchEvent(new CustomEvent('go-to-slide', { detail: 7 }));
                     }
                   }}
-                  className="group inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#EA580C] transition-colors cursor-pointer py-1"
+                  className="group inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#0F172A] hover:text-[#F97316] transition-colors cursor-pointer py-1"
                 >
                   <span>{activeStageIndex < allStages.length - 1 ? `Next Grade: ${allStages[activeStageIndex + 1].gradeLabel}` : 'Discover Student Showcase'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#EA580C]" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1 text-[#F97316]" />
                 </button>
               </div>
             </div>

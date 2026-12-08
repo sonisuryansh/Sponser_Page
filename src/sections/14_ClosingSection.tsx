@@ -103,7 +103,7 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({ onOpenContact })
       chapterNumber="15"
       theme="dark"
       fullBleed={true}
-      className="relative w-full h-[100svh] overflow-hidden bg-[#080A0D] select-none"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible bg-[#080A0D] select-none"
     >
       {/* Cinematic Robotics Laboratory Background */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
@@ -113,10 +113,10 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({ onOpenContact })
           className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-[1.08] saturate-[0.9]"
           loading="eager"
         />
-        {/* Cinematic Vignette: Center Legibility with Deep Dark Atmosphere */}
-        <div className="absolute inset-0 bg-radial-[at_50%_50%] from-[#080A0D]/40 via-[#080A0D]/75 to-[#080A0D]/95" />
+        {/* Cinematic Vignette: Clean dark atmosphere with subtle center depth */}
+        <div className="absolute inset-0 bg-radial-[at_50%_50%] from-[#080A0D]/50 via-[#080A0D]/80 to-[#080A0D]/95" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#080A0D] via-transparent to-[#080A0D]/80" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D]/70 via-transparent to-[#080A0D]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0D]/75 via-transparent to-[#080A0D]/85" />
 
         {/* Precision Micro-Grid Matrix */}
         <div
@@ -128,33 +128,40 @@ export const ClosingSection: React.FC<ClosingSectionProps> = ({ onOpenContact })
         />
       </div>
 
-      {/* Main Viewport Container (Guaranteed 100svh Full Height Composition) */}
+      {/* Main Viewport Container */}
       <div
         ref={containerRef}
-        className="relative z-10 w-full h-full min-h-full flex-1 flex flex-col justify-between pt-[calc(var(--header-h,64px)+8px)] pb-3 sm:pb-4 px-4 sm:px-6 lg:px-8 xl:px-10 box-border select-none max-w-[1440px] mx-auto overflow-hidden"
+        className="relative z-10 w-full h-auto min-h-[100svh] flex-1 flex flex-col justify-between pt-[calc(var(--header-h,64px)+8px)] pb-3 sm:pb-4 px-4 sm:px-6 lg:px-8 xl:px-10 box-border select-none max-w-[1440px] mx-auto overflow-visible"
       >
-        {/* Central Executive Focus Area (Perfect Vertical Center Matching Image 2) */}
+        {/* Central Executive Focus Area */}
         <div
           ref={contentRef}
           className="w-full max-w-4xl mx-auto flex-1 flex flex-col items-center justify-center text-center my-auto py-4 min-h-0"
         >
           {/* Top Eyebrow */}
-          <div className="flex-none flex flex-col items-center mb-1 sm:mb-2">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/10 mb-3 sm:mb-4 backdrop-blur-md shadow-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#c8a45d] animate-pulse" />
-              <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-[#c8a45d] font-bold">
+          <div className="flex-none flex flex-col items-center">
+            <div className="inline-flex items-center gap-2.5 mb-4 sm:mb-5">
+              <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-r from-transparent to-[#c8a45d]/70" />
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#FBBF24] font-bold">
                 {siteConfig.closing.eyebrow} &bull; Academic Partnership
               </span>
+              <span className="h-[1px] w-6 sm:w-10 bg-gradient-to-l from-transparent to-[#c8a45d]/70" />
             </div>
 
-            {/* Grand Headline (Large, Centered, High-Impact) */}
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[50px] xl:text-[54px] font-bold leading-[1.14] tracking-tight text-[#FAF9F6] mb-3 sm:mb-4 max-w-4xl px-2 sm:px-0 text-center">
-              {siteConfig.closing.headline}
+            {/* Grand Headline (Clean Modern Sans, Balanced 2-Line Split with Gold Gradient Accent) */}
+            <h2 className="font-sans text-3xl sm:text-4xl md:text-[44px] lg:text-[50px] xl:text-[54px] font-extrabold leading-[1.12] tracking-[-0.025em] text-[#F8FAFC] mb-4 sm:mb-5 max-w-4xl px-2 sm:px-0 text-center">
+              <span className="block">A Practical Technology</span>
+              <span className="block bg-gradient-to-r from-[#FEF08A] via-[#FBBF24] to-[#F59E0B] bg-clip-text text-transparent">
+                Learning Partnership
+              </span>
             </h2>
 
-            {/* Subtitle Message (Italic Serif) */}
-            <p className="font-serif italic text-sm sm:text-base md:text-lg text-white/80 leading-relaxed max-w-2xl font-normal px-2 sm:px-0 mb-6 sm:mb-8">
-              &ldquo;{siteConfig.closing.line}&rdquo;
+            {/* Subtle Accent Divider */}
+            <div className="w-24 sm:w-32 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#F59E0B]/70 to-transparent mb-4 sm:mb-5" />
+
+            {/* Clean Sans Subtitle */}
+            <p className="font-sans text-sm sm:text-base md:text-[17px] text-slate-300 leading-relaxed max-w-xl font-normal px-2 sm:px-0 mb-6 sm:mb-7">
+              {siteConfig.closing.line}
             </p>
           </div>
 

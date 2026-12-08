@@ -15,6 +15,7 @@
 export interface DomainItem {
   id: string;
   name: string;
+  gradeLabel?: string;
   shortLine: string;
   iconType: 'robotics' | 'ai' | 'data' | 'aerial';
   movingIcons: string[];
@@ -279,6 +280,7 @@ export const siteConfig = {
       {
         id: 'robotics',
         name: 'Robotics & Automation',
+        gradeLabel: 'Grade 3–12',
         shortLine: 'Students learn how electronics, sensors, motors, and programming work together to create automated systems.',
         iconType: 'robotics',
         movingIcons: ['Gear', 'Sensor', 'RobotArm'],
@@ -293,6 +295,7 @@ export const siteConfig = {
       {
         id: 'aiml',
         name: 'AI & Machine Learning',
+        gradeLabel: 'Grade 11–12',
         shortLine: 'Students explore how machines learn from data, recognize patterns, and make intelligent decisions through practical AI experiments and real-world applications.',
         iconType: 'ai',
         movingIcons: ['Network', 'Cpu', 'Shield'],
@@ -308,6 +311,7 @@ export const siteConfig = {
       {
         id: 'data',
         name: 'Data Analytics',
+        gradeLabel: 'Grade 10',
         shortLine: 'Students learn how to transform raw data into meaningful information through data collection, cleaning, statistical analysis, and interactive visualisation using real-world datasets and sensor-generated data.',
         iconType: 'data',
         movingIcons: ['BarChart3', 'Scatter', 'Search'],
@@ -322,6 +326,7 @@ export const siteConfig = {
       {
         id: 'aerial',
         name: 'Aerial Systems',
+        gradeLabel: 'Grade 8–9',
         shortLine: 'Explore the engineering behind aerial platforms through flight fundamentals, aerodynamics, sensor integration, and practical drone operations.',
         iconType: 'aerial',
         movingIcons: ['Plane', 'Target', 'Compass'],
@@ -574,7 +579,7 @@ export const siteConfig = {
       {
         id: 'proj-2',
         name: 'Environmental Sensor Station',
-        grade: 'Grade 7',
+        grade: 'Grade 10',
         domain: 'Data Analytics',
         summary: 'Classroom temperature and air quality monitoring station with visual telemetry chart outputs.',
         image: '/assets/page_13.webp',
@@ -592,7 +597,7 @@ export const siteConfig = {
       {
         id: 'proj-4',
         name: 'Visual Pattern Classifier',
-        grade: 'Grade 10',
+        grade: 'Grade 11',
         domain: 'AI & Machine Learning',
         summary: 'Computer-vision based item sorting model distinguishing recyclable classroom materials.',
         image: '/assets/page_10.webp',

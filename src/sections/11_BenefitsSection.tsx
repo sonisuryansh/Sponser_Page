@@ -191,12 +191,12 @@ export const BenefitsSection: React.FC = () => {
       chapterNumber="12"
       theme="light"
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden select-none benefits-section-bg"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible select-none benefits-section-bg"
     >
-      {/* Main Viewport Container (Centered in 100svh window on desktop, scrollable on mobile) */}
+      {/* Main Viewport Container */}
       <div
         ref={containerRef}
-        className="relative w-full h-full min-h-full flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+2px)] pb-2 px-4 sm:px-6 lg:px-8 xl:px-10 box-border select-none z-10 max-w-[1440px] mx-auto overflow-hidden"
+        className="relative w-full h-auto min-h-[calc(100svh-var(--header-h,64px))] flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+2px)] pb-5 lg:pb-2.5 px-4 sm:px-6 lg:px-8 lg:pr-16 xl:px-10 xl:pr-16 box-border select-none z-10 max-w-[1440px] mx-auto overflow-visible"
       >
         {/* Top Header: Eyebrow with gold accent lines, Serif Title, & Subtitle */}
         <div className="flex-none max-w-4xl mx-auto text-center flex flex-col items-center mb-1 sm:mb-1.5">
@@ -277,10 +277,12 @@ export const BenefitsSection: React.FC = () => {
                           </p>
 
                           {/* Bullets */}
-                          <div className="pt-2 border-t border-slate-200/60 flex flex-col gap-1.5 mb-2">
+                          <div className="pt-1.5 border-t border-slate-200/60 flex flex-col gap-1 mb-1.5">
                             {card.bullets.map((b, bIdx) => (
                               <div key={bIdx} className="flex items-start gap-1.5 text-[10px] sm:text-[10.5px] text-slate-700 leading-tight">
-                                <Check className="w-3 h-3 text-[#0F172A] shrink-0 mt-0.5 stroke-[2.5]" />
+                                <span className={`mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full ${card.iconBg} border ${card.iconColor}`}>
+                                  <Check className="w-2.5 h-2.5 stroke-[2.5]" />
+                                </span>
                                 <span className="font-sans font-medium">{b}</span>
                               </div>
                             ))}
@@ -288,19 +290,19 @@ export const BenefitsSection: React.FC = () => {
                         </div>
 
                         {/* Bottom Status Badge & Chip */}
-                        <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between">
+                        <div className="pt-1.5 border-t border-slate-200/60 flex items-center justify-between gap-1">
                           {card.badgeType === 'confirmed' ? (
-                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] border border-[#BBF7D0] text-[9.5px] sm:text-[10px] font-semibold shadow-2xs">
+                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[#16A34A] border border-[#BBF7D0] text-[9px] sm:text-[9.5px] font-semibold shadow-2xs whitespace-nowrap">
                               <CheckCircle2 className="w-3 h-3 text-[#16A34A] shrink-0" />
                               <span>{card.badgeLabel}</span>
                             </div>
                           ) : (
-                            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A] text-[9.5px] sm:text-[10px] font-semibold shadow-2xs">
-                              <Clock className="w-3 h-3 text-[#D97706] shrink-0" />
+                            <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A] text-[8.5px] sm:text-[9px] font-semibold shadow-2xs whitespace-nowrap">
+                              <Clock className="w-2.5 h-2.5 text-[#D97706] shrink-0" />
                               <span>{card.badgeLabel}</span>
                             </div>
                           )}
-                          <span className="font-mono text-[7.5px] sm:text-[8px] px-1.5 py-0.5 rounded bg-white text-slate-500 font-semibold border border-slate-200">
+                          <span className="font-mono text-[7px] sm:text-[7.5px] px-1.5 py-0.5 rounded bg-white text-slate-500 font-semibold border border-slate-200 whitespace-nowrap shrink-0">
                             {card.stageChip}
                           </span>
                         </div>
@@ -361,21 +363,21 @@ export const BenefitsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Institutional Value Banner (Directly below cards from Image 1) */}
-        <div className="editorial-reveal w-full self-stretch flex-none bg-[#FFFBEB] border border-[#FDE68A] rounded-xl px-4 py-1.5 sm:px-5 sm:py-2 shadow-xs mt-1 sm:mt-1.5">
+        {/* Royal-Navy Institutional Value Banner */}
+        <div className="editorial-reveal w-full self-stretch flex-none rounded-2xl border border-sky-400/20 bg-gradient-to-r from-[#092554] via-[#0D3370] to-[#081F47] px-4 py-2 sm:px-5 sm:py-2 shadow-[0_12px_28px_rgba(8,31,71,0.22)] mt-1">
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="shrink-0 flex items-center justify-center">
-              <School className="w-7 h-7 sm:w-8 sm:h-8 text-[#D97706]" />
+            <div className="shrink-0 flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B2D66] border border-amber-400/35 text-[#FBBF24]">
+              <School className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="w-[1.5px] h-6 sm:h-7 bg-[#FDE68A] shrink-0" />
-            <h3 className="font-serif text-sm sm:text-base lg:text-[18px] font-bold text-[#0F172A] leading-snug">
-              A visible, practical programme that families can see.
+            <div className="w-px h-6 bg-white/15 shrink-0" />
+            <h3 className="font-serif text-sm sm:text-base lg:text-[17px] font-bold text-white leading-snug">
+              A visible, practical programme that <span className="text-[#FFCA64]">families can see.</span>
             </h3>
           </div>
         </div>
 
-        {/* Institutional Value Bottom Strip (From Image 1) */}
-        <div className="editorial-reveal w-full self-stretch flex-none mt-1 sm:mt-1.5 pt-1.5 border-t border-slate-200/80">
+        {/* Institutional Value Bottom Strip */}
+        <div className="editorial-reveal w-full self-stretch flex-none mt-1 pt-1.5 border-t border-slate-200/80">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2.5 shrink-0">
               <div className="flex flex-col font-mono text-[9px] sm:text-[9.5px] tracking-[0.2em] uppercase font-black text-[#0F172A] leading-tight">
@@ -387,22 +389,22 @@ export const BenefitsSection: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-5 lg:gap-7 font-sans text-[11px] sm:text-[11.5px] text-[#1E293B] font-semibold">
               <div className="flex items-center gap-1.5">
-                <div className="w-5 h-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <Users className="w-3 h-3 text-[#D97706]" />
+                <div className="w-5 h-5 rounded-md bg-[#EFF6FF] border border-sky-200 flex items-center justify-center shrink-0">
+                  <Users className="w-3 h-3 text-[#0284C7]" />
                 </div>
                 <span>Tangible student projects and showcases</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="w-5 h-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <Layers className="w-3 h-3 text-[#D97706]" />
+                <div className="w-5 h-5 rounded-md bg-[#FFF7ED] border border-orange-200 flex items-center justify-center shrink-0">
+                  <Layers className="w-3 h-3 text-[#F97316]" />
                 </div>
                 <span>Structured grade-wise tech programme</span>
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="w-5 h-5 rounded-md bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center shrink-0">
-                  <Briefcase className="w-3 h-3 text-[#D97706]" />
+                <div className="w-5 h-5 rounded-md bg-[#ECFDF5] border border-emerald-200 flex items-center justify-center shrink-0">
+                  <Briefcase className="w-3 h-3 text-[#10B981]" />
                 </div>
                 <span>Student portfolios building over time</span>
               </div>

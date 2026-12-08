@@ -899,7 +899,7 @@ export const LabSetupSection: React.FC = () => {
     [zones.length]
   );
 
-  // Listen to step navigation events (wheel scroll & arrow keys hooked to slide:step)
+  // Step through lab zones on SlideTransitions step events, reset on enter & Left/Right arrows
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -913,17 +913,6 @@ export const LabSetupSection: React.FC = () => {
       }
     };
 
-    const handleWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) return;
-      if (Math.abs(e.deltaY) < 14) return;
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const handled = stepZone(dir);
-      if (handled) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    };
-
     const handleEnter = (e: Event) => {
       const customEvent = e as CustomEvent<{ direction: number }>;
       const dir = customEvent.detail?.direction || 1;
@@ -932,16 +921,25 @@ export const LabSetupSection: React.FC = () => {
       setActiveZoneIndex(targetIdx);
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isSectionActive || document.querySelector('[aria-modal="true"]')) return;
+      if (e.key === 'ArrowRight' && stepZone(1)) {
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft' && stepZone(-1)) {
+        e.preventDefault();
+      }
+    };
+
     el.addEventListener('slide:step', handleStep);
     el.addEventListener('slide:enter', handleEnter);
-    el.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       el.removeEventListener('slide:step', handleStep);
       el.removeEventListener('slide:enter', handleEnter);
-      el.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [stepZone, zones.length]);
+  }, [isSectionActive, stepZone, zones.length]);
 
   // Gentle side panel transition when active zone changes
   useEffect(() => {
@@ -961,16 +959,21 @@ export const LabSetupSection: React.FC = () => {
       theme="dark"
       steps={4}
       fullBleed={true}
-      className="relative w-full min-h-[100svh] lg:h-[100svh] overflow-y-auto lg:overflow-hidden bg-[#0A0E14] flex flex-col lg:items-center lg:justify-center select-none"
+      className="relative w-full min-h-[100svh] h-auto overflow-visible bg-[#0A0E14] flex flex-col lg:items-center lg:justify-center select-none"
     >
       {/* Viewport Container */}
       <div
         ref={containerRef}
         data-steppable="true"
-        className="relative w-full h-auto lg:h-full max-h-none lg:max-h-full min-h-0 flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+8px)] lg:pt-[calc(var(--header-h,64px)+10px)] pb-6 lg:pb-3 px-3 sm:px-5 lg:px-7 xl:px-9 box-border select-none z-10 max-w-[1380px] mx-auto overflow-visible lg:overflow-hidden"
+        className="relative w-full h-auto min-h-[calc(100svh-var(--header-h,64px))] flex-1 flex flex-col justify-between items-center pt-[calc(var(--header-h,64px)+6px)] pb-6 lg:pb-3 px-3 sm:px-5 lg:px-7 lg:pr-14 xl:px-9 xl:pr-14 box-border select-none z-10 max-w-[1380px] mx-auto overflow-visible"
       >
-        {/* Main Inset Card Container - Refined Executive Proportions matching Section 02 */}
-        <div className="relative w-full h-auto lg:h-full max-h-none lg:max-h-[660px] xl:max-h-[740px] min-h-0 flex-1 lg:my-auto bg-[#12161F]/90 backdrop-blur-2xl border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)] rounded-2xl sm:rounded-3xl flex flex-col justify-between p-3 sm:p-3.5 lg:p-4 box-border z-10 overflow-visible lg:overflow-hidden gap-1.5 sm:gap-2">
+        {/* Main Inset Card Container with HUD Corner Brackets */}
+        <div className="relative w-full h-auto min-h-0 flex-1 lg:my-auto bg-[#12161F]/90 backdrop-blur-2xl border border-cyan-500/20 shadow-[0_20px_60px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.1)] rounded-2xl sm:rounded-3xl flex flex-col justify-between p-3 sm:p-3.5 lg:p-3.5 box-border z-10 overflow-visible gap-1.5">
+          {/* HUD Corner Brackets */}
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t-[1.5px] border-l-[1.5px] border-[#F59E0B]/70 rounded-tl-xs" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t-[1.5px] border-r-[1.5px] border-[#F59E0B]/70 rounded-tr-xs" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-[1.5px] border-l-[1.5px] border-[#F59E0B]/70 rounded-bl-xs" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b-[1.5px] border-r-[1.5px] border-[#F59E0B]/70 rounded-br-xs" />
 
           {/* Eyebrow & Statement Headline */}
           <div className="flex-none max-w-3xl mx-auto text-center">
@@ -991,58 +994,62 @@ export const LabSetupSection: React.FC = () => {
 
           {/* Top-Down Lab Layout & Interactive Hotspot Zones - Balanced 5:7 Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:gap-3.5 items-stretch flex-1 min-h-0 border-t border-white/10 pt-1.5 sm:pt-2 overflow-visible lg:overflow-hidden">
-            {/* Lab Visualization Photo with Zone Pins (Span 5 of 12 - Proportional, Sleek, Not Oversized) */}
-            <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-full min-h-[220px] lg:min-h-0 rounded-xl overflow-hidden border border-white/20 bg-black/40 shadow-xl flex flex-col justify-between shrink-0">
-              {/* Stacked Images for instant zero-flash switching between zones */}
-              <div className="absolute inset-0 w-full h-full">
+            {/* Lab Visualization Photo (16:9 uncropped panorama) + 2x2 Zone Buttons separated below */}
+            <div className="lg:col-span-5 flex flex-col justify-center gap-2 sm:gap-2.5 h-auto lg:h-full min-h-0 shrink-0">
+              {/* Wide 16:9 Photo Viewport (zero horizontal lab clipping) */}
+              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-cyan-500/25 bg-[#060B14] shadow-xl">
                 {ZONE_IMAGES.map((imgSrc, idx) => (
                   <img
                     key={idx}
                     src={imgSrc}
                     alt={zones[idx]?.name || `Zone 0${idx + 1}`}
-                    className={`absolute inset-0 w-full h-full object-cover filter brightness-95 contrast-105 transition-opacity duration-500 ease-in-out ${
-                      activeZoneIndex === idx ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'
-                    }`}
+                    className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-95 contrast-105 transition-opacity duration-500 ease-in-out ${activeZoneIndex === idx ? 'opacity-100 z-0' : 'opacity-0 pointer-events-none'
+                      }`}
                   />
                 ))}
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/30 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none" />
 
-              {/* Zone Markers on Image */}
-              <div className="absolute inset-0 p-2 sm:p-2.5 flex flex-col justify-end pointer-events-none">
-                {/* Pin Buttons on Image */}
-                <div
-                  className="grid grid-cols-2 gap-1 sm:gap-1.5 pointer-events-auto"
-                  onMouseEnter={() => setIsHovered(true)}
-                  onMouseLeave={() => setIsHovered(false)}
-                >
-                  {zones.map((zone, idx) => {
-                    const isActive = activeZoneIndex === idx;
-                    const cInfo = zoneColorMap[idx] || zoneColorMap[0];
-
-                    return (
-                      <button
-                        key={zone.id}
-                        onClick={() => setActiveZoneIndex(idx)}
-                        className={`text-left p-1 sm:p-1.5 rounded-lg backdrop-blur-md transition-all font-mono tracking-wider cursor-pointer border ${isActive
-                          ? cInfo.activeBtn
-                          : 'bg-black/60 border-white/20 text-white/80 hover:bg-black/80 hover:text-white'
-                          }`}
-                      >
-                        <div className="flex items-center justify-between mb-0.5">
-                          <span className="font-semibold text-[9px] sm:text-[10px]">ZONE 0{idx + 1}</span>
-                          <span
-                            className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all ${isActive ? cInfo.dot : 'bg-white/40'
-                              }`}
-                          />
-                        </div>
-                        <div className="font-sans font-semibold text-[10.5px] sm:text-[11.5px] truncate text-white">
-                          {zone.name}
-                        </div>
-                      </button>
-                    );
-                  })}
+                {/* Active Zone Indicator Tag */}
+                <div className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/20 px-2.5 py-0.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${(zoneColorMap[activeZoneIndex] || zoneColorMap[0]).dot}`} />
+                  <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-white">
+                    Zone 0{activeZoneIndex + 1} • {zones[activeZoneIndex]?.name}
+                  </span>
                 </div>
+              </div>
+
+              {/* 2x2 Zone Switcher Buttons (cleanly separated below photo) */}
+              <div
+                className="grid grid-cols-2 gap-1.5 sm:gap-2 flex-none"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+              >
+                {zones.map((zone, idx) => {
+                  const isActive = activeZoneIndex === idx;
+                  const cInfo = zoneColorMap[idx] || zoneColorMap[0];
+
+                  return (
+                    <button
+                      key={zone.id}
+                      onClick={() => setActiveZoneIndex(idx)}
+                      className={`text-left p-2 sm:p-2.5 rounded-xl backdrop-blur-md transition-all font-mono tracking-wider cursor-pointer border ${isActive
+                        ? cInfo.activeBtn
+                        : 'bg-[#09111e]/85 border-white/15 text-white/80 hover:bg-[#0d1726] hover:border-white/30 hover:text-white'
+                        }`}
+                    >
+                      <div className="flex items-center justify-between mb-0.5">
+                        <span className="font-semibold text-[9px] sm:text-[10px]">ZONE 0{idx + 1}</span>
+                        <span
+                          className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all ${isActive ? cInfo.dot : 'bg-white/40'
+                            }`}
+                        />
+                      </div>
+                      <div className="font-sans font-semibold text-[11px] sm:text-[12px] truncate text-white">
+                        {zone.name}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
